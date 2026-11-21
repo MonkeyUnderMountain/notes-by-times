@@ -71,6 +71,7 @@ write_chapter_files() {
 \addbibresource{refs.bib}
 \newcommand{\Yang}[1]{\textcolor{red}{Yang: #1}}
 
+\newcommand{\toai}[1]{\textcolor{purple}{To Ai: #1}}
 
 \title{$name}
 \author{Tianle Yang}
@@ -120,6 +121,7 @@ write_section_files() {
 \usepackage{draftwatermark} % Watermark package
 
 \newcommand{\Yang}[1]{\textcolor{red}{Yang: #1}}
+\newcommand{\toai}[1]{\textcolor{purple}{To Ai: #1}}
 \input{../../../accessories/notation.tex}
 \addbibresource{../refs.bib}
 
