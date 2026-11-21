@@ -3,12 +3,6 @@
 
 The main references of this section are \cite{Demailly-2012-ComplexAnalyticDifferential,Dinh-Sibony-2005-IntroductionTheoryCurrents}.
 
-% \cite{DeMarco-2003-DynamicsRationalMaps,DeMarco-2018-DynamicalModuliSpaces,Dinh-Sibony-2010-DynamicsSeveralComplex}; for basic knowledge in complex geometry, I refer to \cite{Barlet-Magnusson-2019-ComplexAnalyticCycles,Demailly-2012-ComplexAnalyticDifferential}. \Yang{}
-
-
-% Audit notation: \Delta denotes the Euclidean Laplacian (sum of second derivatives).
-% Discs/balls: B(a,r); unit disc B = B(0,1); unit polydisc B^d.
-% The existing \Delta^k still denotes the standard simplex.
 \begin{notation}\label{notation:complex-geometry}
 	Throughout this section, we work over $\bbC$.
 	Let us fix some notations we will frequently use later.
@@ -57,7 +51,6 @@ The main references of this section are \cite{Demailly-2012-ComplexAnalyticDiffe
 
 In other words, any germ can be obtained by restriction of a global object.
 
-
 \begin{slogan}
 	A sheaf of $\cinf$-modules has no higher sheaf cohomology.
 \end{slogan}
@@ -71,11 +64,15 @@ In other words, any germ can be obtained by restriction of a global object.
 
 
 
+
+
+
+
 \subsection{Review of forms and currents}\label{subsec:forms-and-currents}
 
 Recall that on a complex manifold $X$, we have the sheaves $\scrA_X^k$ of $\scrC^\infty$-differential forms of degree $k$.
-  Here the ambient space $X$ is a complex manifold; closed analytic subsets $Z \subset X$ may still be singular.
-  For smooth forms and currents on, possibly singular, analytic spaces, see \cite[Section 3.2]{Barlet-Magnusson-2019-ComplexAnalyticCycles}.
+Here the ambient space $X$ is a complex manifold; closed analytic subsets $Z \subset X$ may still be singular.
+For smooth forms and currents on, possibly singular, analytic spaces, see \cite[Section 3.2]{Barlet-Magnusson-2019-ComplexAnalyticCycles}.
 
 In regular complex coordinates $(U;z_1,\cdots,z_d)$,
 \[ \scrA^k_X(U) = \left\{ \sum_{|I|+|J| = k} f_{I,J} \upd z_I \wedge \upd \bar{z}_J \;\middle|\; f_{I,J} \in \cinf_{X,\bbC}(U) \right\} = \bigwedge^k \scrA^1_X(U). \]
@@ -89,7 +86,7 @@ Denote $\scrA_X \coloneqq \bigoplus_{k} \scrA_X^k = \bigoplus_{k} \bigoplus_{p+q
 All these sheaves are $\cinf_{X,\bbC}$-modules.
 And the usual differential map $\upd: \scrA^k_X \to \scrA_X^{k+1}$ decomposes as $\upd = \partial + \partialbar$ with
 \begin{align*}
-	\partial    & : \scrA^{p,q}_X \to \scrA^{p+1,q}_X, \quad \sum f_{I,J} \upd z_I \wedge \upd \bar{z}_J \mapsto \sum \partial_{z_i}(f_{I,J})  \upd z_i \wedge \upd z^I \wedge \upd \bar{z}^J,            \\
+	\partial    & : \scrA^{p,q}_X \to \scrA^{p+1,q}_X, \quad \sum f_{I,J} \upd z_I \wedge \upd \bar{z}_J \mapsto \sum \partial_{z_i}(f_{I,J})  \upd z_i \wedge \upd z^I \wedge \upd \bar{z}^J,                  \\
 	\partialbar & : \scrA^{p,q}_X \to \scrA^{p,q+1}_X, \quad \sum f_{I,J} \upd z_I \wedge \upd \bar{z}_J \mapsto \sum (-1)^p\partial_{\bar{z_i}}(f_{I,J}) \upd z_I \wedge \upd \bar{z_i} \wedge \upd \bar{z}_J.
 \end{align*}
 By $\upd^2 = 0$, we get $\partial^2 = \partialbar^2 = 0$ and $\partial\partialbar+\partialbar\partial = 0$.
@@ -103,7 +100,15 @@ Under this normalization, we have
 \]
 For details, see \cite{Demailly-2012-ComplexAnalyticDifferential}.
 
-\begin{example}\label{eg:complex-vector-space-with-conjugation}
+\begin{example}\label{eg:ddc-on-dimensional}
+	Let $X = \bbA^1(\bbC)$ and $f \in \cinf(X,\bbC)$, we have
+	\[ \ddc f = \frac{\upi}{\pi} \ppbar f = \frac{\upi}{4\pi} \left(\frac{\partial}{\partial x} + \upi \frac{\partial}{\partial y}\right) \left(\frac{\partial}{\partial x} - \upi \frac{\partial}{\partial y}\right) f \upd z \wedge \upd \bar{z} =  \frac{\upi}{2 \pi} \left( \left(\frac{\partial}{\partial x}\right)^2 + \left(\frac{\partial}{\partial y}\right)^2\right)  f \upd x \wedge \upd y = \frac{1}{2\pi} \Delta f \upd x \wedge \upd y.\]
+	Here $\Delta f$ is the Laplace of $f$.
+	In other coordinates, we have
+	\[ \ddc f = \frac{1}{2\pi} \Delta f \; \upd x \wedge \upd y = \frac{1}{4\pi} \Delta f \; \upd z \wedge \upd \bar{z} = \frac{1}{2\pi} r \Delta f \; \upd r \wedge \upd \theta. \]
+\end{example}
+
+\begin{remark}\label{rmk:complex-vector-space-with-conjugation}
 	Let $V$ be a complex vector space of dimension $d$ and denote by $J:V \to V$ its complex structure.
 	On $V_\bbC = V \otimes _\bbR \bbC$, we consider the complex vector space structure given by the right factor $\bbC$.
 	Then, regarding $V_\bbC$ as a real vector space, $\Gal(\bbC/\bbR) \acts \bbC$ gives an action of $\Gal(\bbC/\bbR)$ on $V_\bbC$.
@@ -117,7 +122,7 @@ For details, see \cite{Demailly-2012-ComplexAnalyticDifferential}.
 	Set $z_i \coloneqq \frac{1}{2}(x_i \otimes 1 - y_i \otimes \upi)$.
 	Then $\bar{z_i} = \frac{1}{2}(x_i \otimes 1 + y_i \otimes \upi)$ and $z_1,\cdots,z_d,\bar{z}_1,\cdots,\bar{z}_d$ is a complex basis of $V_\bbC$ corresponding to the decomposition $V_\bbC = V_+ \oplus V_-$,
 	where $V_\pm$ means that $(J \otimes \bbC)|_{V_{\pm}} = \pm \upi$.
-\end{example}
+\end{remark}
 
 
 There is a natural way to endow $\scrA_X^{p,q}(U)$ with a topology making it a Fr\'echet space.
@@ -284,7 +289,7 @@ Many objects can be viewed as a current.
 	we use the complex orientation and, if $Z$ is singular, define integration over its regular locus:
 	\[
 		\langle\delta_Z,\beta\rangle
- = \int_{Z_{\reg} \cap U}\beta|_{Z_{\reg}}.
+		= \int_{Z_{\reg} \cap U}\beta|_{Z_{\reg}}.
 	\]
 	This defines a $k$-current; for the singular case, see \cite[Theorem 3.2.26]{Barlet-Magnusson-2019-ComplexAnalyticCycles}.
 	Among test forms of total degree $k = 2p$, only type $(p,p)$ can contribute: if $r+s = 2p$ and $(r,s) \neq (p,p)$, then either $r>p$ or $s>p$, so the restriction to $Z_{\reg}$ vanishes.
@@ -326,61 +331,38 @@ Historically, Schwartz first proposed the notion of distribution, and then Georg
 	On an open polydisc $X = B(0,1)^d = \left\{ (z_1,\cdots,z_d) \in \bbC^d \;\middle|\; |z_i| < 1 \right\} \subset \bbC^d$ with coordinates, the spaces of distributions of degree zero and dimension zero canonically coincide with respect to these coordinates.
 
 	The reason is that on $X$ there is a canonical top form
-
-\[ \omega = \upd z_1 \wedge \cdots \wedge \upd z_d \wedge \upd\bar z_1 \wedge \cdots \wedge \upd\bar z_d. \]
-
+	\[ \omega = \upd z_1 \wedge \cdots \wedge \upd z_d \wedge \upd\bar z_1 \wedge \cdots \wedge \upd\bar z_d. \]
 	Recall that
 	\[ \scrA^0(X) \to \scrA^{2d}(X), \quad f \mapsto f \cdot \omega \]
 	is bijective.
 	And it induces a bijection between the top $\cinf$ forms and $\cinf$ functions with compact support.
 	Then the dual gives the desired identification.
-
 	More concretely, given a distribution $T$ of degree zero, we can view it as $T \wedge \omega$ (see \cref{prop:basic-properties-of-currents}), which is a distribution of dimension zero.
 	Given a distribution $T$ of dimension zero, it gives a distribution of degree zero by $\alpha \mapsto T(f)$, where $\alpha = f \cdot \omega$.
-	\Yang{}
+	On any $X$ with a fixed volume form $\omega$, we also have this isomorphism.
 \end{remark}
 
 \begin{example}[Forms of distribution coefficients]\label{eg:currents-are-form-of-distribution-coefficients}
 	Locally, the currents can be viewed as ``forms of distribution coefficients''.
 
 	Let $X = B(0,1)^d = \left\{ (z_1,\cdots,z_d) \in \bbC^d \;\middle|\; |z_i| < 1 \right\} \subset \bbC^d$ be the unit polydisc with coordinates $z_1,\cdots,z_d$.
-
 	Fix a current $T$ of bidegree $(p,q)$, i.e. bidimension $(d-p,d-q)$.
-
 	For any $|I| = p,|J| = q$, we can define a distribution of degree zero as follows.
-    Take $I,J$ increasing, and let $I',J'$ be their increasing complements in $[d]$.
-    Write $\varepsilon(I)$ for the sign of the permutation $(I,I')$ of $[d]$, and similarly for $J$.
-    Using the coordinate top form $\omega$ in \cref{rmk:degree-and-dimension-coincide-on-coordinate-ball}, set
-    \[ \theta_{I,J} \coloneqq \upd z_I \wedge \upd\bar z_J, \qquad \eta_{I,J} \coloneqq (-1)^{q(d-p)}\varepsilon(I)\varepsilon(J)\,\upd z_{I'} \wedge \upd\bar z_{J'}. \]
-    Then, for $|K| = p$ and $|L| = q$,
-    \[ \theta_{I,J} \wedge \eta_{K,L} = \delta_{I,K}\delta_{J,L}\,\omega. \]
-
-  \[ T_{I,J}:\Gamma_c(\scrA_X^{2d},X) \to \bbC, \qquad f\omega \mapsto \langle T,f\eta_{I,J}\rangle. \]
-
-  The increasing orders and the sign in $\eta_{I,J}$ fix the convention.
-
-  Then we have for a compactly supported test form $\beta = \sum_{I,J} b_{I,J}\eta_{I,J}$
-  \begin{align*}
-    \left\langle\sum_{I,J} T_{I,J}\theta_{I,J},\beta\right\rangle & = \sum_{I,J} T_{I,J}(\theta_{I,J}\wedge\beta) \\
-    & = \sum_{I,J} T_{I,J}(b_{I,J}\omega) \\
-    & = \sum_{I,J} T(b_{I,J}\eta_{I,J}) = \langle T,\beta\rangle.
-  \end{align*}
-  Here the signs are included in $\eta_{I,J}$.
-
-  Hence we have
-  \[ T = \sum_{I,J} T_{I,J}\theta_{I,J} = \sum_{I,J} T_{I,J} \upd z_I \wedge \upd\bar z_J. \]
-  The coefficients are unique by testing against $f\eta_{I,J}$.
-
-	% Here we imagine that $T_{I,J}$ is given by an ``integration'' $f \mapsto \int_X f\cdot T_{I,J} \upd z^{[d]} \wedge \upd \bar{z}^{[d]}$.
-	% Then formally consider the ``forms with distribution coefficients'', $\sum_{I,J} T_{I,J} \upd z^I \wedge \upd \bar{z}^J$, we have
-	% \begin{align*}
-	% 	\left< \sum_{I,J} T_{I,J} \upd z^I \wedge \upd \bar{z}^J, \sum_{I',J'} f_{I',J'}\upd z^{I'}\wedge \upd \bar{z}^{J'}\right> & = \int_X \left( \sum_{I,J,I',J'} T_{I,J} \cdot f_{I',J'} \upd z^{I\cup I'} \wedge \upd \bar{z}^{J\cup J'} \right) = \sum_{I,J} T_{I,J}(f_{[n]\setminus I,[n]\setminus J}) \\
-	% 	                                                                                                                           & = \sum_{I',J'} T(f_{I',J'}\upd z^{I'}\wedge \upd \bar{z}^{J'}) = \left<T, \sum_{I',J'} f_{I',J'}\upd z^{I'}\wedge \upd \bar{z}^{J'}\right>.
-	% \end{align*}
-	% The first line in the equation are some ``imagination'' without a real mathematical means.
-	% Hence formally we have $T = \sum_{I,J} T_{I,J} \upd z^I \wedge \upd \bar{z}^J$.
-	% From this view point, the distribution generalize the notion of functions and currents of dimension $(p,q)$ generalize the notion of forms of degree $(d-p,d-q)$.
-
+	Take $I,J$ increasing, and let $I',J'$ be their increasing complements in $[d]$.
+	Write $\varepsilon(I)$ for the sign of the permutation $(I,I')$ of $[d]$, and similarly for $J$.
+	Using the coordinate top form $\omega$ in \cref{rmk:degree-and-dimension-coincide-on-coordinate-ball}, set
+	\[ \theta_{I,J} \coloneqq \upd z_I \wedge \upd\bar z_J, \qquad \eta_{I,J} \coloneqq (-1)^{q(d-p)}\varepsilon(I)\varepsilon(J)\,\upd z_{I'} \wedge \upd\bar z_{J'}. \]
+	Then, for $|K| = p$ and $|L| = q$,
+	\[ \theta_{I,J} \wedge \eta_{K,L} = \delta_{I,K}\delta_{J,L}\,\omega. \]
+	Set
+	\[ T_{I,J}:\Gamma_c(\scrA_X^{2d},X) \to \bbC, \qquad f\omega \mapsto \langle T,f\eta_{I,J}\rangle. \]
+	Then, for a compactly supported test form $\beta = \sum_{I,J} b_{I,J}\eta_{I,J}$
+	\begin{align*}
+		\left\langle\sum_{I,J} T_{I,J}\theta_{I,J},\beta\right\rangle = \sum_{I,J} T_{I,J}(\theta_{I,J}\wedge\beta) = \sum_{I,J} T_{I,J}(b_{I,J}\omega) = \sum_{I,J} T(b_{I,J}\eta_{I,J}) = \langle T,\beta\rangle.
+	\end{align*}
+	Hence we have
+	\[ T = \sum_{I,J} T_{I,J}\theta_{I,J} = \sum_{I,J} T_{I,J} \upd z_I \wedge \upd\bar z_J. \]
+	The coefficients are unique by testing against $f\eta_{I,J}$.
 \end{example}
 
 Let us record some basic properties of currents on a complex manifold.
@@ -445,6 +427,54 @@ Let us record some basic properties of currents on a complex manifold.
 \begin{slogan}
 	There is a philosophical analogy: forms are cocycles, like Cartier divisors or line bundles; and currents are cycles, like Weil divisors or subvarieties.
 \end{slogan}
+
+\begin{example}\label{eg:delta-currents-given-by-ddc-log}
+	Let $X$ be a complex manifold and $D$ an effective divisor defined by a holomorphic functions $f$.
+	Then
+	\[ \log |f| \in \scrB^{0,0}(X), \qquad \delta_D \in \scrB^{1,1}(X), \qquad \ddc \log |f| = \delta_D. \]
+	First, even $\log |f|$ is not a everywhere well-defined function on $X$, it is always locally integrable.
+	Hence, as \cref{eg:currents-of-dimension-2d}, it indeed defines a currents of degree $0$.
+	We only need to verify the equation $\ddc \log |f| = \delta_D$.
+	Here we only compute a baby case.
+
+	Let $X = \bbA^1(\bbC)$, $D = \{0\}$ and $g = z$.
+	In this case, we only need to check that for any compactly supported $f \in \cinf(X,\bbC)$,
+	\[ \int_X f \; \ddc \log |z| = f(0). \]
+	We have
+	\begin{align*}
+		\int_X g \; \ddc \log |z| & = \int_X \log |z| \; \ddc f = \frac{1}{2\pi} \int_X (\Delta f) \log |z| \; \upd x \wedge \upd y                                                            \\
+		                          & = \frac{1}{2\pi} \int_0^{2\pi} \int_0^{\infty} \left(\partial_r (r f_r)\cdot \log r + \frac{\log r}{r} \cdot f_{\theta \theta} \right) \upd r \upd \theta.
+	\end{align*}
+	For the latter item, we have
+	\[ f_{\theta \theta} = -xf_x - y f_y + y^2 f_{xx} - 2xy f_{xy} + x^2 f_{yy}. \]
+	In particular, $|f_{\theta \theta}/r|$ is bounded near $0$.
+	Hence $\frac{\log r}{r} \cdot f_{\theta \theta}$ is absolutly integrable.
+	By Fubini theorem, we have
+	\[ \frac{1}{2\pi} \int_0^{2\pi} \int_0^{\infty} \frac{\log r}{r} \cdot f_{\theta \theta} \upd r \upd \theta = \frac{1}{2\pi} \int_0^{\infty} \frac{\log r}{r} \left(\int_0^{2\pi} f_{\theta \theta} \upd \theta\right) \upd r = 0. \]
+	For the first item, we have
+	\[ \int_0^{\infty} \partial_r (r f_r)\cdot \log r \upd r = \int_0^{\infty} \log r \upd (rf_r) = (f_r r\log r)|_0^{+\infty} - \int_0^{\infty} r f_r \upd \log r =  - \int_0^{\infty} f_r \upd r = f|^0_{+\infty} = f(0). \]
+	Hence
+	\[ \int_X g \; \ddc \log |z| = \frac{1}{2\pi} \int_0^{2\pi} \int_0^{\infty} \left(\partial_r (r f_r)\cdot \log r + \frac{\log r}{r} \cdot f_{\theta \theta} \right) \upd r \upd \theta = \frac{1}{2\pi} \int_0^{2\pi} f(0) \upd \theta = f(0). \]
+\end{example}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Cohomologies}\label{subsec:cohomological-thoery-complex-geometry}
 
 We now compare the (co)homology defined by forms, currents, and singular chains.
 First recall the definitions.
@@ -533,6 +563,25 @@ First recall the definitions.
 	For (c), see \cite[Chapter~VI, \S 8.2, Theorem~8.5]{Demailly-2012-ComplexAnalyticDifferential}.
 \end{proof}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Positivity of forms and currents}\label{subsec:positivity-of-forms-and-currents}
+
 Now let us turn to the positivity.
 Forms and currents are  finer objects than algebraic cycles and cocycles.
 They can capture the ``local positivity''.
@@ -567,10 +616,9 @@ Then we turn to the most important case, the real $(1,1)$-forms.
 \end{definition}
 
 \begin{example}\label{eg:hermitian-form-and-11-form-on-a-complex-vs}
-	Set $V,J,x_i,y_i,z_i$ as in \cref{eg:complex-vector-space-with-conjugation}.
+	Set $V,J,x_i,y_i,z_i$ as in \cref{rmk:complex-vector-space-with-conjugation}.
 	Denote by $\{\upd z_i; \upd \bar{z}_j\}$ the dual basis of $\{z_i;\bar{z}_j\}$.
 	As above, we regard $A^2 \coloneqq (V^\vee_\bbC)^{ \wedge 2}$ as a subspace of $(V^\vee_\bbC)^{ \otimes 2}$ via $\alpha \wedge \beta \mapsto \alpha \otimes \beta - \beta \otimes \alpha$.
-
 	The conjugation also acts on $V^\vee$ dually; then we get a decomposition of a real vector space $A^2 = A^{0,2} \oplus A^{1,1} \oplus A^{2,0}$.
 	Let us explain the meaning of $\alpha \in A^{1,1}_\bbR$.
 	\begin{itemize}[nosep]
@@ -581,10 +629,10 @@ Then we turn to the most important case, the real $(1,1)$-forms.
 		\item A $2$-form $\alpha \in A^{1,1}$ means that $\alpha|_{V_+ \times V_+} = 0$, $\alpha|_{V_-\times V_-} = 0$.
 		      In particular, for $u,v \in V$, identify them with $u \otimes 1,v \otimes 1 \in V_\bbC$ and write $u = u_+ + u_-$ and $v = v_+ + v_-$ according to $V_\bbC = V_+ \oplus V_-$,
 		      then we have
-              \begin{align*}
-		      \alpha(Ju,Jv) & = \alpha(\upi u_+ - \upi u_-, \upi v_+ - \upi v_-) = \alpha(u_+,v_-) + \alpha(u_-,v_+) = \alpha(u_+ + u_-, v_+ + v_-) = \alpha(u,v),  \\
-              \alpha(Ju,v) & = \upi \alpha(u_+,v_-) - \upi \alpha(u_-,v_+) = -\alpha(u_+ + u_-, \upi v_+ - \upi v_-) = -\alpha(u,Jv)
-              \end{align*}
+		      \begin{align*}
+			       & \alpha(Ju,Jv) = \alpha(\upi u_+ - \upi u_-, \upi v_+ - \upi v_-) = \alpha(u_+,v_-) + \alpha(u_-,v_+) = \alpha(u_+ + u_-, v_+ + v_-) = \alpha(u,v), \\
+			       & \alpha(Ju,v) = \upi \alpha(u_+,v_-) - \upi \alpha(u_-,v_+) = -\alpha(u_+ + u_-, \upi v_+ - \upi v_-) = -\alpha(u,Jv)
+		      \end{align*}
 	\end{itemize}
 	Then, for $\alpha \in A^{1,1}_\bbR$,
 	\[ h_\alpha: V \times V \cong (V \otimes _\bbR \bbR) \times (V \otimes _\bbR \bbR) \injmap V_\bbC \times V_\bbC \to \bbC, \quad (u,v) \mapsto \alpha(u,Jv) - \upi \alpha(u,v) \]
@@ -593,8 +641,8 @@ Then we turn to the most important case, the real $(1,1)$-forms.
 		h_{\alpha}((a + b\upi)u,v) & = h_{\alpha}((a + bJ)u,v) = a\alpha(u,Jv) + b\alpha(Ju,Jv) - \upi a\alpha(u,v) - \upi b\alpha(Ju,v) \\
 		                           & = (a + b\upi)\alpha(u,Jv) + (b - a\upi)\alpha(u,v) = (a + b\upi)h_\alpha(u,v).
 	\end{align*}
-  Moreover, skew-symmetry and the above identities give
-  \[	h_\alpha(v,u) = \alpha(v,Ju) - \upi\alpha(v,u) = \alpha(u,Jv) + \upi\alpha(u,v) = \overline{h_\alpha(u,v)}, \]
+	Moreover, skew-symmetry and the above identities give
+	\[	h_\alpha(v,u) = \alpha(v,Ju) - \upi\alpha(v,u) = \alpha(u,Jv) + \upi\alpha(u,v) = \overline{h_\alpha(u,v)}, \]
 	where the last equality uses that $\alpha$ is real on $V \times V$.
 
 	Under concrete coordinates, a form $\alpha \in A^{1,1}$ can be written as
@@ -602,17 +650,10 @@ Then we turn to the most important case, the real $(1,1)$-forms.
 	It is real iff $a_{j, k} = \overline{a_{k,j}}$ for all $j,k$.
 	And under the basis $x_i$, the matrix of $h_\alpha$ is given by
 	\[ \bigl(h_\alpha(x_j,x_k)\bigr)_{1 \leq j,k \leq d} = (a_{j,k})_{1 \leq j,k \leq d}. \]
-% \begin{latexmathchange}
-%     Indeed, $\upd z_\ell(x_j) = \delta_{\ell j}$ and $\upd z_\ell(Jx_k) = \upi\delta_{\ell k}$, so
-%     \[ \alpha(x_j,Jx_k) = a_{j,k} + a_{k,j}, \qquad \alpha(x_j,x_k) = \upi(a_{j,k} - a_{k,j}). \]
-%     Hence $h_\alpha(x_j,x_k) = 2a_{j,k}$.
-%   \end{latexmathchange}
-
-  Hence, we get a description:
-  \[ A^{1,1}_\bbR \cong \{ \text{ hermitian matrices on } V \}. \]
-  And under this identification, the positive (resp. semi-positive) forms correspond to the positive definite (resp. positive semidefinite) hermitian matrices.
-  The positive semidefinite hermitian forms are generated by the forms of the form $\varphi \otimes \overline{\varphi}$, and then the semi-positive $(1,1)$-forms are generated by the forms of the form $\upi \beta \wedge \bar{\beta}$ with $\beta \in (V_+)^{\vee} = A^{1,0}$.
-
+	Hence, we get a description:
+	\[ A^{1,1}_\bbR \cong \{ \text{ hermitian matrices on } V \}. \]
+	And under this identification, the positive (resp. semi-positive) forms correspond to the positive definite (resp. positive semidefinite) hermitian matrices.
+	The positive semidefinite hermitian forms are generated by the forms of the form $\varphi \otimes \overline{\varphi}$, and then the semi-positive $(1,1)$-forms are generated by the forms of the form $\upi \beta \wedge \bar{\beta}$ with $\beta \in (V_+)^{\vee} = A^{1,0}$.
 \end{example}
 
 More generally, we have the following lemma.
@@ -646,10 +687,10 @@ More generally, we have the following lemma.
 	On an overlap, the potentials differ by $\log|X_\ell/X_j|$,
 	whose $\ddc$ is zero, so the local forms glue.
 	The resulting form is smooth, real, closed and positive definite.
-  With this normalization, we have $c_1(\scrO(1)) = [\omega_{\mathrm{FS}}] \in H^{1,1}(X)$.
+	With this normalization, we have $c_1(\scrO(1)) = [\omega_{\mathrm{FS}}] \in H^{1,1}(X)$.
 
 	In particular, any projective manifold is K\"ahler by restriction.
-See \cite[Chapter~VI, \S 4, Examples~4.4 and~4.6]{Demailly-2012-ComplexAnalyticDifferential}.
+	See \cite[Chapter~VI, \S 4, Examples~4.4 and~4.6]{Demailly-2012-ComplexAnalyticDifferential}.
 \end{example}
 
 For higher codimension, there are several different notions of positivity.
@@ -669,45 +710,33 @@ For currents, we only consider the global positivity, but it also can be tested 
 
 \begin{definition}\label{def:positivity-of-currents}
 	Let $X$ be a complex manifold of complex dimension $d$, $0 \leq p \leq d$, and $T \in \scrA^{X,\bbR}_{p,p}(X)$.
-  We say that $T$ is \emph{(weakly) semi-positive} (resp. \emph{strongly semi-positive}), if $\langle T,\beta\rangle \geq 0$ for every compactly supported strongly semi-positive (resp. \emph{semi-positive}) $(p,p)$-form $\beta$.
+	We say that $T$ is \emph{(weakly) semi-positive} (resp. \emph{strongly semi-positive}), if $\langle T,\beta\rangle \geq 0$ for every compactly supported strongly semi-positive (resp. \emph{semi-positive}) $(p,p)$-form $\beta$.
 	We write $T \geq 0$ if $T$ is semi-positive.
 \end{definition}
+
+Under the inclusion $\scrA^{p,p}_\bbR \to \scrB^{p,p}_\bbR$, the positivity of currents can be approximated by forms.
+
+\begin{proposition}\label{prop:approximation-of-positivity-of-currents-by-forms}
+	The set of semi-positive (resp. strongly semi-positive) currents in $\scrB^{p,p}_\bbR$ is the closure of set of semi-positive (resp. strongly semi-positive) forms in $\scrA^{p,p}_\bbR$ under the weak topology.
+	If $X$ is compact K\"ahler, the same holds for the space of closed currents and forms.
+
+	\Yang{}
+	\toai{find references}
+\end{proposition}
 
 An important property is that semi-positive currents have measure coefficients.
 
 \begin{proposition}[{{\cite[Chapter III, Proposition 1.14]{Demailly-2012-ComplexAnalyticDifferential}}}]\label{prop:semi-positive-currents-has-measure-coefficients}
-  Let $T$ be a semi-positive current of bidimension $(p,p)$.
-  Then for any $\alpha \in \scrA^{p,p}(X)$, $T \wedge \alpha \in \scrA_{0}^X(X)$ defines a (complex-valued) measure on $X$.
+	Let $T$ be a semi-positive current of bidimension $(p,p)$.
+	Then for any $\alpha \in \scrA^{p,p}(X)$, $T \wedge \alpha \in \scrA_{0}^X(X)$ defines a (complex-valued) measure on $X$.
 \end{proposition}
 
 
-% \begin{remark}\label{rmk:hermitian-positive}
-% 	There is a third notion between strong and weak semi-positivity.
-% 	Let $\gamma$ be a real $(p,p)$-form on a complex manifold $X$ of complex dimension $d$.
-% 	We say that $\gamma$ is \emph{Hermitian semi-positive} if, at every $x \in X$, it is a finite sum
-% 	\[ \gamma_x = \upi^{p^2}\sum_a c_a\theta_a\wedge\bar\theta_a,\qquad c_a \geq 0,\quad \theta_a \in \bigwedge^p T_x^{*1,0}X. \]
-% 	Here the $\theta_a$ need not be decomposable.
-% 	Equivalently, in the expression
-% 	\[ \gamma_x = \upi^{p^2}\sum_{|I|=|J|=p}a_{I\bar J}\,\upd z_I\wedge\upd\bar z_J, \]
-% 	with $I,J$ increasing multi-indices, the Hermitian matrix $(a_{I\bar J})$ is positive semidefinite.
-% 	We call $\gamma$ \emph{Hermitian positive} if this matrix is positive definite at every point.
-% 	For forms, we have
-% 	\[ \text{strongly semi-positive}\ \Longrightarrow\ \text{Hermitian semi-positive}\ \Longrightarrow\ \text{weakly semi-positive}. \]
-% 	These are closed convex cones in each fiber; taking their interiors gives the corresponding implications for positive forms.
-% 	The three cones coincide for $p = 0,1,d-1,d$.
-% 	In particular, in bidegree $(1,1)$ their semi-positive and positive versions agree with \cref{def:positivity-of-11-forms}.
-% 	See \cite[\S 1, Definitions~1.1 and~1.4]{Debarre-Ein-Lazarsfeld-Voisin-2010-PseudoeffectiveNefClasses}.
-% 	The closed strong and weak cones are called \emph{strongly positive} and \emph{positive} in \cite[Chapter~III, \S 1.A]{Demailly-2012-ComplexAnalyticDifferential}.
 
-% 	A real current $T$ of bidimension $(p,p)$ is \emph{Hermitian semi-positive}
-% 	if $\langle T,\beta\rangle \geq 0$ for every smooth compactly supported Hermitian semi-positive $(p,p)$-form $\beta$.
-% 	For currents, the implications are
-% 	\[ \text{strongly positive}\ \Longrightarrow\ \text{Hermitian semi-positive}\ \Longrightarrow\ \text{positive}. \]
-% 	The three nonnegative notions for a smooth form $\gamma$ agree with the corresponding current notions for $T_\gamma \in \scrA_{d-p,d-p}^X(X)$.
-% 	Thus strong (resp. weak) semi-positivity of $\gamma$ is equivalent to strong (resp. weak) positivity of $T_\gamma$.
 
-% 	\Yang{simpify it}
-% \end{remark}
+
+
+
 
 
 
@@ -747,7 +776,7 @@ When $X$ is connected and compact, any two such global potentials differ by a re
 We first describe the operator $\ddc$ concretely.
 
 \begin{example}\label{eg:ddc-in-complex-2-dimensional}
-	On $\bbC^2$, write $z_j = x_j + \upi y_j$ and let $f$ be a real $C^2$ function.
+	On $\bbC^2$, write $z_j = x_j + \upi y_j$ and let $f$ be a real $\scrC^2$-function.
 	Writing $\partial_{a,b}f \coloneqq \partial_a\partial_b f$, we have
 	\[ \ddc f = \frac{\upi}{\pi}\bigl(\partial_{z_1,\bar z_1}f\,\upd z_1 \wedge \upd\bar z_1 + \partial_{z_1,\bar z_2}f\,\upd z_1 \wedge \upd\bar z_2 + \partial_{z_2,\bar z_1}f\,\upd z_2 \wedge \upd\bar z_1 + \partial_{z_2,\bar z_2}f\,\upd z_2 \wedge \upd\bar z_2\bigr). \]
 	The hermitian matrix $L_f = (\partial_{z_j,\bar z_k}f)_{j,k = 1}^2$ is the \emph{Levi matrix}, or complex Hessian, of $f$.
@@ -770,14 +799,12 @@ We first describe the operator $\ddc$ concretely.
 \end{example}
 
 The nonnegative condition on $\ddc$ extends from smooth functions to the following classes of potentials.
-
 Let $B = B(0,1) \subset \bbC$ be the unit disc.
-
 Recall that a function $f: B \to [-\infty,+\infty)$, $f \not \equiv -\infty$,
 is \emph{subharmonic} if it is upper semicontinuous and, for every closed disc $\overline{B(a,r)} \subset B$ with $r > 0$,
 satisfies the mean value inequality
 \[ f(a) \leq \frac{1}{2\pi}\int_0^{2\pi} f(a + r e^{\upi\theta})\,\upd\theta. \]
-For $f \in C^2(B,\bbR)$, this is equivalent to
+For $f \in \scrC^2(B,\bbR)$, this is equivalent to
 \[ \Delta_{\bbR^2}f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} \geq 0. \]
 We treat the function identically $-\infty$ separately in the following definition.
 See \cite[Chapter~I, \S 4, Theorem and Definition~4.12]{Demailly-2012-ComplexAnalyticDifferential}.
@@ -818,8 +845,13 @@ The positivity of $\ddc u$ corresponds to the psh properties of $u$.
 		\item If $u \in \operatorname{PSH}(X)$, then $u \in L^1_{\mathrm{loc}}(X)$ and defines a real distribution $u \in \scrB_X^0(X)$ by \cref{eg:currents-of-dimension-2d}.
 		\item Suppose that $u \in L^1_{\mathrm{loc}}(X)$.
 		      Then $\ddc u \in \scrB_X^{1,1}(X)$ is semi-positive iff $u$ is a.e. equal to a psh function.
-  \end{enumerate}
+		\item Any semi-positive current locally admits psh potentials.
+		\item Suppose that $X$ is compact K\"ahler. Then for any closed semi-positive current $T$, we can find a $\cinf$-form $\omega$ and $\omega$-psh function $g$ such that $T = \omega + \ddc g$.
+		      And any such $g$ is quasi-psh.
+	\end{enumerate}
 	See \cite[Chapter~I, Theorems~4.17 and~5.8]{Demailly-2012-ComplexAnalyticDifferential}.
+	\Yang{}
+	\toai{find reference}
 \end{proposition}
 
 \begin{example}\label{eg:c2-function-is-psh-iff-ddc-has-semi-definite-matrix}
@@ -838,50 +870,14 @@ The positivity of $\ddc u$ corresponds to the psh properties of $u$.
 	If $\varphi : \bbR \to \bbR$ is convex and nondecreasing, then $\varphi\circ u$ is psh.
 	At points where $u = -\infty$, use the value $\varphi(-\infty) \coloneqq \lim_{t \to -\infty}\varphi(t)$.
 	See \cite[Proposition 6.2.5]{Dinh-Sibony-2005-IntroductionTheoryCurrents} and
-  \cite[Chapter~I, \S 5.A, Theorem~5.6]{Demailly-2012-ComplexAnalyticDifferential}.
+	\cite[Chapter~I, \S 5.A, Theorem~5.6]{Demailly-2012-ComplexAnalyticDifferential}.
 \end{example}
 
 \begin{example}\label{eg:log-holomorphic-is-psh}
-  Let $f \in \scrO_X(X)$.
-  Then $\log|f|$ is psh, with the convention $\log 0 = -\infty$.
-  If $f$ is nowhere vanishing, it has a holomorphic logarithm locally,
-  so $\log|f|$ is pluriharmonic and $\ddc\log|f| = 0$.
-\end{example}
-
-\begin{example}\label{eg:ddc-of-log-z}
-	Let $X = \bbA^1(\bbC)$ and $u = \log |z|$.
-	This is a psh function and we have 
-	\[ \ddc u = \delta_0 \in \scrB^{1,1}(\bbC). \]
-
-	\Yang{}
-  Near $0$, on $U_1$ with coordinate $z = X_0/X_1$, we have
-  \[ u(z) = \frac{1}{2} \log(1 + |z|^2) - \log|z|, \qquad \omega|_{U_1} = \ddc\left(\frac{1}{2} \log(1 + |z|^2)\right). \]
-  Since $\log|z|$ is locally integrable, $u$ defines a real current of degree zero.
-  For $R > 0$ and $\phi \in \cinf_c(\{|z| < R\})$,
-  our normalization gives $\ddc\phi = (\Delta\phi/2\pi)\,\upd x \wedge \upd y$, where $z = x + \upi y$.
-  Set $A_{\varepsilon,R} \coloneqq \{\varepsilon < |z| < R\}$ and $h(z) \coloneqq \log|z|$.
-  In real coordinates, for any smooth function $\psi$, we have
-    \[ \upd^c\psi = \frac{1}{2\pi}(\psi_x\,\upd y - \psi_y\,\upd x). \]
-    Thus $\upd h \wedge \upd^c\phi = \upd\phi \wedge \upd^c h$.
-    Also, $\ddc h = 0$ on $A_{\varepsilon,R}$.
-    The product rule therefore gives
-    \[ \upd(h\,\upd^c\phi - \phi\,\upd^c h) = h\,\ddc\phi. \]
-    The boundary of $A_{\varepsilon,R}$ consists of the counterclockwise outer circle and the clockwise inner circle.
-    Reparametrizing the inner circle counterclockwise changes the sign of its integral.
-    With $z = \varepsilon e^{\upi\theta}$ and $\theta$ increasing, the restrictions to this circle are
-    \[ \upd^c h = \frac{\upd\theta}{2\pi}, \qquad \upd^c\phi = \frac{\varepsilon}{2\pi}\partial_r\phi(\varepsilon e^{\upi\theta})\,\upd\theta. \]
-  Since $\phi$ vanishes near $|z| = R$,
-  green's formula on $\{\varepsilon < |z| < R\}$ gives
-  \begin{align*}
-    \int_{\varepsilon < |z| < R} \log|z|\,\ddc\phi & = \int_{\partial A_{\varepsilon,R}} (h\,\upd^c\phi - \phi\,\upd^c h) = \int_{|z| = \varepsilon} (\phi\,\upd^c h - h\,\upd^c\phi) \\
-    & = \frac{1}{2\pi} \int_0^{2\pi} \left(\phi(\varepsilon e^{\upi\theta}) - \varepsilon \log\varepsilon\,\partial_r\phi(\varepsilon e^{\upi\theta})\right)\,\upd\theta \\
-    & \longrightarrow \phi(0) \qquad (\varepsilon \to 0).
-  \end{align*}
-  Since $\log|z|$ is locally integrable and $\ddc\phi$ has bounded coefficients with compact support,
-  the left side of the preceding boundary identity tends to $\int_{|z| < R}\log|z|\,\ddc\phi$.
-  Thus $\int_{|z| < R}\log|z|\,\ddc\phi = \phi(0)$.
-
-	\Yang{}
+	Let $f \in \scrO_X(X)$.
+	Then $\log|f|$ is psh, with the convention $\log 0 = -\infty$.
+	If $f$ is nowhere vanishing, it has a holomorphic logarithm locally,
+	so $\log|f|$ is pluriharmonic and $\ddc\log|f| = 0$.
 \end{example}
 
 \begin{example}\label{eg:green-function-of-lines-is-psh}
@@ -893,20 +889,24 @@ The positivity of $\ddc u$ corresponds to the psh properties of $u$.
 	Since $\log|X_0/X_j|$ is psh and $\log(\|X\|/|X_j|)$ is smooth,
 	$\rho_0$ is quasi-psh.
 
-  By the Poincar\'e--Lelong equation (\cref{thm:metrics-green-functions-and-forms}, see also \cref{eg:green-divisor-and-forms-of-line-in-pn}), we have $\ddc \rho_0 + \omega_{\mathrm{FS}} = \delta_H \geq 0$.
-  Hence $\rho_0 \in \operatorname{PSH}(\bbP^d,\omega_{\mathrm{FS}})$ and is a potential of $\delta_H \in \scrB_{\bbP^d}^{1,1}(\bbP^d)$ with respect to $\omega_{\mathrm{FS}}$ as in \cref{def:potential-of-currents}.
+	By the Poincar\'e--Lelong equation (\cref{thm:metrics-green-functions-and-forms}, see also \cref{eg:green-divisor-and-forms-of-line-in-pn}), we have $\ddc \rho_0 + \omega_{\mathrm{FS}} = \delta_H \geq 0$.
+	Hence $\rho_0 \in \operatorname{PSH}(\bbP^d,\omega_{\mathrm{FS}})$ and is a potential of $\delta_H \in \scrB_{\bbP^d}^{1,1}(\bbP^d)$ with respect to $\omega_{\mathrm{FS}}$ as in \cref{def:potential-of-currents}.
 \end{example}
 
+The first application of potentials is the following, which allows us to pullback a good currents.
+
 \begin{construction}\label{prop:pull-back-of-semipositive-11-current}
-	Let $T \in \scrB_X^{1,1}(X)$ be closed and semi-positive,
+	Let $T \in \scrB_X^{1,1}(X)$ be closed and semi-positive, \Yang{closed?}
 	and let $f:Y \to X$ be a holomorphic map of complex manifolds.
 	Locally write $T|_U = \ddc v_U$ with $v_U \in \operatorname{PSH}(U)$.
 	Suppose that $v_U \circ f$ is not identically $-\infty$ on any connected component of $f^{-1}(U)$.
 	Then the local formulas
 	\[ (f^*T)|_{f^{-1}(U)} \coloneqq \ddc(v_U \circ f) \]
 	define a closed semi-positive current $f^*T \in \scrB_Y^{1,1}(Y)$, independent of the chosen local potentials.
-  See \cite[Chapter~III, Proposition~1.19, and Chapter~I, Theorem~5.11]{Demailly-2012-ComplexAnalyticDifferential}.
+	See \cite[Chapter~III, Proposition~1.19, and Chapter~I, Theorem~5.11]{Demailly-2012-ComplexAnalyticDifferential}.
 \end{construction}
+
+In particular, if $f$ is surjective, we always can pull closed semi-positive currents.
 
 \begin{example}\label{eg:pull-back-of-semipositive-11-currents}
 	Let $X = \bbC_z^2$, $Y = \bbC_w^2$, and set
@@ -918,13 +918,16 @@ The positivity of $\ddc u$ corresponds to the psh properties of $u$.
 	See \cite[Theorem~6.3.1 and Exercise~6.3.5]{Dinh-Sibony-2005-IntroductionTheoryCurrents}.
 \end{example}
 
-\begin{proposition}\label{prop:potential-in-lelong-equation-is-quasi-psh-for-positive}
-	Let $T \in \scrB^{1,1}$ ... 
-	Then $u$ is quasi-psh and hence $\omega$-psh.
+\begin{proposition}\label{prop:projection-formula-for-generically-finite-morphism}
+	Let $f: X \to Y$ be a proper morphism with $\dim X = \dim Y$.
+	Then we have for every semi-positive currents $T \in \scrB^{1,1}(Y)$, we have
+	\[ f_*f^* T = (\deg f) T. \]
 	\Yang{}
+	\toai{find references}
 \end{proposition}
 
-We now use possibly unbounded psh potentials to define wedge products and pullbacks.
+
+Another application is the wedge products.
 
 \begin{construction}\label{constr:products-and-pullbacks-of-currents}
 	Let $T \in \scrB_X^{p,p}(X)$ be a closed semi-positive current, where $0 \leq p \leq d$.
@@ -951,12 +954,10 @@ We now use possibly unbounded psh potentials to define wedge products and pullba
 	On $X = \bbC^2$, set
 	\[ u(z_1,z_2) \coloneqq \log|z_1|, \qquad T \coloneqq \ddc\log|z_2| = \delta_{\{z_2 = 0\}} \in \scrB_X^{1,1}(X). \]
 	The function $u$ is unbounded, and $T$ is a singular current with an unbounded psh potential.
-  The trace measure of $T$ is given by the volume form on the line $\{z_2 = 0\}$; we can write it as
-
-  \[ \int_X f\,\sigma_T = \frac{\upi}{\pi}\int_{\bbC} f(z_1,0)\,\upd z_1 \wedge \upd\bar z_1 = \frac{2}{\pi}\int_0^{2\pi}\int_0^\infty f(r e^{\upi\theta},0)\,r\,\upd r\,\upd\theta. \]
-
-  Then we see that $u \in L^1_{\mathrm{loc}}(\sigma_T)$.
-	Thus $uT$ is defined, and the Poincar\'e--Lelong formula or \cref{eg:green-divisor-and-forms-of-line-in-pn} on $\{z_2 = 0\}$ gives
+	The trace measure of $T$ is given by the volume form on the line $\{z_2 = 0\}$; we can write it as
+	\[ \int_X f\,\sigma_T = \frac{\upi}{\pi}\int_{\bbC} f(z_1,0)\,\upd z_1 \wedge \upd\bar z_1. \]
+	Then we see that $u \in L^1_{\mathrm{loc}}(\sigma_T)$.
+	Thus $uT$ is defined, and \cref{eg:delta-currents-given-by-ddc-log} on $\{z_2 = 0\}$ gives
 	\[ \ddc u \wedge T = \ddc\bigl((\log|z_1|)\delta_{\{z_2 = 0\}}\bigr) = \delta_0 \in \scrB_X^{2,2}(X). \]
 \end{example}
 
@@ -966,9 +967,8 @@ We now use possibly unbounded psh potentials to define wedge products and pullba
 	\[ u(z_1,z_2) \coloneqq \log|z_1|, \qquad H \coloneqq \{z_1 = 0\}, \qquad T \coloneqq \ddc\log|z_1| = \delta_H \in \scrB_X^{1,1}(X). \]
 	Although $u \in \operatorname{PSH}(X) \cap L^1_{\mathrm{loc}}(X)$, we have $u|_H = -\infty$.
 
-  In this case, $uT$ cannot be defined since on the support of $T$, $u$ is identically $-\infty$.
-  Hence $\ddc u \wedge T$ also cannot be defined by this construction.
-
+	In this case, $uT$ cannot be defined since on the support of $T$, $u$ is identically $-\infty$.
+	Hence $\ddc u \wedge T$ also cannot be defined by this construction.
 \end{example}
 
 
@@ -991,7 +991,7 @@ We now use possibly unbounded psh potentials to define wedge products and pullba
 
 
 
-\subsection{hermitian line bundles}\label{subsec:review-of-metrics}
+\subsection{Hermitian line bundles}\label{subsec:hermitian-line-bundles-complex}
 
 Let $X$ be a projective manifold.
 Recall that we have the exponential sequence
@@ -999,13 +999,13 @@ Recall that we have the exponential sequence
 and then the long exact sequence
 \[ \cdots \to H^1(X,\scrO_X^*) \xrightarrow{c_1} H^2(X, \underline{\bbZ}) \to H^2(X,\scrO_X) \to \cdots. \]
 The map $H^2(X, \underline{\bbZ}) \to H^2(X,\scrO_X)$ is given by
-\[ H^2(X,\underline{\bbZ}) \to H^2(X,\underline{\bbC}) \xrightarrow{\operatorname{pr}^{0,2}} H^{0,2}(X) \cong H^2(X,\scrO_X). \]
+\[ H^2(X,\underline{\bbZ}) \to H^2(X,\underline{\bbC}) \xrightarrow{\operatorname{pr}_{0,2}} H^{0,2}(X) \cong H^2(X,\scrO_X). \]
 Hence the image of $c_1$ is invariant under conjugation and in $H^{1,1}(X,\bbR)$
 Then we have the chern class map
 \[ c_1: \Pic(X) \cong H^1(X,\scrO_X^*) \longrightarrow H^{1,1}(X,\bbR) \cap H^2(X,\bbZ). \]
-
+In particular, we can associate every line bundle $L$ with a differential form class $c_1(L)$.
 But it is not a differential form.
-We hope to find a canonical differential form $\alpha$ to represent it, i.e., $[\alpha] = c_1(L)$.
+We hope to find a \textbf{canonical} differential form $\alpha$ to represent it, i.e., $[\alpha] = c_1(L)$.
 For this purpose, we need some finer structure on the line bundle, namely, the \emph{metric}.
 
 \begin{definition}\label{def:hermitian-line-bundles}
@@ -1017,7 +1017,7 @@ For this purpose, we need some finer structure on the line bundle, namely, the \
 	\]
 	is continuous (resp. $\cinf$).
 	Many times, we only care about the norm $\|s\|_h \coloneqq \sqrt{h(s,s)}$ induced by $h$.
-	A holomorphic vector bundle with a metric is called a \emph{metrized vector bundle}, denoted by $\bar{E} = (E,\|\cdot\|)$.
+	A holomorphic vector bundle with a hermitian metric is called a \emph{metrized vector bundle} or \emph{hermitian line bundle}, denoted by $\bar{E} = (E,\|\cdot\|)$.
 \end{definition}
 
 In this note, we will focus on the case of hermitian line bundles.
@@ -1026,17 +1026,17 @@ In this note, we will focus on the case of hermitian line bundles.
 	Let $X$ be a complex analytic variety and $L = \bbC \times X$ be the trivial line bundle.
 	The standard hermitian inner product gives a  hermitian metric on $L$.
 	For a local smooth section $f$ over $U \subset X$, we have
-  \[ \|f(x)\|_{\mathrm{tri}} = |f(x)|, \qquad x \in U. \]
+	\[ \|f(x)\|_{\mathrm{tri}} = |f(x)|, \qquad x \in U. \]
 	More generally, given $\varphi \in \cinf_{X,\bbR}(X)$, we can construct a hermitian metric by
-  \[ \|f(x)\|_{\varphi} = \exp(\varphi(x))|f(x)|, \qquad x \in U. \]
+	\[ \|f(x)\|_{\varphi} = \exp(\varphi(x))|f(x)|, \qquad x \in U. \]
 \end{example}
 
 \begin{example}\label[example]{eg:Fubini-Study_metric_on_O_1}
 	Let \(X =  \bbP^d\) be the complex projective space in the sense of Grothendieck, i.e., it is equipped with a universal quotient $\scrO^{ \oplus d+1} \surjmap \scrO(1) \to 0$.
 	Recall that on $U_k = \{X_k \neq 0\} \cong \bbA^d(\bbC)$ with coordinates $(X_i/X_k)_{i = 0,\cdots,\hat{k},\cdots,d}$, $\scrO(1)$ is given by
 	\begin{gather*}
-	  \Gamma(U_k,\scrO(1);\cinf_{\bbP^d,\bbC}) = \Gamma(U_k,\scrO^{ \oplus d+1};\cinf_{\bbP^d,\bbC})/\sim \\
-	  = \left\{\sum_{i = 0}^d f_i X_i \;\middle|\; f_i \in \cinf_{\bbP^d,\bbC}(U_k)\right\}\big/\left(\frac{X_i}{X_k}\cdot X_k \sim X_i,\ i = 0,\cdots,d\right).
+		\Gamma(U_k,\scrO(1);\cinf_{\bbP^d,\bbC}) = \Gamma(U_k,\scrO^{ \oplus d+1};\cinf_{\bbP^d,\bbC})/\sim \\
+		= \left\{\sum_{i = 0}^d f_i X_i \;\middle|\; f_i \in \cinf_{\bbP^d,\bbC}(U_k)\right\}\big/\left(\frac{X_i}{X_k}\cdot X_k \sim X_i,\ i = 0,\cdots,d\right).
 	\end{gather*}
 
 	On $\scrO_X^{ \oplus d+1} = \bigoplus_{i = 0}^d \scrO_X \cdot X_i$, we have the standard hermitian metric
@@ -1084,8 +1084,8 @@ In this note, we will focus on the case of hermitian line bundles.
 	The smooth version replacing $\scrC_{X,\bbR}^0(X)$ by $\cinf_{X,\bbR}(X)$ and $\aPic(X)$ by $\aPic^\infty(X)$ is also true.
 \end{proposition}
 \begin{proof}
-		Every holomorphic line bundle admits a smooth hermitian metric by a partition of unity.
-    And any metric on $\scrO$ is given by a $\scrC_{X,\bbR}$ function as in \cref{eg:hermitian-metric-on-trivial-bundle}.
+	Every holomorphic line bundle admits a smooth hermitian metric by a partition of unity.
+	And any metric on $\scrO$ is given by a $\scrC_{X,\bbR}$ function as in \cref{eg:hermitian-metric-on-trivial-bundle}.
 \end{proof}
 
 Under the correspondence of sections in a line bundle and Cartier divisors, the metric will become the \emph{green functions}.
@@ -1101,35 +1101,35 @@ Under the correspondence of sections in a line bundle and Cartier divisors, the 
 \end{definition}
 
 \begin{example}\label{eg:green-function-of-a-line}
-    Let $H = \{X_0 = 0\} \subset X = \bbP^d$ be a hyperplane.
-    With the notation in \cref{eg:green-function-of-lines-is-psh}, define on $X \setminus H$
-    \[ g_H([X]) \coloneqq \log\frac{\|X\|}{|X_0|} = -\rho_0([X]). \]
-    On $U_j = \{X_j \neq 0\}$, a local equation of $H$ is $f_j = X_0/X_j$.
-    On $U_j \setminus H$, we have
-    \[ g_H + \log|f_j| = \log\frac{\|X\|}{|X_j|}. \]
-    The right side extends smoothly to $U_j$, so $g_H$ is a smooth green function of $H$.
+	Let $H = \{X_0 = 0\} \subset X = \bbP^d$ be a hyperplane.
+	With the notation in \cref{eg:green-function-of-lines-is-psh}, define on $X \setminus H$
+	\[ g_H([X]) \coloneqq \log\frac{\|X\|}{|X_0|} = -\rho_0([X]). \]
+	On $U_j = \{X_j \neq 0\}$, a local equation of $H$ is $f_j = X_0/X_j$.
+	On $U_j \setminus H$, we have
+	\[ g_H + \log|f_j| = \log\frac{\|X\|}{|X_j|}. \]
+	The right side extends smoothly to $U_j$, so $g_H$ is a smooth green function of $H$.
 \end{example}
 
 \begin{definition}\label{def:group-of-green-divisors}
-		Let $X$ be a complex analytic variety.
+	Let $X$ be a complex analytic variety.
 	Given two green divisors $(D_1,g_1)$ and $(D_2,g_2)$, we define
-  \[ (D_1,g_1) + (D_2,g_2) \coloneqq (D_1 + D_2,g_1 + g_2), \quad
+	\[ (D_1,g_1) + (D_2,g_2) \coloneqq (D_1 + D_2,g_1 + g_2), \quad
 		-(D_1,g_1) \coloneqq (-D_1,-g_1). \]
-		The continuous green divisors form an abelian group $\aCaDiv(X)$ under the operations.
-    Denote $\aCaCl(X) \coloneqq \aCaDiv(X)/\adiv(\scrM_X^*(X))$.
+	The continuous green divisors form an abelian group $\aCaDiv(X)$ under the operations.
+	Denote $\aCaCl(X) \coloneqq \aCaDiv(X)/\adiv(\scrM_X^*(X))$.
 \end{definition}
 
 \begin{proposition}\label{prop:group-of-green-divisors}
-  Let $X$ be a complex analytic variety.
-There is an exact sequence
-		\[ 0 \longrightarrow \scrC_{X,\bbR}^0(X) \longrightarrow \aCaDiv(X) \longrightarrow \CaDiv(X) \longrightarrow 0. \]
-		The maps are $u \mapsto (0,u)$ and $(D,g) \mapsto D$.
-		Passing to classes gives
-		\[ 0 \longrightarrow \frac{\scrC_{X,\bbR}^0(X)}{\log|\scrO_X^*(X)|} \longrightarrow \aCaCl(X) \longrightarrow \operatorname{CaCl}(X) \longrightarrow 0, \]
-		with maps $[u] \mapsto [(0,u)]$ and $[(D,g)] \mapsto [D]$.
+	Let $X$ be a complex analytic variety.
+	There is an exact sequence
+	\[ 0 \longrightarrow \scrC_{X,\bbR}^0(X) \longrightarrow \aCaDiv(X) \longrightarrow \CaDiv(X) \longrightarrow 0. \]
+	The maps are $u \mapsto (0,u)$ and $(D,g) \mapsto D$.
+	Passing to classes gives
+	\[ 0 \longrightarrow \frac{\scrC_{X,\bbR}^0(X)}{\log|\scrO_X^*(X)|} \longrightarrow \aCaCl(X) \longrightarrow \operatorname{CaCl}(X) \longrightarrow 0, \]
+	with maps $[u] \mapsto [(0,u)]$ and $[(D,g)] \mapsto [D]$.
 \end{proposition}
 \begin{proof}
-  The first sequence is direct.
+	The first sequence is direct.
 	For the second sequence, a class with principal underlying divisor can be represented by $(0,u)$ after subtracting a principal green divisor.
 	Such a pair is principal exactly when $u = -\log|f|$ for a global holomorphic unit $f$.
 \end{proof}
@@ -1137,96 +1137,84 @@ There is an exact sequence
 Finally, we compare the green divisors, metrized line bundles and forms as in the classical case.
 
 \begin{construction}\label{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}
-		Let $(D = \{(U_i,f_i)\},g)$ be a continuous green divisor on $X$.
-    On $U_i$, $\varphi_i \coloneqq g + \log|f_i|$ is a continuous function.
-Here $\varphi_i$ denotes its continuous extension to $U_i$.
-    We have $\scrO(D)|_{U_i} \cong \scrO_{U_i} \cdot f_i^{-1}$ and we can define a metric on $\scrO(D)|_{U_i}$ by $\|a f_i^{-1}\|_g \coloneqq |a|\cdot \exp(-\varphi_i)$.
-    On the overlap, we have $\varphi_i = \varphi_j + \log |f_i/f_j|$.
-    If $af_i^{-1} = bf_j^{-1}$, we have
-    \[ \|a f_i^{-1}\|_g = |a|\cdot \exp(-\varphi_i) = |a| \cdot \exp(-\varphi_j) \cdot |f_j/f_i| = |b| \cdot \exp(-\varphi_j) = \|b f_j^{-1}\|_g. \]
-    Hence we get a globally defined metric $\|\cdot\|_g$ on $\scrO(D)$.
-    Let $s_D$ be the canonical meromorphic section of $\scrO(D)$, i.e., given by $f_i \cdot f_i^{-1}$ on $U_i$, then, on $X\setminus\operatorname{Supp}D$,
-    \[ \|s_D\| = |f_i| \cdot \exp(-\varphi_i) = |f_i| \cdot \exp(-g) \cdot |f_i^{-1}| = \exp(-g). \]
-    This gives a homomorphism
-    \begin{equation}\label{eq:green-divisor-to-metrized-line-bundles}
-      \aCaDiv(X) \longrightarrow \aPic(X), \qquad (D,g) \longmapsto (\scrO(D),\|\cdot\|_g).
-    \end{equation}
+	Let $(D = \{(U_i,f_i)\},g)$ be a continuous green divisor on $X$.
+	On $U_i$, $\varphi_i \coloneqq g + \log|f_i|$ is a continuous function.
+	Here $\varphi_i$ denotes its continuous extension to $U_i$.
+	We have $\scrO(D)|_{U_i} \cong \scrO_{U_i} \cdot f_i^{-1}$ and we can define a metric on $\scrO(D)|_{U_i}$ by $\|a f_i^{-1}\|_g \coloneqq |a|\cdot \exp(-\varphi_i)$.
+	On the overlap, we have $\varphi_i = \varphi_j + \log |f_i/f_j|$.
+	If $af_i^{-1} = bf_j^{-1}$, we have
+	\[ \|a f_i^{-1}\|_g = |a|\cdot \exp(-\varphi_i) = |a| \cdot \exp(-\varphi_j) \cdot |f_j/f_i| = |b| \cdot \exp(-\varphi_j) = \|b f_j^{-1}\|_g. \]
+	Hence we get a globally defined metric $\|\cdot\|_g$ on $\scrO(D)$.
+	Let $s_D$ be the canonical meromorphic section of $\scrO(D)$, i.e., given by $f_i \cdot f_i^{-1}$ on $U_i$, then, on $X\setminus\operatorname{Supp}D$,
+	\[ \|s_D\| = |f_i| \cdot \exp(-\varphi_i) = |f_i| \cdot \exp(-g) \cdot |f_i^{-1}| = \exp(-g). \]
+	This gives a homomorphism
+	\begin{equation}\label{eq:green-divisor-to-metrized-line-bundles}
+		\aCaDiv(X) \longrightarrow \aPic(X), \qquad (D,g) \longmapsto (\scrO(D),\|\cdot\|_g).
+	\end{equation}
 
-    Conversely, we are given a metrized line bundle $(\scrL,\|\cdot\|)$ and a nonzero meromorphic section $s \in \Gamma(X,\scrL \otimes _{\scrO_X}\scrM_X)$.
-    Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
-    On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
-    Set $s = f_i \cdot e_i$ with $f_i \in \scrM_X^*(U_i)$.
-    Let $D = \divisor s = \{(U_i,f_i)\}$.
-    We can define a green function of $D$ by $g_s \coloneqq - \log \|s\|$.
-    On $U_i$, we have $g_s + \log |f_i| = \log |f_i| - \log |f_i| - \log \|e_i\| = -\log \|e_i\|$, which is continuous.
+	Conversely, we are given a metrized line bundle $(\scrL,\|\cdot\|)$ and a nonzero meromorphic section $s \in \Gamma(X,\scrL \otimes _{\scrO_X}\scrM_X)$.
+	Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
+	On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
+	Set $s = f_i \cdot e_i$ with $f_i \in \scrM_X^*(U_i)$.
+	Let $D = \divisor s = \{(U_i,f_i)\}$.
+	We can define a green function of $D$ by $g_s \coloneqq - \log \|s\|$.
+	On $U_i$, we have $g_s + \log |f_i| = \log |f_i| - \log |f_i| - \log \|e_i\| = -\log \|e_i\|$, which is continuous (or $\cinf$).
 \end{construction}
 
 \begin{construction}\label{constr:curvature-form-of-line-bundle}
-  Let $X$ be a complex manifold and $(\scrL, \|\cdot\|)$ be a continuously metrized line bundle.
-  Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
-    On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
+	Let $X$ be a complex manifold and $(\scrL, \|\cdot\|)$ be a continuously metrized line bundle.
+	Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
+	On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
 
-  The \emph{first chern curvature current} of $(\scrL, \|\cdot\|)$ is defined as
-  \[ c_1(\scrL, \|\cdot\|)|_{U_i} \coloneqq - \ddc \log \|e_i\|. \]
-  On the overlap, $c_1(\scrL, \|\cdot\|)|_{U_i} - c_1(\scrL, \|\cdot\|)|_{U_j} = -\ddc \log |h_{ij}| = 0$.
-  Hence we get a globally defined closed real $(1,1)$-current $c_1(\scrL, \|\cdot\|) \in \scrB_X^{1,1}(X)$.
-  If $\|\cdot\|$ is $\cinf$, then we get a smooth closed real $(1,1)$-form.
+	The \emph{first chern curvature current} of $(\scrL, \|\cdot\|)$ is defined as
+	\[ c_1(\scrL, \|\cdot\|)|_{U_i} \coloneqq - \ddc \log \|e_i\|. \]
+	On the overlap, $c_1(\scrL, \|\cdot\|)|_{U_i} - c_1(\scrL, \|\cdot\|)|_{U_j} = -\ddc \log |h_{ij}| = 0$.
+	Hence we get a globally defined closed real $(1,1)$-current $c_1(\scrL, \|\cdot\|) \in \scrB_X^{1,1}(X)$.
+	If $\|\cdot\|$ is $\cinf$, then we get a smooth closed real $(1,1)$-form.
 \end{construction}
 
 \begin{example}\label{eg:green-divisor-and-forms-of-line-in-pn}
-  Let $D = H = \{X_0 = 0\} \subset X = \bbP^d$.
-  By \cref{eg:green-function-of-a-line}, we have the green function
-  \begin{align*}
-    g_H & = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right), \\
-    \varphi_j & = (g_H + \log |X_0/X_j|)|_{U_j} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right).
-  \end{align*}
-  By \cref{eg:Fubini-Study_metric_on_O_1}, we have the Fubini-Study metric
-  \[ \|X_j\|_{\mathrm{FS}}^2 = \frac{|X_j|^2}{|X_0|^2 + \cdots + |X_d|^2}, \quad \forall j = 0,\cdots,d. \]
-  By \cref{eg:fubini-study-form-on-pn-as-kahler-manifold}, on $U_j = \{X_j \neq 0\}$,
-  we have the Fubini-Study form
-  \[ \omega_{\mathrm{FS}}|_{U_j} = \frac{1}{2} \ddc \log \left(\frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right). \]
+	Let $D = H = \{X_0 = 0\} \subset X = \bbP^d$.
+	By \cref{eg:green-function-of-a-line}, we have the green function
+	\[ g_H = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right). \]
+	% \begin{align*}
+	% 	g_H       & = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right),      \\
+	% 	\varphi_j & = (g_H + \log |X_0/X_j|)|_{U_j} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right).
+	% \end{align*}
+	By \cref{eg:Fubini-Study_metric_on_O_1}, we have the Fubini-Study metric
+	\[ \|X_j\|_{\mathrm{FS}}^2 = \frac{|X_j|^2}{|X_0|^2 + \cdots + |X_d|^2}, \quad \forall j = 0,\cdots,d. \]
+	By \cref{eg:fubini-study-form-on-pn-as-kahler-manifold}, on $U_j = \{X_j \neq 0\}$,
+	we have the Fubini-Study form
+	\[ \omega_{\mathrm{FS}}|_{U_j} = \frac{1}{2} \ddc \log \left(\frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right). \]
+	Comparing with \cref{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}, we have
+	\[ \|\cdot\|_{g_H} = \|\cdot\|_{\mathrm{FS}}; \]
+	comparing with \cref{constr:curvature-form-of-line-bundle},
+	and noting that $\scrO(1)|_{U_j} \cong \scrO_{U_j} \cdot X_j$, we have
+	\[ \omega_{\mathrm{FS}} = c_1(\scrO(1), \|\cdot\|_{\mathrm{FS}}). \]
 
-  Comparing with \cref{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}, we have
-  \[ \|\cdot\|_{g_H} = \|\cdot\|_{\mathrm{FS}}; \]
-  comparing with \cref{constr:curvature-form-of-line-bundle},
-  and noting that $\scrO(1)|_{U_j} \cong \scrO_{U_j} \cdot X_j$, we have
-  \[ \omega_{\mathrm{FS}} = c_1(\scrO(1), \|\cdot\|_{\mathrm{FS}}). \]
-
-  We know that $[\omega_{\mathrm{FS}}] = c_1(\scrO(1)) = [\delta_H]$.
-  By the $\ppbar$-lemma, we have $\omega_{\mathrm{FS}} - \delta_H = \ddc u$ for some real current of degree zero $u \in \scrB_X^0(X)$.
-  We compute $u$ when $d = 1$.
-  Here $0$ denotes $[0:1]$, and $\omega = \omega_{\mathrm{FS}}$.
-  It is determined up to a real constant by
-  \[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc u = \int_{\bbP^1} u \ddc f, \quad \forall f \in \cinf(\bbP^1). \]
-
-  First assume that $0 \notin \Supp f$.
-  Then we have
-  \[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc (- \log \|X_0\|_{\mathrm{FS}}). \]
-  This suggests taking $u = g_H = -\log \|X_0\|_{\mathrm{FS}}$.
-
-	\Yang{by ref}
-
-
-  Hence $\ddc\log|z| = \delta_0$, and
-  \[ \langle \ddc u,\phi\rangle = \int_{U_1} u\,\ddc\phi = \int_{U_1} \phi\,\omega - \phi(0). \]
-  We obtain $\ddc g_H = \omega_{\mathrm{FS}} - \delta_H$ on $\bbP^1$.
-  This choice has $u([1:0]) = 0$; any other real degree-zero current solving the equation differs from it by a real constant by Weyl\textquotesingle s lemma and the mean value property of harmonic functions.
-
+	We know that $[\omega_{\mathrm{FS}}] = c_1(\scrO(1)) = [\delta_H]$.
+	By the $\ppbar$-lemma, we have $\omega_{\mathrm{FS}} - \delta_H = \ddc u$ for some real current of degree zero $u \in \scrB_X^0(X)$.
+	We compute $u$ when $d = 1$.
+	Here $0$ denotes $[0:1]$, and $\omega = \omega_{\mathrm{FS}}$.
+	It is determined up to a real constant by
+	\[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc u = \int_{\bbP^1} u \ddc f, \quad \forall f \in \cinf(\bbP^1). \]
+	First assume that $0 \notin \Supp f$.
+	Then we have
+	\[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc (- \log \|X_0\|_{\mathrm{FS}}). \]
+	This suggests taking $u = g_H = -\log \|X_0\|_{\mathrm{FS}}$.
+	On $U_1 = \{X_1 \neq 0\} \cong \bbC$ with coordinates $z = X_0/X_1$, we have
+	\[ \ddc g_H = \frac{1}{2} \ddc \log \left( \frac{|X_0|^2 + |X_1|^2}{|X_1|^2} \right) + \ddc \log \left( \frac{|X_1|}{|X_0|} \right) = \omega_{\FS} - \ddc \log |z| = \omega_{\FS} - \delta_0. \]
+	We obtain $\ddc g_H = \omega_{\mathrm{FS}} - \delta_H$ on $\bbP^1$.
 \end{example}
 
 \begin{theorem}\label{thm:metrics-green-functions-and-forms}
 	Let \(X\) be a complex projective manifold.
-  \begin{enumerate}
-    \item The map $\aCaCl(X) \to \aPic(X)$ induced by \cref{eq:green-divisor-to-metrized-line-bundles} is an isomorphism of groups.
-
-    \item The curvature map is a group homomorphism and $[c_1(L,h)] = c_1(L) \in H^{1,1}(X,\bbR) \cap H^2(X,\bbZ)$.
-
-    \begin{samepage}
-    \item Let $(D,g)$ be a green divisor, or let $(\scrL,h)$ be a hermitian line bundle and $s$ a nonzero meromorphic section, we have the Poincar\'e--Lelong equation:
-    \[ \ddc g = c_1(\scrO(D),\|\cdot\|_g) - \delta_D \in \scrB^{1,1}_X(X) \quad \text{or} \quad - \ddc \log \|s\|_h = c_1(\scrL,h) - \delta_{\divisor s} \in \scrB_X^{1,1}(X). \]
-    \end{samepage}
-
-  \end{enumerate}
+	\begin{enumerate}
+		\item The map $\aCaCl(X) \to \aPic(X)$ induced by \cref{eq:green-divisor-to-metrized-line-bundles} is an isomorphism of groups.
+		\item The curvature map is a group homomorphism and $[c_1(L,h)] = c_1(L) \in H^{1,1}(X,\bbR) \cap H^2(X,\bbZ)$.
+		\item Let $(D,g)$ be a green divisor, or let $(L,h)$ be a hermitian line bundle and $s$ a nonzero meromorphic section, we have the Poincar\'e--Lelong equation:
+		      \[ \ddc g = c_1(\scrO(D),\|\cdot\|_g) - \delta_D \in \scrB^{1,1}_X(X) \quad \text{or} \quad - \ddc \log \|s\|_h = c_1(L,h) - \delta_{\divisor s} \in \scrB_X^{1,1}(X). \]
+	\end{enumerate}
 \end{theorem}
 \begin{proof}[References]
 	For (a), by \cref{prop:group-of-hermitian-line-bundles}, \cref{prop:group-of-green-divisors} and the Five Lemma.
@@ -1236,3 +1224,34 @@ Here $\varphi_i$ denotes its continuous extension to $U_i$.
 	For (c), see \cite[Chapter~V, \S 13, (13.2)--(13.3), and Chapter~III, \S 2, (2.15)]{Demailly-2012-ComplexAnalyticDifferential}.
 	For continuous metrics, the curvature and Poincar\'e--Lelong identities are understood in the sense of currents.
 \end{proof}
+
+By the curvature form, we can discuss the positivity of metrics.
+
+\begin{definition}\label{def:positivity-of-metrics}
+	Let $X$ be a complex manifold, $L$ a line bundle on $X$, and $\|\cdot\|$ a $\cinf$ metric on $L$.
+	We say that $\|\cdot\|$ is \emph{(semi)positive} if $c_1(L,\|\cdot\|)$ is (semi)positive.
+\end{definition}
+
+\begin{theorem}\label{thm:positivity-of-line-bundles-by-metric}
+	Let $X$ be a compact complex manifold and $L$ a line bundle on $X$.
+	\begin{enumerate}
+		\item (Kodira embedding theorem) The line bundle $L$ is ample iff there exists a positive $\cinf$-metric on $L$.
+		\item The line bundle $L$ is nef iff there exists a semipositive $\cinf$-metric on $L$.
+		\item big version
+		\item p.e. version
+	\end{enumerate}
+
+	\toai{fill, polish and references}
+
+	\Yang{}
+\end{theorem}
+
+
+
+
+
+
+
+
+
+
