@@ -1,0 +1,621 @@
+% !TeX root = metrized-line-bundles.tex
+\section{Metrized line bundles}
+
+\subsection{Hermitian line bundles in complex settings}\label{subsec:hermitian-line-bundles-complex}
+
+Let $X$ be a projective manifold.
+Recall that we have the exponential sequence
+\[ 0 \to \underline{\bbZ} \longrightarrow \scrO_X \xrightarrow{\ \exp(2\pi\upi - )\ } \scrO_X^* \to 0. \]
+and then the long exact sequence
+\[ \cdots \to H^1(X,\scrO_X^*) \xrightarrow{c_1} H^2(X, \underline{\bbZ}) \to H^2(X,\scrO_X) \to \cdots. \]
+The map $H^2(X, \underline{\bbZ}) \to H^2(X,\scrO_X)$ is given by
+\[ H^2(X,\underline{\bbZ}) \to H^2(X,\underline{\bbC}) \xrightarrow{\operatorname{pr}_{0,2}} H^{0,2}(X) \cong H^2(X,\scrO_X). \]
+Hence the image of $c_1$ is invariant under conjugation and in $H^{1,1}(X,\bbR)$
+Then we have the chern class map
+\[ c_1: \Pic(X) \cong H^1(X,\scrO_X^*) \longrightarrow H^{1,1}(X,\bbR) \cap H^2(X,\bbZ). \]
+In particular, we can associate every line bundle $L$ with a differential form class $c_1(L)$.
+But it is not a differential form.
+We hope to find a \textbf{canonical} differential form $\alpha$ to represent it, i.e., $[\alpha] = c_1(L)$.
+For this purpose, we need some finer structure on the line bundle, namely, the \emph{metric}.
+
+\begin{definition}\label{def:hermitian-line-bundles}
+	Let $X$ be a complex analytic space and $E$ be a holomorphic vector bundle on $X$.
+	A \emph{hermitian metric} on $E$ is a family of hermitian inner products \(h_x = \langle \cdot, \cdot \rangle_x\) on the fibers \(E_x\) for each \(x \in X\).
+	We call $h$ \emph{continuous} (resp. \emph{$\cinf$}) if for any local continuous sections (resp. $\cinf$-sections) \(s,t\) of \(E\), the function
+	\[
+		x \mapsto h_x(s,t) = \langle s(x), t(x) \rangle_x
+	\]
+	is continuous (resp. $\cinf$).
+	Many times, we only care about the norm $\|s\|_h \coloneqq \sqrt{h(s,s)}$ induced by $h$.
+	A holomorphic vector bundle with a hermitian metric is called a \emph{metrized vector bundle} or \emph{hermitian line bundle}, denoted by $\bar{E} = (E,\|\cdot\|)$.
+\end{definition}
+
+In this note, we will focus on the case of hermitian line bundles.
+
+\begin{example}\label{eg:hermitian-metric-on-trivial-bundle}
+	Let $X$ be a complex analytic variety and $L = \bbC \times X$ be the trivial line bundle.
+	The standard hermitian inner product gives a  hermitian metric on $L$.
+	For a local smooth section $f$ over $U \subset X$, we have
+	\[ \|f(x)\|_{\mathrm{tri}} = |f(x)|, \qquad x \in U. \]
+	More generally, given $\varphi \in \cinf_{X,\bbR}(X)$, we can construct a hermitian metric by
+	\[ \|f(x)\|_{\varphi} = \exp(\varphi(x))|f(x)|, \qquad x \in U. \]
+\end{example}
+
+\begin{example}\label[example]{eg:Fubini-Study_metric_on_O_1}
+	Let \(X =  \bbP^d\) be the complex projective space in the sense of Grothendieck, i.e., it is equipped with a universal quotient $\scrO^{ \oplus d+1} \surjmap \scrO(1) \to 0$.
+	Recall that on $U_k = \{X_k \neq 0\} \cong \bbA^d(\bbC)$ with coordinates $(X_i/X_k)_{i = 0,\cdots,\hat{k},\cdots,d}$, $\scrO(1)$ is given by
+	\begin{gather*}
+		\Gamma(U_k,\scrO(1);\cinf_{\bbP^d,\bbC}) = \Gamma(U_k,\scrO^{ \oplus d+1};\cinf_{\bbP^d,\bbC})/\sim \\
+		= \left\{\sum_{i = 0}^d f_i X_i \;\middle|\; f_i \in \cinf_{\bbP^d,\bbC}(U_k)\right\}\big/\left(\frac{X_i}{X_k}\cdot X_k \sim X_i,\ i = 0,\cdots,d\right).
+	\end{gather*}
+
+	On $\scrO_X^{ \oplus d+1} = \bigoplus_{i = 0}^d \scrO_X \cdot X_i$, we have the standard hermitian metric
+	\[ \left< \sum a_i X_i, \sum b_i X_i \right> \coloneqq \sum a_i \bar{b_i}, \qquad a_i,b_i \in \cinf_{X,\bbC}(U_k). \]
+	Using the metric, the quotient $\scrO^{ \oplus d+1} \xrightarrow{\pi} \scrO(1) \to 0$ $\cinf$-ly splits as
+	\[ \scrO^{ \oplus d+1} \cong \scrE \oplus \scrO(1), \qquad \scrE = \Ker \pi, \qquad \scrO(1) \cong (\scrE)^{\perp} \subset \scrO^{ \oplus d+1} .\]
+	The standard hermitian metric restricts to a hermitian metric $h_{\mathrm{FS}}$ on $\scrO(1)$.
+	This metric is called the \emph{Fubini-Study} metric.
+
+	Let us focus on the affine piece $U = \{X_0 \neq 0\} \cong \bbA^d(\bbC)$ with coordinates $(z_i = X_i/X_0)_{i = 1,\cdots,d}$.
+	As a $\cinf_{\bbP^d,\bbC}(U)$-module, $\Gamma(U, \scrE; \cinf_{\bbP^d,\bbC})$ has a basis $\{E_i = z_i \cdot X_0 - X_i\}_{i = 1,\ldots,d}$.
+	Set $F = X_0 + \sum_{i = 1}^d \overline{z_i} X_i \in \Gamma(U, \scrO^{ \oplus d+1}; \cinf_{\bbP^d,\bbC})$.
+	By some computation, we find that
+	\[ \left<E_i,F\right> = \left< z_i \cdot X_0 - X_i, X_0 + \sum_{i = 1}^d \overline{z_i} X_i \right> = z_i - z_i = 0, \quad \forall i = 1,\cdots, d. \]
+
+	And we have $\left<F,F\right> = 1 + \sum |z_i|^2$.
+	Since $F|_x \neq 0 \in \scrO^{ \oplus d+1}|_x$ for every $x \in U$, we have $\scrO(1)|_U \cong (\scrO \cdot F)|_U$.
+
+	Under the basis $F,E_1,\cdots,E_d$, we have
+	\[ X_0 = \frac{1}{1+\sum_{j = 1}^d|z_j|^2} F + \sum_{i = 1}^d \frac{\overline{z_i}}{1+\sum_{j = 1}^d|z_j|^2} E_i = \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F + \sum f_i E_i. \]
+	Hence
+	\[ \|X_0\|_{\mathrm{FS}}^{2} = \left< \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F, \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F \right> = \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2}. \]
+\end{example}
+
+
+\begin{definition}\label{def:tensor-product-of-metrics}
+	Let $X$ be a complex analytic variety and $\bar{L} = (L,\|\cdot\|)$, $\bar{L}_1 = (L_1,\|\cdot\|_1)$, $\bar{L}_2 = (L_2,\|\cdot\|_2)$ be metrized line bundles.
+
+	On the dual $L^{-1}$, there is a natural metric given by $\|f\|^{\vee} = |f(s)|/\|s\|$, for any $s \neq 0$.
+
+	On the tensor product $L_1 \otimes L_2$, there is a natural metric given by $s_1 \otimes s_2 \mapsto \|s_1\|\|s_2\|$.
+	With this metric, we define the \emph{tensor product of metrized line bundles} as $\bar{L}_1 \otimes \bar{L}_2 = (L_1 \otimes L_2, \|\cdot\|_1 \otimes \|\cdot\|_2)$.
+
+	Under tensor product, the isometry classes of continuously metrized holomorphic line bundles form an abelian group $\aPic(X)$.
+	Write $\aPic^\infty(X)$ for the subgroup of classes with smooth metrics.
+\end{definition}
+
+
+\begin{proposition}\label{prop:group-of-hermitian-line-bundles}
+	Let $X$ be a complex analytic variety.
+	There is an exact sequence
+	\[ 0 \longrightarrow \frac{\scrC_{X,\bbR}^0(X)}{\log|\scrO_X^*(X)|} \xrightarrow{\ a\ } \aPic(X) \longrightarrow \Pic(X) \longrightarrow 0, \]
+	where $a([u])$ is the trivial bundle with norm $\|z\|_u = e^{-u}|z|$,
+	and the last map forgets the metric.
+	The smooth version replacing $\scrC_{X,\bbR}^0(X)$ by $\cinf_{X,\bbR}(X)$ and $\aPic(X)$ by $\aPic^\infty(X)$ is also true.
+\end{proposition}
+\begin{proof}
+	Every holomorphic line bundle admits a smooth hermitian metric by a partition of unity.
+	And any metric on $\scrO$ is given by a $\scrC_{X,\bbR}$ function as in \cref{eg:hermitian-metric-on-trivial-bundle}.
+\end{proof}
+
+Under the correspondence of sections in a line bundle and Cartier divisors, the metric will become the \emph{green functions}.
+
+\begin{definition}\label{def:green-functions-for-a-divisor}
+	Let $X$ be a complex analytic variety.
+	Let $D = \{(U_i,f_i)\}$ be a Cartier divisor on $X$.
+	A \emph{green function of the divisor $D$} is a (real-valued) function $g \in \scrC_{X,\bbR}(X \setminus \Supp D)$ such that $g|_{U_i} + \log |f_i|$ can be extended to a continuous function on $U_i$.
+	The pair $(D,g)$ is called a \emph{green divisor}.
+
+	A green divisor is called \emph{principal} if it is of the form $\adiv f \coloneqq (\divisor f, -\log|f|)$ with $f \in \scrM_X^*(X)$.
+
+\end{definition}
+
+\begin{example}\label{eg:green-function-of-a-line}
+	Let $H = \{X_0 = 0\} \subset X = \bbP^d$ be a hyperplane.
+	With the notation in \cref{eg:green-function-of-lines-is-psh}, define on $X \setminus H$
+	\[ g_H([X]) \coloneqq \log\frac{\|X\|}{|X_0|} = -\rho_0([X]). \]
+	On $U_j = \{X_j \neq 0\}$, a local equation of $H$ is $f_j = X_0/X_j$.
+	On $U_j \setminus H$, we have
+	\[ g_H + \log|f_j| = \log\frac{\|X\|}{|X_j|}. \]
+	The right side extends smoothly to $U_j$, so $g_H$ is a smooth green function of $H$.
+\end{example}
+
+\begin{definition}\label{def:group-of-green-divisors}
+	Let $X$ be a complex analytic variety.
+	Given two green divisors $(D_1,g_1)$ and $(D_2,g_2)$, we define
+	\[ (D_1,g_1) + (D_2,g_2) \coloneqq (D_1 + D_2,g_1 + g_2), \quad
+		-(D_1,g_1) \coloneqq (-D_1,-g_1). \]
+	The continuous green divisors form an abelian group $\aCaDiv(X)$ under the operations.
+	Denote $\aCaCl(X) \coloneqq \aCaDiv(X)/\adiv(\scrM_X^*(X))$.
+\end{definition}
+
+\begin{proposition}\label{prop:group-of-green-divisors}
+	Let $X$ be a complex analytic variety.
+	There is an exact sequence
+	\[ 0 \longrightarrow \scrC_{X,\bbR}^0(X) \longrightarrow \aCaDiv(X) \longrightarrow \CaDiv(X) \longrightarrow 0. \]
+	The maps are $u \mapsto (0,u)$ and $(D,g) \mapsto D$.
+	Passing to classes gives
+	\[ 0 \longrightarrow \frac{\scrC_{X,\bbR}^0(X)}{\log|\scrO_X^*(X)|} \longrightarrow \aCaCl(X) \longrightarrow \operatorname{CaCl}(X) \longrightarrow 0, \]
+	with maps $[u] \mapsto [(0,u)]$ and $[(D,g)] \mapsto [D]$.
+\end{proposition}
+\begin{proof}
+	The first sequence is direct.
+	For the second sequence, a class with principal underlying divisor can be represented by $(0,u)$ after subtracting a principal green divisor.
+	Such a pair is principal exactly when $u = -\log|f|$ for a global holomorphic unit $f$.
+\end{proof}
+
+Finally, we compare the green divisors, metrized line bundles and forms as in the classical case.
+
+\begin{construction}\label{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}
+	Let $(D = \{(U_i,f_i)\},g)$ be a continuous green divisor on $X$.
+	On $U_i$, $\varphi_i \coloneqq g + \log|f_i|$ is a continuous function.
+	Here $\varphi_i$ denotes its continuous extension to $U_i$.
+	We have $\scrO(D)|_{U_i} \cong \scrO_{U_i} \cdot f_i^{-1}$ and we can define a metric on $\scrO(D)|_{U_i}$ by $\|a f_i^{-1}\|_g \coloneqq |a|\cdot \exp(-\varphi_i)$.
+	On the overlap, we have $\varphi_i = \varphi_j + \log |f_i/f_j|$.
+	If $af_i^{-1} = bf_j^{-1}$, we have
+	\[ \|a f_i^{-1}\|_g = |a|\cdot \exp(-\varphi_i) = |a| \cdot \exp(-\varphi_j) \cdot |f_j/f_i| = |b| \cdot \exp(-\varphi_j) = \|b f_j^{-1}\|_g. \]
+	Hence we get a globally defined metric $\|\cdot\|_g$ on $\scrO(D)$.
+	Let $s_D$ be the canonical meromorphic section of $\scrO(D)$, i.e., given by $f_i \cdot f_i^{-1}$ on $U_i$, then, on $X\setminus\operatorname{Supp}D$,
+	\[ \|s_D\| = |f_i| \cdot \exp(-\varphi_i) = |f_i| \cdot \exp(-g) \cdot |f_i^{-1}| = \exp(-g). \]
+	This gives a homomorphism
+	\begin{equation}\label{eq:green-divisor-to-metrized-line-bundles}
+		\aCaDiv(X) \longrightarrow \aPic(X), \qquad (D,g) \longmapsto (\scrO(D),\|\cdot\|_g).
+	\end{equation}
+
+	Conversely, we are given a metrized line bundle $(\scrL,\|\cdot\|)$ and a nonzero meromorphic section $s \in \Gamma(X,\scrL \otimes _{\scrO_X}\scrM_X)$.
+	Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
+	On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
+	Set $s = f_i \cdot e_i$ with $f_i \in \scrM_X^*(U_i)$.
+	Let $D = \divisor s = \{(U_i,f_i)\}$.
+	We can define a green function of $D$ by $g_s \coloneqq - \log \|s\|$.
+	On $U_i$, we have $g_s + \log |f_i| = \log |f_i| - \log |f_i| - \log \|e_i\| = -\log \|e_i\|$, which is continuous (or $\cinf$).
+\end{construction}
+
+\begin{construction}\label{constr:curvature-form-of-line-bundle}
+	Let $X$ be a complex manifold and $(\scrL, \|\cdot\|)$ be a continuously metrized line bundle.
+	Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
+	On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
+
+	The \emph{first chern curvature current} of $(\scrL, \|\cdot\|)$ is defined as
+	\[ c_1(\scrL, \|\cdot\|)|_{U_i} \coloneqq - \ddc \log \|e_i\|. \]
+	On the overlap, $c_1(\scrL, \|\cdot\|)|_{U_i} - c_1(\scrL, \|\cdot\|)|_{U_j} = -\ddc \log |h_{ij}| = 0$.
+	Hence we get a globally defined closed real $(1,1)$-current $c_1(\scrL, \|\cdot\|) \in \scrB_X^{1,1}(X)$.
+	If $\|\cdot\|$ is $\cinf$, then we get a smooth closed real $(1,1)$-form.
+\end{construction}
+
+\begin{example}\label{eg:green-divisor-and-forms-of-line-in-pn}
+	Let $D = H = \{X_0 = 0\} \subset X = \bbP^d$.
+	By \cref{eg:green-function-of-a-line}, we have the green function
+	\[ g_H = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right). \]
+	% \begin{align*}
+	% 	g_H       & = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right),      \\
+	% 	\varphi_j & = (g_H + \log |X_0/X_j|)|_{U_j} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right).
+	% \end{align*}
+	By \cref{eg:Fubini-Study_metric_on_O_1}, we have the Fubini-Study metric
+	\[ \|X_j\|_{\mathrm{FS}}^2 = \frac{|X_j|^2}{|X_0|^2 + \cdots + |X_d|^2}, \quad \forall j = 0,\cdots,d. \]
+	By \cref{eg:fubini-study-form-on-pn-as-kahler-manifold}, on $U_j = \{X_j \neq 0\}$,
+	we have the Fubini-Study form
+	\[ \omega_{\mathrm{FS}}|_{U_j} = \frac{1}{2} \ddc \log \left(\frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right). \]
+	Comparing with \cref{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}, we have
+	\[ \|\cdot\|_{g_H} = \|\cdot\|_{\mathrm{FS}}; \]
+	comparing with \cref{constr:curvature-form-of-line-bundle},
+	and noting that $\scrO(1)|_{U_j} \cong \scrO_{U_j} \cdot X_j$, we have
+	\[ \omega_{\mathrm{FS}} = c_1(\scrO(1), \|\cdot\|_{\mathrm{FS}}). \]
+
+	We know that $[\omega_{\mathrm{FS}}] = c_1(\scrO(1)) = [\delta_H]$.
+	By the $\ppbar$-lemma, we have $\omega_{\mathrm{FS}} - \delta_H = \ddc u$ for some real current of degree zero $u \in \scrB_X^0(X)$.
+	We compute $u$ when $d = 1$.
+	Here $0$ denotes $[0:1]$, and $\omega = \omega_{\mathrm{FS}}$.
+	It is determined up to a real constant by
+	\[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc u = \int_{\bbP^1} u \ddc f, \quad \forall f \in \cinf(\bbP^1). \]
+	First assume that $0 \notin \Supp f$.
+	Then we have
+	\[ \int_{\bbP^1} f \cdot (\omega - \delta_0) = \int_{\bbP^1} f \cdot \ddc (- \log \|X_0\|_{\mathrm{FS}}). \]
+	This suggests taking $u = g_H = -\log \|X_0\|_{\mathrm{FS}}$.
+	On $U_1 = \{X_1 \neq 0\} \cong \bbC$ with coordinates $z = X_0/X_1$, we have
+	\[ \ddc g_H = \frac{1}{2} \ddc \log \left( \frac{|X_0|^2 + |X_1|^2}{|X_1|^2} \right) + \ddc \log \left( \frac{|X_1|}{|X_0|} \right) = \omega_{\FS} - \ddc \log |z| = \omega_{\FS} - \delta_0. \]
+	We obtain $\ddc g_H = \omega_{\mathrm{FS}} - \delta_H$ on $\bbP^1$.
+\end{example}
+
+\begin{theorem}\label{thm:metrics-green-functions-and-forms}
+	Let \(X\) be a complex projective manifold.
+	\begin{enumerate}
+		\item The map $\aCaCl(X) \to \aPic(X)$ induced by \cref{eq:green-divisor-to-metrized-line-bundles} is an isomorphism of groups.
+		\item The curvature map is a group homomorphism and $[c_1(L,h)] = c_1(L) \in H^{1,1}(X,\bbR) \cap H^2(X,\bbZ)$.
+		\item Let $(D,g)$ be a green divisor, or let $(L,h)$ be a hermitian line bundle and $s$ a nonzero meromorphic section, we have the Poincar\'e--Lelong equation:
+		      \[ \ddc g = c_1(\scrO(D),\|\cdot\|_g) - \delta_D \in \scrB^{1,1}_X(X) \quad \text{or} \quad - \ddc \log \|s\|_h = c_1(L,h) - \delta_{\divisor s} \in \scrB_X^{1,1}(X). \]
+	\end{enumerate}
+\end{theorem}
+\begin{proof}[References]
+	For (a), by \cref{prop:group-of-hermitian-line-bundles}, \cref{prop:group-of-green-divisors} and the Five Lemma.
+
+	For (b), see the first chern class formula in \cite[Chapter~V, \S 9, Theorem~9.5]{Demailly-2012-ComplexAnalyticDifferential}.
+
+	For (c), see \cite[Chapter~V, \S 13, (13.2)--(13.3), and Chapter~III, \S 2, (2.15)]{Demailly-2012-ComplexAnalyticDifferential}.
+	For continuous metrics, the curvature and Poincar\'e--Lelong identities are understood in the sense of currents.
+\end{proof}
+
+By the curvature form, we can discuss the positivity of metrics.
+
+\begin{definition}\label{def:positivity-of-metrics}
+	Let $X$ be a complex manifold, $L$ a line bundle on $X$, and $\|\cdot\|$ a $\cinf$ metric on $L$.
+	We say that $\|\cdot\|$ is \emph{(semi)positive} if $c_1(L,\|\cdot\|)$ is (semi)positive.
+\end{definition}
+
+\begin{theorem}\label{thm:positivity-of-line-bundles-by-metric}
+	Let $X$ be a compact complex manifold and $L$ a line bundle on $X$.
+	\begin{latexmathchange}
+		Fix a smooth positive definite real $(1,1)$-form $\omega$ on $X$.
+		For a singular Hermitian metric $h$ on $L$, its local weight $\varphi = -\log\|e\|_h$ in a holomorphic frame $e$ is real and locally integrable.
+		The curvature current is locally $c_1(L,h) = \ddc\varphi$, as in \cref{constr:curvature-form-of-line-bundle}.
+	\end{latexmathchange}
+	\begin{enumerate}
+		\item (\latexdeleted{Kodira}\latexgrammar{Kodaira} embedding theorem) The line bundle $L$ is ample iff there exists a positive $\cinf$-metric on $L$.
+		\item The line bundle $L$ is nef iff \latexdeleted{there exists a semipositive $\cinf$-metric on $L$.}
+		      \begin{latexmathchange}
+			      for every $\varepsilon > 0$, there exists a smooth Hermitian metric $h_\varepsilon$ on $L$ with $c_1(L,h_\varepsilon) \geq -\varepsilon\omega$.
+		      \end{latexmathchange}
+		\item \latexdeleted{big version}
+		      \begin{latexmathchange}
+			      If $X$ is projective, $L$ is big iff there exists a singular Hermitian metric $h$ on $L$ with $c_1(L,h) \geq \varepsilon\omega$ for some $\varepsilon > 0$.
+		      \end{latexmathchange}
+		\item \latexdeleted{p.e. version}
+		      \begin{latexmathchange}
+			      The line bundle $L$ is pseudo-effective iff there exists a singular Hermitian metric $h$ on $L$ with $c_1(L,h) \geq 0$.
+		      \end{latexmathchange}
+	\end{enumerate}
+\end{theorem}
+
+\begin{latexmathchange}
+	For singular metrics and (a), see \cite[Definition~3.12 and Theorem~5.15]{Demailly-2012-AnalyticMethodsAlgebraic}.
+	For (b), see \cite[Proposition~6.10 and Definition~6.11]{Demailly-2012-AnalyticMethodsAlgebraic}, including the example following Definition~6.11 of a nef line bundle with no smooth semi-positive metric.
+	For (c) and (d), see \cite[Definitions~6.2 and~6.16 and Theorem~6.17]{Demailly-2012-AnalyticMethodsAlgebraic}.
+\end{latexmathchange}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Berkovich space, adic metric and model metric}\label{subsec:adic-metric-and-model-metric}
+
+On this subsection, fix a non-archimedean completed valuation field $\kk$.
+
+Let $X$ be a variety over $\kk$.
+Recall its Berkovich analytification.
+
+\begin{construction}\label{constr:berkovich-analytification}
+	Let $X$ be a variety over a complete valuation field $(\kk,|\cdot|)$.
+	For an affine open $U = \Spec \calO_X(U) \subset X$, its \emph{Berkovich analytification} is defined as
+	\[ U^\an \coloneqq \left\{  \text{  multiplicative seminorm } \rho: \calO_X(U) \to \bbR_{\geq 0} \text{ whose restriction on } \kk \text{ is } |\cdot| \right\}. \]
+	We have a natural \emph{forget map}:
+	\[ \frakf: U^\an \to |U|, \quad \rho \mapsto \rho^{-1}(0) \in \Spec \calO_X(U). \]
+	For every $x \in |U|$ corresponding to prime ideal $\wp_x \subset \calO_X(U)$, we have that $\frakf^{-1}(x)$ is the set of multiplicative norm on $\calO_X(U)/\wp_x$ extending the one on $\kk$.
+	And this is naturally bijective the absolute value on $\rkk(x) = \Frac(\calO_X(U)/\wp_x)$ extending the one on $\kk$.
+	Hence, we get
+	\[ U^\an = \left\{ (x,\gamma) \;\middle|\; x \in |U|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
+	Glue these affine pieces, we get a set
+	\[ X^\an = \left\{ (x,\gamma) \;\middle|\; x \in |X|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
+	Its topology is given by the weak topology with respect to the following maps
+	\begin{itemize}[nosep]
+		\item the forget map $\frakf: X^\an \to |X|, (x,\gamma) \mapsto x$, where $|X|$ is equipped with the Zariski topology;
+		\item For any affine $U \subset X^{\an}$, and any $f \in \calO_X(U)$, the map given by evaluation:
+		      \[ ev_f: U^\an \to \bbR_{\geq 0}, (x,|\cdot|_\gamma) \mapsto |\bar{f}|_\gamma, \quad \bar{f} \in \calO_X(U)/\wp_x \subset \rkk(x). \]
+		      \Yang{}
+	\end{itemize}
+	For our now propose, we only consider $X^\an$ as a topological space.
+	For more structure, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
+\end{construction}
+
+There are some useful construction and properties related to the Berkovich analytification.
+
+\begin{construction}\label{constr:related-construction-in-berkovich-space}
+	Let us recall some construction; see \cite[Section 9.1.1]{Yuan-Guo-2025-FirstCourseArakelov}.
+	\begin{itemize}
+		\item \emph{Completed residue field.} Let $X/\kk$ be a variety and $(x,\rho) \in X^\an$.
+		      The \emph{completed residue field} at $x$ is defined as the completion of $\rkk(x)$ with respect to $\rho$, denoted by $\scrH(x)$.
+		      It is an extension of $\kk$ as complete valuation fields.
+		\item \emph{Classical points.} Recall that for a finite extension $\bfl/\kk$ with $\kk$ completed valuation field, there exists a unique absolute valuation $\rho_{\bfl/\kk}$ on $\bfl$ extending the one on $\kk$.
+		      Then we have a map
+		      \[ \fraki: X(\overline{\kk}) \to X^\an, \qquad x \mapsto (x,\rho_{\rkk(x)/\kk}). \]
+		      It factor as $X(\overline{\kk}) \to X(\overline{\kk})/G_\kk = \{\text{cloesd points in } |X|\} \injmap X^\an$.
+		\item \emph{Reduction map.} Let $X/\kk$ be a projective variety with a projective integral model $\calX/\calO_\kk$.
+		      For every $x = (x,\rho) \in X^\an$, by the valuation criterion, we have the diagram
+		      \[
+			      \begin{tikzcd}
+				      \Spec \scrH(x) & \Spec \rkk(x) & \calX \\
+				      \Spec \calO_{\scrH(x)} = \{\scrH(x), \calk_{\scrH(x)}\} & & \Spec \calO_\kk = \{\kk,\calk\}.
+				      \arrow[from=1-1, to=1-2]
+				      \arrow[from=1-2, to=1-3, "x"]
+				      \arrow[from=1-1, to=2-1]
+				      \arrow[from=1-3, to=2-3]
+				      \arrow[from=2-1, to=2-3]
+				      \arrow[from=2-1, to=1-3, gray, "\exists! \tilde{x}"]
+			      \end{tikzcd}
+		      \]
+		      Set the reduction map as
+		      \[ \frakr_\calX: X^\an \to \calX_\calk, \qquad x \mapsto \tilde{x}(\calk_{\scrH(x)}). \]
+		      This reduction map $\frakr_\calX$ extends the reduction map of classical points in \cref{prop:spreading-out-for-berkovich} along $\fraki$.
+	\end{itemize}
+\end{construction}
+
+\begin{proposition}\label{prop:properties-of-berkovich-analytification}
+	Let $X,Y$ be varieties over $\kk$ with $\kk$ complete and non-archimedean.
+	\begin{enumerate}
+		\item A morphism $g:X \to Y$ induces a continuous (indeed analytic) $g^\an:X^\an \to Y^\an$.
+		\item The analytification $X^\an$ is compact (resp. connected) iff $X$ is proper over $\kk$ (resp. connected).
+		\item Let $\kkk$ be the completion of $\overline{\kk}$, we have $X^\an \cong X_\kkk^\an/G_\kk$ as topological spaces.
+	\end{enumerate}
+	\Yang{ref}
+	% \begin{enumerate}
+	% \item \emph{Functoriality} \latexdeleted{and commutative with base change}\latexgrammar{and compatibility with base change.}
+	% \begin{latexmathchange}
+	% A morphism $g:X \to Y$ induces a continuous $g^\an:X^\an \to Y^\an$, with
+	% \[ (h\circ g)^\an = h^\an\circ g^\an, \qquad (\id_X)^\an = \id_{X^\an}. \]
+	% For every complete isometric extension $\kk'/\kk$,
+	% \[ (X_{\kk'})^\an \cong X^\an\widehat\otimes_\kk\kk'. \]
+	% Here $\widehat\otimes$ denotes analytic base change.
+	% \end{latexmathchange}
+	% \item \latexdeleted{gaga, in particuler, compact}\latexgrammar{Properness and GAGA.}
+	% \begin{latexmathchange}
+	% If $X$ is projective, $X^\an$ is compact and Hausdorff.
+	% With its analytic structure, analytification gives
+	% \[ \operatorname{Coh}(X) \simeq \operatorname{Coh}(X^\an), \qquad H^i(X,\scrF) \cong H^i(X^\an,\scrF^\an) \quad(i \geq 0). \]
+	% In particular, $H^0(X,L) \cong H^0(X^\an,L^\an)$ for every line bundle $L$.
+	% \end{latexmathchange}
+	% \end{enumerate}
+	% \Yang{}
+	% \latexdeleted{To Ai: fill}
+\end{proposition}
+% \Needspace{14\baselineskip}
+% \begin{proof}[References for proof]
+% \leavevmode\par
+% \begin{latexmathchange}
+% On affine charts, $g^\an$ is restriction of seminorms along the map of coordinate rings; this gives functoriality.
+% Extension of scalars gives the stated analytic base change.
+% The closed unit polydiscs
+% \[ \{|X_j/X_i| \leq 1\text{ for all }j\} \subset \bbP^{N,\an}_\kk \quad(0 \leq i \leq N) \]
+% are compact and cover projective space.
+% A projective $X$ is a closed analytic subspace, hence compact; separatedness gives Hausdorffness.
+% The coherent-sheaf and cohomology comparisons are Berkovich GAGA; see \cite[\S\S 3.4--3.5]{Berkovich-2012-SpectralTheoryAnalytic}.
+% \end{latexmathchange}
+% \end{proof}
+
+Let us turn to the metric on line bundles.
+
+\begin{definition}\label{def:adic-metric}
+	Let $X$ be a variety over $\kk$ and $L$ a line bundle on $X$.
+	A \emph{continuous metric} on $L$ is a family of norms $\|\cdot\| = \{\|\cdot\|_{(x,\gamma)}\}$ such that
+	\begin{itemize}
+		\item $\|\cdot\|_{(x,\gamma)}$ is a norm on the $(\rkk(x),\gamma)$-vector space $L\otimes \rkk(x)$ for every $(x,\gamma) \in X^\an$;
+		\item for any local section $s \in \Gamma(L,U)$, the function $U^\an \to \bbR, (x,\gamma) \mapsto \|s(x)\|_{(x,\gamma)}$ is continuous.
+	\end{itemize}
+	If $\kk = K_v$ with $K$ number field and $v \in M_K$, we also say $\|\cdot\|$ a \emph{continuous $v$-adic metric}.
+	The pair $\bar L = (L,\|\cdot\|)$ is called a \emph{metrized line bundle}.
+\end{definition}
+
+As the archimedean case, we have the following definition.
+
+\begin{lemma}\label{lem:distance-of-two-non-archimead-metrics}
+	Let $X$ be a projective variety over $\kk$ and $L$ a line bundle on $X$.
+	All continuous metric on $L$ forms a complete metric space with distance
+	\[ \dist(\|\cdot\|_1, \|\cdot\|_2) \coloneqq \max_{x \in X^\an} \left| \log \frac{\|s(x)\|_1}{\|s(x)\|_2} \right|. \]
+\end{lemma}
+\begin{proof}
+	As the archimedean case, all continuous metrics on $L$ is a torsor of $\scrC(X^\an,\bbR)$.
+	The infinity norm on $\scrC(X^\an,\bbR)$ gives this metrics and it is well-defined and complete since $X^\an$ is compact by GAGA.
+\end{proof}
+
+
+\begin{example}\label{eg:standard-metrics-on-projective-space}
+	Let $\bbP^d$ with coordinates $[x_0:\cdots:x_d]$ and $L = \calO(1)$.
+	The following rule gives a continuous metric on $L$:
+	\[ X_k \mapsto \frac{|X_k|_v}{\max_{0 \leq i \leq d}|X_i|_v}. \]
+	This is called the \emph{standard metric} on $\calO(1)$.
+\end{example}
+
+Now we introduce a class of metric, which miraculously serves as a non-archimedean analoge of $\cinf$-hermitian metrics.
+
+First let see the complex case, $(X,L)/\bbC$.
+To determine a $\cinf$-hermitian metric $\|\cdot\|$ on $L$, we only need to choose an everywhere nonvanish $\cinf$-section $s$ with $\|s(x)\| = 1$ for all $x \in X$.
+So, choose an everywhere nonvanish $\cinf$-section $s$, we can get a hermitian metric on $L$ by $\|as\| \coloneqq |a|$ for any $\cinf$-function $a$.
+More generally, a $\cinf$-orthogonal frame, i.e., a collection of trivialization $\{(U_i,L|_{U_i} \cong \cinf_{X,\bbC} \cdot e_i)\}$ with transition function $e_i = f_{ij} e_j$ such that $|f_{ij}|=1$, determines a $\cinf$-hermitian metric on $L$ by $\|ae_i\| \coloneqq |a|$ for any $\cinf$-function $a$.
+Hence, a $\cinf$-hermitian metric is determined by a collection of transition functions $\{f_{ij}\}$, where
+\[ \bigl( f_{ij}: U_{ij} \to S^1 = \{|z|=1\} \subset \bbC^* \bigr) \in \cinf_{X,S^1}(U_{ij}). \]
+That is, an element in $H^1(X, \cinf_{X,S^1})$ that has image $[L] \in H^1(X,\calO_X^*) \subset H^1(X,\cinf_{X,\bbC^*})$.
+
+On the non-archimedean place, we have no good $\cinf$-functions.
+However, the elements of norm $1$ has some very good structure, namely, we can consider $(\kk^\circ)^*$, the multiplicative group of the ring of integers.
+Hence, the question becomes, what is a suitable function class (?).
+\[ \bigl( f_{ij}: U_{ij} \to (\kk^\circ)^* = \{|a|=1\} \subset \kk^*\bigr) \in (?). \]
+For a scheme $\calY/(\kk^\circ)$, there is a natural class of functions $\calY \to (\kk^\circ)^*$ given by $\calO_\calY^*$.
+Therefore, for the variety $X/\kk$, the natural way should be that taking an integral model $\calX/(\kk^\circ)$ and by $X \to \calX \to (\kk^\circ)^*$.
+In this way, such a metric should be given by an element in $H^1(\calX,\calO_\calX^*)$ with image $[L] \in H^1(X,\calO_X^*)$.
+
+\begin{construction}\label{constr:model-metric}
+	Let $X$ be a projective variety over $\kk$ and $L$ line bundle on $X$.
+	Given an integral model $(\calX,\calL)$, where $\calX$ is an integral model of $X$, $\calL$ a line bundle on $\latexdeletedmath{X}\latexaddedmath{\calX}$ with an isomorphism $\calL|_X \cong L$,
+	then we can define a \emph{model metric} $\|\cdot\|_{(\calX,\calL)}$ by the frame of $\calL$ on $X$.
+	More explicitly, let $\{(\calU_i,\calL|_{\calU_i} = \calO_{\calU_i} \cdot e_i) \}$ be a trivialization of $\calL$.
+	\latexdeleted{This also gives a trivialization}
+	\[ \latexdeletedmath{\{((\calU_i \cap X \eqqcolon U_i)^{\an}, L|_{U_i}^{\an} = \calL|_{U_i}^{\an} \cong \scrO_{U_i^\an} \cdot e_i\}} \]
+	\latexdeleted{of $L^\an$ on $X^\an$.}
+	\latexdeleted{For any local continuous section $ae_i$, set $\|ae_i(x)\|_{(\calX,\calL)}\coloneqq|a|_x$.}
+	\begin{latexmathchange}
+		The unit-frame rule is used on reduction tubes:
+		\[ V_i \coloneqq \frakr_\calX^{-1}(\calU_i\cap\calX_\calk), \qquad \|ae_i(x)\|_{(\calX,\calL)} \coloneqq |a(x)|\quad(x \in V_i). \]
+		The $V_i$ are analytic domains covering $X^\an$.
+		On $V_i\cap V_j$, the transition $u_{ij}$ and its inverse are integral at the reduction of $x$, hence
+		\[ |u_{ij}(x)| \leq 1, \qquad |u_{ij}^{-1}(x)| \leq 1, \qquad |u_{ij}(x)| = 1. \]
+		Thus the local rules agree and give a continuous metric.
+	\end{latexmathchange}
+
+	For latter use, we also need a version with rational coefficients.
+	Given an integral model $(\calX,\calM)$ of $(X,L^{\otimes m})$, the \emph{model metric (with rational coefficients)} of $(\calX,\calM, m)$ is defined as
+	\[ \|s\|_{(\calX,\calM,m)} \coloneqq \|s^{\otimes m}\|_{(\calX,\calM)}^{1/m}.\]
+\end{construction}
+
+\Needspace{16\baselineskip}
+\begin{remark}\label{rmk:generic-fiber-and-reduction-domains}
+	\leavevmode\par
+	\begin{latexmathchange}
+		The frame $e_i$ does trivialize $L^\an$ on $U_i^\an$, where $U_i = \calU_i\cap X$.
+		The smaller domain $V_i \subset U_i^\an$ requires the reduction of $x$ to lie in $\calU_i\cap\calX_\calk$.
+		For example, take $(\calX,\calL) = (\bbP^1_{\kk^\circ},\calO(1))$, with
+		\[ \calU_0 = \{X_0 \ne 0\}, \qquad \calU_1 = \{X_1 \ne 0\}, \qquad t = X_1/X_0. \]
+		Then
+		\[ U_0^\an = (\bbA^1_\kk)^\an, \qquad V_0 = \{x \in U_0^\an : |t(x)| \leq 1\}. \]
+		Choose $\pi \in \kk$ with $0 < |\pi| < 1$.
+		The point $x = [1:\pi^{-1}]$ belongs to $U_0^\an$, but
+		\[ x = [\pi:1] \quad\Longrightarrow\quad \frakr_\calX(x) = [0:1] \notin \calU_0\cap\calX_\calk, \qquad x \notin V_0. \]
+		Moreover,
+		\[ U_0^\an\cap U_1^\an = (\bbG_{m,\kk})^\an, \qquad V_0\cap V_1 = \{x \in (\bbG_{m,\kk})^\an : |t(x)| = 1\}. \]
+		The frames $e_0 = X_0$, $e_1 = X_1$ satisfy $e_1 = te_0$.
+		Although $t \in \calO_\calX(\calU_0\cap\calU_1)^*$, we have $|t(x)| = |\pi|^{-1} > 1$ at the above point.
+		Thus the prescriptions $\|e_0\| = \|e_1\| = 1$ agree on $V_0\cap V_1$, but not on the whole $U_0^\an\cap U_1^\an$.
+	\end{latexmathchange}
+\end{remark}
+
+\begin{example}\label{eg:model-metric-by-standard-p1-and-blowup}
+	Let $X = \bbP^1_\kk$ and $L = \calO_X$.
+
+
+
+	Consider the standard model $(\bbP^d_{\calO_\kk},\calO(1))$ of $(\bbP^d_{\kk},\calO(1))$.
+
+
+	Let $\|\cdot\|$ be the standard metric on $(\bbP^d,\calO(1))$.
+
+	\Yang{}
+\end{example}
+
+\begin{example}\label{eg:standard-metric-are-model-metric}
+	Consider the standard model $(\bbP^d_{\calO_\kk},\calO(1))$ of $(\bbP^d_{\kk},\calO(1))$.
+
+
+	Let $\|\cdot\|$ be the standard metric on $(\bbP^d,\calO(1))$.
+
+	\Yang{}
+\end{example}
+
+Recall that in the archimedean case, any $\cinf_{-,\bbR}$-function can be got by $-\log \|1\|$ for some $\cinf$-metric $\|\cdot\|$ on $\scrO_X$.
+By this way, we have the following define.
+
+\begin{definition}\label{def:model-function-over-na-place}
+	Let $X$ be a projective variety over $\kk$.
+	A \emph{model function} on $X$ is a function $X^\an \to \bbR$ of form $- \log \|1\|_{(\calX,\calL,m)}$, where $(\calX,\calL,m)$ is a model of $(X,\calO_X)$ and $1 \in \calO_X(X)$ is the canonical section.
+\end{definition}
+
+\Needspace{18\baselineskip}
+\begin{example}\label{eg:model-function}
+	\latexdeleted{To Ai: give some example and nonexample of model function}
+	\begin{latexmathchange}
+		Let $\pi$ be a uniformizer of $K_v$.
+		Since the special fiber of a model is the divisor of $\pi$, every rational multiple of $-\log|\pi|_v$ is a constant model function.
+
+		For a nonconstant example, let $X = \bbP^1_K$ with affine coordinate $z$ and put
+		\[ \varphi(z) \coloneqq \log\frac{\max\{|\pi|_v,|z|\}}{\max\{1,|z|\}}. \]
+		The expression extends continuously to $\bbP^{1,\an}_{\bbC_v}$, with value $0$ at $\infty$.
+		It is a model function: on $\bbP^1_{K_v^\circ}$, take the vertical ideal $(\pi,z)$ on the chart $z \neq \infty$ and the unit ideal on the other chart.
+		Its blowup makes the ideal invertible; the negative of the exceptional divisor gives $\varphi$.
+
+		The continuous function $\varphi^2$ is \emph{not} a model function.
+		Indeed, on the segment of Gauss points $x_{0,r}$ with $|\pi|_v \leq r \leq 1$,
+		\[ \varphi(x_{0,r}) = \log r, \qquad \varphi^2(x_{0,r}) = (\log r)^2. \]
+		A rational model function restricts to a piecewise affine function of $\log r$ with finitely many pieces,
+		whereas $(\log r)^2$ does not.
+		For the piecewise affine behavior on skeleta, see \href{https://gubler.app.uni-regensburg.de/Publikationen/1404.7044v1.pdf}{Gubler--Rabinoff--Werner}.
+	\end{latexmathchange}
+\end{example}
+
+\begin{proposition}\label{prop:basic-properties-of-model-function}
+	Let $X/\kk$ be a projective variety.
+	, with $\kk$ complete, nontrivially valued and non-archimedean.
+	Write $\scrC^\rmM(X)$ for the rational model functions.
+	\begin{enumerate}
+		\item For $f,g \in \scrC^\rmM(X)$ and $a,b \in \bbQ$, $af+bg \in \scrC^\rmM(X)$.
+		\item If $f,g \in \scrC^\rmM(X)$, then $\max\{f,g\},\min\{f,g\} \in \scrC^\rmM(X)$.
+		\item The $\bbQ$-vector space $\scrC^\rmM(X)$ is dense in $(\scrC(X^\an,\bbR), \|\cdot\|_\infty)$.
+	\end{enumerate}
+	\Yang{}
+\end{proposition}
+% \begin{proof}[References for proof]
+% \leavevmode\par
+% \Yang{}
+% \begin{latexmathchange}
+% On a common model, write $f = \varphi_D$, $g = \varphi_E$ for vertical rational Cartier divisors, with $\varphi_D = -\log\|1\|_{\calO(D)}$.
+% Then $af+bg = \varphi_{aD+bE}$.
+% After clearing denominators, blow up the sum of the corresponding vertical fractional ideals.
+% Its invertible pullback induces $\max\{f,g\}$; use $\min\{f,g\} = -\max\{-f,-g\}$.
+% See \cite[Proposition~3.12]{Gubler-Martin-2019-ZhangSemipositiveMetrics}.
+% \end{latexmathchange}
+% \begin{latexmathchange}
+% For $L = \calO_X$, uniform approximation of a continuous metric by piecewise $\bbQ$-linear metrics gives the density statement.
+% On proper $X$, these are precisely rational model metrics; see \cite[Theorems~1.1 and~2.17]{Gubler-Martin-2019-ZhangSemipositiveMetrics}.
+% Nontriviality of the valuation is needed here: it supplies the dense group of constant model functions $\bbQ\log|a|$, for $0 < |a| < 1$.
+% \end{latexmathchange}
+% \end{proof}
+
+\Needspace{16\baselineskip}
+\begin{remark}\label{rmk:tropical-semiring-and-model-function}
+	\latexdeleted{The model functions usual does not form a ring since it cannot take multiplication.}
+	\latexdeleted{but To Ai: fill this remark}
+	\begin{latexmathchange}
+		Model functions form a $\bbQ$-vector space and are closed under pointwise maximum and minimum.
+		For sums and rational multiples, pass to a common model and add or scale the vertical divisors.
+		To form a maximum, after passing to a common model, blow up the sum of the corresponding vertical fractional ideals so that it becomes invertible.
+		The resulting model function is the pointwise maximum; the minimum follows by taking negatives.
+
+		Define tropical operations by
+		\[ \varphi \oplus \psi \coloneqq \max\{\varphi,\psi\}, \qquad \varphi \odot \psi \coloneqq \varphi + \psi. \]
+		After adjoining the constant function $-\infty$, these operations make $\calM_v(X) \cup \{-\infty\}$ an idempotent semiring,
+		with tropical zero $-\infty$ and tropical unit the ordinary zero function.
+		Ordinary pointwise products need not be model functions, as $\varphi^2$ in the preceding example shows.
+	\end{latexmathchange}
+\end{remark}
+
+
+By the model metric, we can define the positivity of non-archimedean continuous metrics.
+
+\begin{definition}\label{def:semipositive-local-metric}
+	Let $X$ be a projective variety over $\kk$ and $L$ a line bundle on $X$.
+	A model metric $\|\cdot\|_{(\calX,\calL,m)}$ is called \emph{semipositive} if $\calL$ is relatively nef, that is, $\deg(\calL|_C) \geq 0$ for every integral curve $C$ in the special fiber.
+	A continuous metric is called \emph{semipositive} if it is a uniform limit of semipositive model metrics.
+\end{definition}
+
+\begin{lemma}\label{lem:semipositive-is-well-defined}
+	Let $X$ be a projective variety over $\kk$, $L$ a line bundle on $X$ and $\|\cdot\|$ a model metric on $L$.
+	Then $\|\cdot\|$ is semipositive as model metric iff as continuous metric.
+	\Yang{}
+\end{lemma}
+
+\begin{definition}\label{def:Chambert-Loir-measure}
+	Let $X$ and
+	Let $\bar L$ be nef, with $L$ big.
+	At every place $v$, there is a positive measure $c_1(\bar L_v)^d$ on $X_v^\an$ of total mass $\deg_L(X)$.
+	At an infinite place it is the Bedford--Taylor product of the curvature current.
+	At a finite place it is the Chambert-Loir measure: for model metrics it is obtained from intersection degrees on the special fiber, and semipositive metrics are treated by weak limits.
+	We set
+	\[ \mu_{\bar L,v} \coloneqq \frac{c_1(\bar L_v)^d}{\deg_L(X)}. \]
+	Thus $\mu_{\bar L,v}$ is a probability measure.
+	\Yang{}
+\end{definition}
+
