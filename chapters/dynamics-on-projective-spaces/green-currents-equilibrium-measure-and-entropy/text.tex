@@ -4,12 +4,12 @@
 The main references are \cite{Dinh-Sibony-2010-DynamicsSeveralComplex}.
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:green-currents-and-equilibrium-measure}]{Green currents and equilibrium measure}
+\subsection{Green currents and equilibrium measure}\label{subsec:green-currents-and-equilibrium-measure}
 
 Throughout this section, $d$ denotes the dimension of $\bbP^d=X$, and $q \geq 2$ denotes the polarization degree,
 so that $f^*\scrO_{\bbP^d}(1) \cong \scrO_{\bbP^d}(q)$.
 
-\begin{definition}[label=\labelNFM{def:green-currents-of-dynamics}, status=draft, tag=0000000]
+\begin{definition}\label{def:green-currents-of-dynamics}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	The \emph{Green current} of $f$ is defined as
 	\[ T_f \coloneqq \lim_{n \to \infty} \frac{(f^n)^*\omega_\FS}{q^n} \in \scrB^{1,1}(X). \]
@@ -19,7 +19,7 @@ so that $f^*\scrO_{\bbP^d}(1) \cong \scrO_{\bbP^d}(q)$.
 	is called the \emph{Green function} of $f$.
 \end{definition}
 
-\begin{example}[label=\labelNFM{eg:green-currents-of-power-map}, status=draft, tag=0000000]
+\begin{example}\label{eg:green-currents-of-power-map}
 	Let $f: \bbP^1 \to \bbP^1$ be given by $z \mapsto z^q$.
 	View $\bbP^1(\bbC) = \bbC \cup \{\infty\}$.
 	On $\bbC$,
@@ -44,13 +44,13 @@ so that $f^*\scrO_{\bbP^d}(1) \cong \scrO_{\bbP^d}(q)$.
 	\[ g = \log \frac{ \max \{ |z|, 1 \} }{ (|z|^2 + 1)^{1/2} }. \]
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:green-currents-of-z2+c}, status=draft, tag=0000000]
+\begin{example}\label{eg:green-currents-of-z2+c}
 	Let $f_t: \bbP^1 \to \bbP^1$ be given by $z \mapsto z^2 + t$.
 	By \cref{rmk:Julia-set-of-order1-and-usual-Julia-set}, the $\Supp T_{f_t}$ is the Julia set.
 	See \cite{Graven-2026-ComplexDynamicsVisualization} for a visualization.
 \end{example}
 
-\begin{proposition}[label=\labelNFM{prop:basic-properties-of-green-currents}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:basic-properties-of-green-currents}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	\begin{enumerate}
 		\item The Green function $g$ of $f$ is continuous on $\bbP^d$.
@@ -77,18 +77,18 @@ so that $f^*\scrO_{\bbP^d}(1) \cong \scrO_{\bbP^d}(q)$.
 \end{proof}
 
 
-\begin{definition}[label=\labelNFM{def:equilibrium-measure-and-julia-sets}, status=draft, tag=0000000]
+\begin{definition}\label{def:equilibrium-measure-and-julia-sets}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	We define $T_f^p = T_f^{\wedge p}$ and $J_p(f) \coloneqq \Supp T_f^p$, called the \emph{Julia set of order $p$} of $f$.
 	For $p = d$, we set $\mu_f \coloneqq T_f^d$, called the \emph{equilibrium measure} of $f$.
 \end{definition}
 
-\begin{remark}[label=\labelNFM{rmk:Julia-set-of-order1-and-usual-Julia-set}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:Julia-set-of-order1-and-usual-Julia-set}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	The Julia set of order $1$, $J_1(f)$, coincides with the usual Julia set; see \cite[Theorem 1.22]{Dinh-Sibony-2010-DynamicsSeveralComplex}.
 \end{remark}
 
-\begin{theorem}[label=\labelNFM{thm:equidistribution-of-backforward-orbit-and-periodic-points}, status=draft, tag=0000000]
+\begin{theorem}\label{thm:equidistribution-of-backforward-orbit-and-periodic-points}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	Let $\calE_f$ be the totally invariant locus of $f$.
 	Set $P_n = f^{-n}(a)$ for $a \notin \calE_f$ (backward orbit case) or $P_n = \Per_n(f) = \Fix(f^n)$ (periodic point case).
@@ -97,7 +97,7 @@ so that $f^*\scrO_{\bbP^d}(1) \cong \scrO_{\bbP^d}(q)$.
 	\[ \delta_{P_n} \coloneqq \frac{1}{\# P_n} \sum_{y \in P_n} \delta_y \to \mu_f. \]
 \end{theorem}
 
-\begin{remark}[label=\labelNFM{rmk:the-totally-invariant-locus-and-its-linearity}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:the-totally-invariant-locus-and-its-linearity}
 	The exceptional, or totally invariant, locus $\calE_f$ is the largest proper algebraic subset satisfying $f^{-1}(\calE_f) = \calE_f = f(\calE_f)$.
 	Equivalently, it is the union of the proper totally invariant algebraic subsets.
 	There are only finitely many such subsets; see \cite[Theorem 1.47]{Dinh-Sibony-2010-DynamicsSeveralComplex}.
@@ -187,7 +187,7 @@ Here we give a proof using the arithmetic equidistribution under some extra assu
 	Combining with \cref{eq:estimation-in-proof-of-equidistribution-by-arithmetic-equidistribution}, we are done.
 \end{proof}
 
-\begin{lemma}[label=\labelNFM{lem:the-chow-cycle-of-graph-of-f-on-pn}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:the-chow-cycle-of-graph-of-f-on-pn}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	\begin{align*}
 		\CH^*(\bbP^d\times\bbP^d) & \cong (\bbZ[L_1]/L_1^{d+1})\otimes(\bbZ[L_2]/L_2^{d+1}) \\
@@ -210,7 +210,7 @@ Here we give a proof using the arithmetic equidistribution under some extra assu
 	The conclusion follows.
 \end{proof}
 
-\begin{lemma}[label=\labelNFM{lem:dimension-drop-of-intersection-of-general-hypersurface}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:dimension-drop-of-intersection-of-general-hypersurface}
 	Let $Z \subset \bbP^d$ be a subvariety of dimension $r$ and $V \subset H^0(\bbP^d,\calO(k))$ a linear system such that $\dim \Bs |V| = 0$.
 	Then there exist $H_1,\cdots,H_r \in |V|$ such that $\dim Z \cap H_1 \cap \cdots \cap H_r \leq 0$.
 \end{lemma}
@@ -221,7 +221,7 @@ Here we give a proof using the arithmetic equidistribution under some extra assu
 \end{proof}
 
 
-\begin{remark}[label=\labelNFM{rmk:comments-on-the-proof-of-dynamical-distribution-by-arithmetic-distribution}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:comments-on-the-proof-of-dynamical-distribution-by-arithmetic-distribution}
 	There are some comments on the above conditional proof of \cref{thm:equidistribution-of-backforward-orbit-and-periodic-points}.
 	\begin{enumerate}
 		\item The assumption (a) in the proof is for the use of the arithmetic equidistribution.
@@ -263,18 +263,18 @@ Here we give a proof using the arithmetic equidistribution under some extra assu
 
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:lyapunov-exponent-and-entropy}]{Lyapunov exponents and entropy}
+\subsection{Lyapunov exponents and entropy}\label{subsec:lyapunov-exponent-and-entropy}
 
 \Yang{this subsection is left to complete in future}
 
-\begin{proposition}[label=\labelNFM{prop:equilibrium-measure-is-of-maximal-entropy}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:equilibrium-measure-is-of-maximal-entropy}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	Then $\mu_f$ is of maximal measure entropy $h(\mu_f) = d\log q$.
 	\Yang{}
 \end{proposition}
 
 
-\begin{definition}[label=\labelNFM{def:lyapunov-exponent}, status=draft, tag=0000000]
+\begin{definition}\label{def:lyapunov-exponent}
 	Let $f: \bbP^d \to \bbP^d$ be a $q$-polarized endomorphism.
 	Its \emph{Lyapunov exponent} is defined as
 	\[ L(f) \coloneqq \int_{\bbP^d} \log \|\Lambda^d \upd f_z \|_{\FS} \upd \mu_f. \]

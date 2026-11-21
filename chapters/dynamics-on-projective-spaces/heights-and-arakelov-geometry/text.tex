@@ -7,7 +7,7 @@ We also refer to \cite[Appendices~A.5--A.6 and \S 5.4]{Yuan-Zhang-2026-AdelicLin
 
 We will use the language of Berkovich space, for reference, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
 
-\begin{notation}[label=\labelNFM{not:berkovich-space-and-a-geometry}, status=draft, tag=0000000]
+\begin{notation}\label{not:berkovich-space-and-a-geometry}
 	We fix some notations that will be frequently used in this section.
 	\begin{itemize}
 		\item A \emph{valuation field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
@@ -42,7 +42,7 @@ We will use the language of Berkovich space, for reference, see \cite{Berkovich-
 	\Yang{}
 \end{notation}
 
-\begin{proposition}[label=\labelNFM{prop:spreading-out-for-berkovich}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:spreading-out-for-berkovich}
 	Let $R$ be a domain with fraction field $\kk$, and let $X/\kk$ be a projective variety.
 	\begin{enumerate}
 		\item There exists $U \subset \Spec R$ non-empty such that $X$ has an integral model over $U$.
@@ -97,14 +97,14 @@ We will use the language of Berkovich space, for reference, see \cite{Berkovich-
 
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:adic-metric-and-model-metric}]{Berkovich space, adic metric and model metric}
+\subsection{Berkovich space, adic metric and model metric}\label{subsec:adic-metric-and-model-metric}
 
 On this subsection, fix a non-archimedean completed valuation field $\kk$.
 
 Let $X$ be a variety over $\kk$.
 Recall its Berkovich analytification.
 
-\begin{construction}[label=\labelNFM{constr:berkovich-analytification}, status=draft, tag=0000000]
+\begin{construction}\label{constr:berkovich-analytification}
 	Let $X$ be a variety over a complete valuation field $(\kk,|\cdot|)$.
 	For an affine open $U = \Spec \calO_X(U) \subset X$, its \emph{Berkovich analytification} is defined as
 	\[ U^\an \coloneqq \left\{  \text{  multiplicative seminorm } \rho: \calO_X(U) \to \bbR_{\geq 0} \text{ whose restriction on } \kk \text{ is } |\cdot| \right\}. \]
@@ -129,7 +129,7 @@ Recall its Berkovich analytification.
 
 There are some useful construction and properties related to the Berkovich analytification.
 
-\begin{construction}[label=\labelNFM{constr:related-construction-in-berkovich-space}, status=draft, tag=0000000]
+\begin{construction}\label{constr:related-construction-in-berkovich-space}
 	Let us recall some construction; see \cite[Section 9.1.1]{Yuan-Guo-2025-FirstCourseArakelov}.
 	\begin{itemize}
 		\item \emph{Completed residue field.} Let $X/\kk$ be a variety and $(x,\rho) \in X^\an$.
@@ -159,7 +159,7 @@ There are some useful construction and properties related to the Berkovich analy
 	\end{itemize}
 \end{construction}
 
-\begin{proposition}[label=\labelNFM{prop:properties-of-berkovich-analytification}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:properties-of-berkovich-analytification}
 	Let $X,Y$ be varieties over $\kk$ with $\kk$ complete and non-archimedean.
 	\begin{enumerate}
 		\item A morphism $g:X \to Y$ induces a continuous (indeed analytic) $g^\an:X^\an \to Y^\an$.
@@ -203,7 +203,7 @@ There are some useful construction and properties related to the Berkovich analy
 
 Let us turn to the metric on line bundles.
 
-\begin{definition}[label=\labelNFM{def:adic-metric}, status=draft, tag=0000000]
+\begin{definition}\label{def:adic-metric}
 	Let $X$ be a variety over $\kk$ and $L$ a line bundle on $X$.
 	A \emph{continuous metric} on $L$ is a family of norms $\|\cdot\| = \{\|\cdot\|_{(x,\gamma)}\}$ such that
 	\begin{itemize}
@@ -216,7 +216,7 @@ Let us turn to the metric on line bundles.
 
 As the archimedean case, we have the following definition.
 
-\begin{lemma}[label=\labelNFM{lem:distance-of-two-non-archimead-metrics}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:distance-of-two-non-archimead-metrics}
 	Let $X$ be a projective variety over $\kk$ and $L$ a line bundle on $X$.
 	All continuous metric on $L$ forms a complete metric space with distance
 	\[ \dist(\|\cdot\|_1, \|\cdot\|_2) \coloneqq \max_{x \in X^\an} \left| \log \frac{\|s(x)\|_1}{\|s(x)\|_2} \right|. \]
@@ -227,7 +227,7 @@ As the archimedean case, we have the following definition.
 \end{proof}
 
 
-\begin{example}[label=\labelNFM{eg:standard-metrics-on-projective-space}, status=draft, tag=0000000]
+\begin{example}\label{eg:standard-metrics-on-projective-space}
 	Let $\bbP^d$ with coordinates $[x_0:\cdots:x_d]$ and $L = \calO(1)$.
 	The following rule gives a continuous metric on $L$:
 	\[ X_k \mapsto \frac{|X_k|_v}{\max_{0 \leq i \leq d}|X_i|_v}. \]
@@ -252,7 +252,7 @@ For a scheme $\calY/(\kk^\circ)$, there is a natural class of functions $\calY \
 Therefore, for the variety $X/\kk$, the natural way should be that taking an integral model $\calX/(\kk^\circ)$ and by $X \to \calX \to (\kk^\circ)^*$.
 In this way, such a metric should be given by an element in $H^1(\calX,\calO_\calX^*)$ with image $[L] \in H^1(X,\calO_X^*)$.
 
-\begin{construction}[label=\labelNFM{constr:model-metric}, status=draft, tag=0000000]
+\begin{construction}\label{constr:model-metric}
 	Let $X$ be a projective variety over $\kk$ and $L$ line bundle on $X$.
 	Given an integral model $(\calX,\calL)$, where $\calX$ is an integral model of $X$, $\calL$ a line bundle on $\latexdeletedmath{X}\latexaddedmath{\calX}$ with an isomorphism $\calL|_X \cong L$,
 	then we can define a \emph{model metric} $\|\cdot\|_{(\calX,\calL)}$ by the frame of $\calL$ on $X$.
@@ -276,7 +276,7 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 \end{construction}
 
 \Needspace{16\baselineskip}
-\begin{remark}[label=\labelNFM{rmk:generic-fiber-and-reduction-domains}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:generic-fiber-and-reduction-domains}
 	\leavevmode\par
 	\begin{latexmathchange}
 		The frame $e_i$ does trivialize $L^\an$ on $U_i^\an$, where $U_i = \calU_i\cap X$.
@@ -296,7 +296,7 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 	\end{latexmathchange}
 \end{remark}
 
-\begin{example}[label=\labelNFM{eg:model-metric-by-standard-p1-and-blowup}, status=draft, tag=0000000]
+\begin{example}\label{eg:model-metric-by-standard-p1-and-blowup}
 	Let $X = \bbP^1_\kk$ and $L = \calO_X$.
 
 
@@ -309,7 +309,7 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 	\Yang{}
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:standard-metric-are-model-metric}, status=draft, tag=0000000]
+\begin{example}\label{eg:standard-metric-are-model-metric}
 	Consider the standard model $(\bbP^d_{\calO_\kk},\calO(1))$ of $(\bbP^d_{\kk},\calO(1))$.
 
 
@@ -321,13 +321,13 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 Recall that in the archimedean case, any $\cinf_{-,\bbR}$-function can be got by $-\log \|1\|$ for some $\cinf$-metric $\|\cdot\|$ on $\scrO_X$.
 By this way, we have the following define.
 
-\begin{definition}[label=\labelNFM{def:model-function-over-na-place}, status=draft, tag=0000000]
+\begin{definition}\label{def:model-function-over-na-place}
 	Let $X$ be a projective variety over $\kk$.
 	A \emph{model function} on $X$ is a function $X^\an \to \bbR$ of form $- \log \|1\|_{(\calX,\calL,m)}$, where $(\calX,\calL,m)$ is a model of $(X,\calO_X)$ and $1 \in \calO_X(X)$ is the canonical section.
 \end{definition}
 
 \Needspace{18\baselineskip}
-\begin{example}[label=\labelNFM{eg:model-function}, status=draft, tag=0000000]
+\begin{example}\label{eg:model-function}
 	\latexdeleted{To Ai: give some example and nonexample of model function}
 	\begin{latexmathchange}
 		Let $\pi$ be a uniformizer of $K_v$.
@@ -348,7 +348,7 @@ By this way, we have the following define.
 	\end{latexmathchange}
 \end{example}
 
-\begin{proposition}[label=\labelNFM{prop:basic-properties-of-model-function}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:basic-properties-of-model-function}
 	Let $X/\kk$ be a projective variety.
 	, with $\kk$ complete, nontrivially valued and non-archimedean.
 	Write $\scrC^\rmM(X)$ for the rational model functions.
@@ -377,7 +377,7 @@ By this way, we have the following define.
 % \end{proof}
 
 \Needspace{16\baselineskip}
-\begin{remark}[label=\labelNFM{rmk:tropical-semiring-and-model-function}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:tropical-semiring-and-model-function}
 	\latexdeleted{The model functions usual does not form a ring since it cannot take multiplication.}
 	\latexdeleted{but To Ai: fill this remark}
 	\begin{latexmathchange}
@@ -397,19 +397,19 @@ By this way, we have the following define.
 
 By the model metric, we can define the positivity of non-archimedean continuous metrics.
 
-\begin{definition}[label=\labelNFM{def:semipositive-local-metric}, status=draft, tag=0000000]
+\begin{definition}\label{def:semipositive-local-metric}
 	Let $X$ be a projective variety over $\kk$ and $L$ a line bundle on $X$.
 	A model metric $\|\cdot\|_{(\calX,\calL,m)}$ is called \emph{semipositive} if $\calL$ is relatively nef, that is, $\deg(\calL|_C) \geq 0$ for every integral curve $C$ in the special fiber.
 	A continuous metric is called \emph{semipositive} if it is a uniform limit of semipositive model metrics.
 \end{definition}
 
-\begin{lemma}[label=\labelNFM{lem:semipositive-is-well-defined}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:semipositive-is-well-defined}
 	Let $X$ be a projective variety over $\kk$, $L$ a line bundle on $X$ and $\|\cdot\|$ a model metric on $L$.
 	Then $\|\cdot\|$ is semipositive as model metric iff as continuous metric.
 	\Yang{}
 \end{lemma}
 
-\begin{definition}[label=\labelNFM{def:Chambert-Loir-measure}, status=draft, tag=0000000]
+\begin{definition}\label{def:Chambert-Loir-measure}
 	Let $X$ and
 	Let $\bar L$ be nef, with $L$ big.
 	At every place $v$, there is a positive measure $c_1(\bar L_v)^d$ on $X_v^\an$ of total mass $\deg_L(X)$.
@@ -448,11 +448,11 @@ By the model metric, we can define the positivity of non-archimedean continuous 
 
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:adelic-line-bundle-and-positivity}]{Adelic line bundle and arithmetic intersection}
+\subsection{Adelic line bundle and arithmetic intersection}\label{subsec:adelic-line-bundle-and-positivity}
 
 On this subsection, fix a number field $K$.
 
-\begin{definition}[label=\labelNFM{def:adelic-line-bundle-projective-case}, status=draft, tag=0000000]
+\begin{definition}\label{def:adelic-line-bundle-projective-case}
 	Let $X$ be a projective variety over $K$.
 	An \emph{adelic metric} on $X$ is a collection
 
@@ -465,7 +465,7 @@ On this subsection, fix a number field $K$.
 \end{definition}
 A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
 
-\begin{construction}[label=\labelNFM{constr:topology-on-the-adelic-metrics-on-a-line-bundle}, status=draft, tag=0000000]
+\begin{construction}\label{constr:topology-on-the-adelic-metrics-on-a-line-bundle}
 	Let $X/K$ be a projective variety and $L$ a line bundle on $X$.
 	In the adelic case, all adelic metric on $L$ also consists of a topological space.
 	First note that any two adelic metric on $L$ only differen on finitely many place: pullback them to the same model $\calX/U$, since $\calL_1|_X \cong \calL_2|_X$, after thrinking $U$, we have $\calL_1|_U \cong \calL_1|_U$.
@@ -483,7 +483,7 @@ A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
 	Easily see that the topology is independent of choice of $\|\cdot\|$.
 \end{construction}
 
-\begin{definition}[label=\labelNFM{def:height-of-an-algebraic-point}, status=draft, tag=0000000]
+\begin{definition}\label{def:height-of-an-algebraic-point}
 	Let $x \in X(\bar K)$ and choose a finite extension $E/K$ with $x \in X(E)$.
 	For a rational section $s$ of $L$ regular and nonzero at $x$, define
 	\[ h_{\bar L}(x) \coloneqq -\sum_{w \in M_E} \latexdeletedmath{n_w}\latexaddedmath{\epsilon_w}\log\|s(x)\|_w. \]
@@ -496,7 +496,7 @@ Replacing $s(x)$ by $a s(x)$ changes the sum by $-\sum_w \latexdeletedmath{n_w}\
 The local degree formula shows that the value is also independent of $E$.
 Thus this gives a well-defined real-valued height on $X(\bar K)$.
 
-\begin{example}[label=\labelNFM{eg:standard-logarithmic-height}, status=draft, tag=0000000]
+\begin{example}\label{eg:standard-logarithmic-height}
 	Give $\scrO(1)$ on $\bbP^d$ the standard maximal metric at every place, and denote the result by $\overline{\scrO(1)}_{\max}$.
 	Applying the definition with a nonzero coordinate section (for example, $X_0$,) gives
 	\begin{align*}
@@ -508,7 +508,7 @@ Thus this gives a well-defined real-valued height on $X(\bar K)$.
 	\[  h_{\overline{\scrO(1)}_{\max}}(x) = \log \max\{|x_0|,\cdots,|x_d|\}. \]
 \end{example}
 
-\begin{proposition}[label=\labelNFM{prop:fundamental-properties-of-heights}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:fundamental-properties-of-heights}
 	We have the following properties:
 	\begin{enumerate}
 		\item (Linearity) For adelic $\bbQ$-line bundles and $a,b \in \bbQ$,
@@ -542,7 +542,7 @@ Thus this gives a well-defined real-valued height on $X(\bar K)$.
 
 View $M_K$ as a ``curve'', \Yang{}
 
-\begin{definition}[label=\labelNFM{def:positivity-of-adelic-line-bundles}, status=draft, tag=0000000]
+\begin{definition}\label{def:positivity-of-adelic-line-bundles}
 	An adelic line bundle is \emph{semipositive}, or \emph{relatively nef}, if all its local metrics are semipositive.
 	It is \emph{nef} if it is semipositive and $h_{\bar L}(x) \geq 0$ for every $x \in X(\bar K)$.
 	It is \emph{integrable} if $\bar L \cong \bar A \otimes \bar B^\vee$ for two nef adelic $\bbQ$-line bundles $\bar A,\bar B$.
@@ -552,7 +552,7 @@ View $M_K$ as a ``curve'', \Yang{}
 
 Tensor products, positive rational powers, and pullbacks preserve semipositivity and nefness.
 
-\begin{construction}[label=\labelNFM{constr:intersection-number-of-adelic-line-bundles}, status=draft, tag=0000000]
+\begin{construction}\label{constr:intersection-number-of-adelic-line-bundles}
 	Let $X$ be a projective variety over $K$.
 	We will try to construction the intersection number of $\cinf$--model adelic line bundles on $X$.
 
@@ -600,7 +600,7 @@ Tensor products, positive rational powers, and pullbacks preserve semipositivity
 
 Let us list some basic properties of the intersection number of adelic line bundles.
 
-\begin{proposition}[label=\labelNFM{prop:fundamental-properties-of-arithmetic-intersection}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:fundamental-properties-of-arithmetic-intersection}
 	\latexdeleted{The}
 	\begin{latexmathchange}
 		Let $X/K$ be projective, $Z \in Z_r(X)$, and $\bar L_0,\ldots,\bar L_r$ integrable adelic $\bbQ$-line bundles.
@@ -628,7 +628,7 @@ Let us list some basic properties of the intersection number of adelic line bund
 	\Yang{}
 \end{proposition}
 
-% \begin{theorem}[label=\labelNFM{thm:}, status=draft, tag=0000000]
+% \begin{theorem}\label{thm:}
 % 	For integrable adelic $\bbQ$-line bundles, the arithmetic intersection has the following properties.
 % 	\begin{enumerate}
 % 		\item It is symmetric and multilinear in the line bundles and additive in the cycle.
@@ -660,7 +660,7 @@ Let us list some basic properties of the intersection number of adelic line bund
 The heights of point can be controlled by heights of varieties.
 The first version of following is proposed by Shou-Wu Zhang.
 
-\begin{definition}[label=\labelNFM{def:successive-minima}, status=draft, tag=0000000]
+\begin{definition}\label{def:successive-minima}
 	\Yang{}
 	Let $\dim X = d$ and $\bar L$ be an adelic line bundle with $L$ ample.
 	For $1 \leq i \leq d+1$, define the \emph{successive minima} by
@@ -677,7 +677,7 @@ Indeed, it eventually avoids each fixed proper closed $Z$ in the definition.
 The same definition of $e_1$ also makes sense when $L$ is only big.
 See \cite[Appendix~A.5.5]{Yuan-Zhang-2026-AdelicLineBundles}; that appendix uses arithmetic dimension $d+1$ in place of our geometric dimension $d$.
 
-\begin{theorem}[label=\labelNFM{thm:fundamental-inequality-IV}, status=draft, tag=0000000, title={{{Fundamental inequality \Yang{}}}}]
+\begin{theorem}[{{Fundamental inequality \Yang{}}}]\label{thm:fundamental-inequality-IV}
 	\Yang{}
 	Let $X/K$ be projective of dimension $d$, let $L$ be ample, and let $\bar L$ be semipositive.
 	Zhang's theorem of successive minima states
@@ -690,7 +690,7 @@ See \cite[Appendix~A.5.5]{Yuan-Zhang-2026-AdelicLineBundles}; that appendix uses
 
 As classic case, we can define the volume of adelic line bunle.
 
-\begin{definition}[label=\labelNFM{def:arithmetic-volume-of-adelic-line-bundle}, status=draft, tag=0000000]
+\begin{definition}\label{def:arithmetic-volume-of-adelic-line-bundle}
 	Let $X/K$ be projective of dimension $d$ and $\bar L$ an adelic line bundle.
 	The set of \emph{small sections} and its logarithmic cardinality are
 	\[ \widehat H^0(X,m\bar L) \coloneqq \{s \in H^0(X,L^{\otimes m}):\|s\|_{v,\sup} \leq 1\text{ for every }v\}, \qquad \widehat h^0(X,m\bar L) \coloneqq \log\#\widehat H^0(X,m\bar L). \]
@@ -713,7 +713,7 @@ See \cite[\S\S 5.1--5.2, especially Theorem~5.2.2]{Yuan-Zhang-2026-AdelicLineBun
 
 \Yang{}
 
-\begin{theorem}[label=\labelNFM{thm:arithmetic-hilbert-samuel-siu-inequality}, status=draft, tag=0000000]
+\begin{theorem}\label{thm:arithmetic-hilbert-samuel-siu-inequality}
 	Let $X/K$ be projective of dimension $d$, \latexdeleted{and let}
 	\begin{enumerate}
 		\item (Arithmetic Hilbert--Samuel formula). If $\bar L$ is nef, then
@@ -769,11 +769,11 @@ See \cite[\S\S 5.1--5.2, especially Theorem~5.2.2]{Yuan-Zhang-2026-AdelicLineBun
 
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:canonical-height}]{Canonical heights}
+\subsection{Canonical heights}\label{subsec:canonical-height}
 
 On this subsection, let us turn to the dynamics.
 
-\begin{lemma}[label=\labelNFM{lem:existence-of-canonical-adelic-line-bundle}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:existence-of-canonical-adelic-line-bundle}
 	Let $X/K$ be a projective variety and $f: X \to X$ a $q$-polarized endomorphism.
 	Fix a polarization $f^*L \cong L^{\otimes q}$.
 	Then there exists a unique nef adelic line bundle structure $\bar{L}$ on $L$ such that $f^*\bar{L} \cong \bar{L}^{\otimes q}$.
@@ -803,12 +803,12 @@ On this subsection, let us turn to the dynamics.
 	Take limit we get $\bar L = \lim_{n \to \infty} \bar L_n = \bar L'$.
 \end{proof}
 
-\begin{definition}[label=\labelNFM{def:canonical-height}, status=draft, tag=0000000]
+\begin{definition}\label{def:canonical-height}
 	Let $X/K$ be a projective variety, $f: X \to X$ a $q$-polarized endomorphism with a $\bar L$ canonical adelic line bundle.
 	The \emph{canonical height} of $f$ is defined as the point height $\widehat h_{f,L} \coloneqq h_{\bar L_f}$.
 \end{definition}
 
-\begin{proposition}[label=\labelNFM{prop:canonical-height-properties}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:canonical-height-properties}
 	Let $f:X \to X$ be a $q$-polarized dynamics over $K$ with canonical adelic line bundle $\bar L_f$.
 	\begin{enumerate}
 		\item The canonical height is nonnegative, and $\forall x \in X(\overline{K})$,

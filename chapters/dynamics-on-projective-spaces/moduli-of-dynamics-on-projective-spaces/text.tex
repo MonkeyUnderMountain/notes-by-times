@@ -8,14 +8,14 @@ For some basic knowledge of moduli problems and geometric invariant theory, I re
 Throughout this section, let $\kk$ be an arbitrary field of characteristic zero and $\kkk$ be its algebraic closure unless otherwise specified.
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:review-of-functorial-ag}]{Review of algebraic geometry by functors}
+\subsection{Review of algebraic geometry by functors}\label{subsec:review-of-functorial-ag}
 
 In this subsection, we review some facts about the viewpoint of functors in algebraic geometry.
 
 First, recall that we can associate any scheme $X$ with a contravariant functor $\bfh_X$ to sets.
 Let us state it in a general setting.
 
-\begin{definition}[label=\labelNFM{def:h-X-and-its-category}, status=draft, tag=0000000]
+\begin{definition}\label{def:h-X-and-its-category}
 	Let $\bfS$ be a category.
 	For any $X \in \Obj(\bfS)$, we can define a functor $\bfh_X: \bfS^\op \to \Set$ by
 	\begin{align*}
@@ -28,7 +28,7 @@ Let us state it in a general setting.
 
 The amazing Yoneda lemma tells us that this functor $X \mapsto \bfh_X$ does not lose any information.
 
-\begin{theorem}[label=\labelNFM{thm:Yoneda-lemma}, status=draft, tag=0000000, title={{Yoneda Lemma, see \cite[\href{https://stacks.math.columbia.edu/tag/001P}{Tag 001P}]{Stacksprojectauthors-2026-StacksProject}}}]
+\begin{theorem}[{Yoneda Lemma, see \cite[\href{https://stacks.math.columbia.edu/tag/001P}{Tag 001P}]{Stacksprojectauthors-2026-StacksProject}}]\label{thm:Yoneda-lemma}
 	Let $\bfS$ be a category.
 	The functor
 	\[ \bfh_{-}: \bfS \to \Fun(\bfS^\op, \Set), \qquad X \mapsto \bfh_X, \quad f \mapsto \bfh_f \]
@@ -37,7 +37,7 @@ The amazing Yoneda lemma tells us that this functor $X \mapsto \bfh_X$ does not 
 	is a bijection of sets for any $X,Y \in \Obj(\bfS)$.
 \end{theorem}
 
-\begin{definition}[label=\labelNFM{def:representable-functor}, status=draft, tag=0000000]
+\begin{definition}\label{def:representable-functor}
 	Let $\bfS$ be a category.
 	A functor $F: \bfS^\op \to \Set$ is said to be representable if it lies in the full subcategory $\bfh_-(\bfS)$ up to isomorphism.
 \end{definition}
@@ -54,7 +54,7 @@ It is worth noting that if $X$ is a scheme over a base scheme $S$ and $T/S$, the
 In particular, if $S = \Spec \kk$ and $T = \Spec \kkk$, we have $X(\kkk) = X_{\kkk}(\kkk)$.
 And from this viewpoint, an element in $X(T)$ should be viewed as a section of $X_T \to T$.
 
-\begin{remark}[label=\labelNFM{rmk:yoneda-embedding-as-weak-solution-in-pde}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:yoneda-embedding-as-weak-solution-in-pde}
 	One should view the Yoneda embedding $\bfh_{-}: \bfS \to \PSh_\bfS$ as the embedding $\scrC([0,1]) \injmap L^2([0,1])$.
 	Many objects do not exist as schemes, but we can first define them as functors and then try to figure out when they are indeed schemes.
 	This is like when we try to solve a PDE: we cannot find a smooth solution at the beginning, but we can first find an $L^2$-weak solution and then try to show that it is smooth.
@@ -69,13 +69,13 @@ We also need the notions of group objects and group actions in the language of c
 From now on, we always assume the category $\bfS$ has fiber products and a terminal object.
 And by an easy computation, one can see that $\bfh_-$ preserves fiber products and terminal objects.
 
-\begin{definition}[label=\labelNFM{def:group-object-in-category-theory}, status=draft, tag=0000000, title={Group objects}]
+\begin{definition}[Group objects]\label{def:group-object-in-category-theory}
 	Let $\bfS$ be a category with fiber products and a terminal object.
 	A \emph{group object} consists of an object $G \in \Obj(\bfS)$ and a factorization of functors
 	\[ \bfh_G: \bfS^\op \to \Grp \xrightarrow{\text{forget}} \Set. \]
 \end{definition}
 
-\begin{remark}[label=\labelNFM{rmk:group-object-in-category-theory-by-arrows}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:group-object-in-category-theory-by-arrows}
 	Group objects can also be described by arrows as in \cite[Definition 0.1]{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}.
 	% \cite[Definition 1.1]{Milne-2017-AlgebraicGroupsTheory}.
 
@@ -91,7 +91,7 @@ And by an easy computation, one can see that $\bfh_-$ preserves fiber products a
 	This gives the factorization required in \cref{def:group-object-in-category-theory}.
 \end{remark}
 
-\begin{definition}[label=\labelNFM{def:group-action-in-category-theory}, status=draft, tag=0000000, title={Group actions and quotients}]
+\begin{definition}[Group actions and quotients]\label{def:group-action-in-category-theory}
 	Let $\bfS$ be a category with fiber products and a terminal object, $G$ be a group object in $\bfS$ and $X \in \Obj(\bfS)$.
 	A \emph{group action} of $G$ on $X$ is an arrow $G \times X \to X$ such that for every $T$, $G(T) \times X(T) \to X(T)$ is a usual group action on sets.
 
@@ -121,7 +121,7 @@ And by an easy computation, one can see that $\bfh_-$ preserves fiber products a
 	\]
 \end{definition}
 
-\begin{example}[label=\labelNFM{eg:group-action-on-funtor-to-sets}, status=draft, tag=0000000]
+\begin{example}\label{eg:group-action-on-funtor-to-sets}
 	Let $\bfS$ be a category and $G$ be a group object in $\PSh_\bfS$.
 	In $\PSh_\bfS$, the categorical quotient always exists.
 	Indeed, it is very easy to describe since the target is $\Set$.
@@ -147,13 +147,13 @@ And by an easy computation, one can see that $\bfh_-$ preserves fiber products a
 \end{example}
 
 
-\begin{definition}[label=\labelNFM{def:invariant-ring-by-algebraic-group}, status=draft, tag=0000000]
+\begin{definition}\label{def:invariant-ring-by-algebraic-group}
 	Let $G$ be an algebraic group acting on an affine variety $X = \Spec A$ via $\sigma: G \times X \to X$ or $\sigma^\sharp: A \to \Gamma(A \otimes \calO_G, X \times G) \cong A \otimes \Gamma(\calO_G,G)$.
 	The \emph{invariant ring} is defined as
 	\[ A^G \coloneqq \left\{ f \in A \;\middle|\; \sigma^\sharp(f) = f \otimes 1 \in A \otimes \Gamma(\calO_{G},G)\right\}. \]
 
 \end{definition}
-\begin{remark}[label=\labelNFM{rmk:dense-rational-point-makes-invariant-ring-coincides-with-usual-invariant-ring}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:dense-rational-point-makes-invariant-ring-coincides-with-usual-invariant-ring}
 	Suppose that $G(\kk)$ is dense in $G$. Then the above invariant ring $A^G$ coincides with the usual set-theoretic invariant ring $A^{G(\kk)}$.
 	For simplicity, here we assume $G = \Spec H$ is linear (in the general case, note that the action of $G$ will factor through its affinization).
 
@@ -163,12 +163,12 @@ And by an easy computation, one can see that $\bfh_-$ preserves fiber products a
 \end{remark}
 
 
-\begin{example}[label=\labelNFM{eg:invariant-ring-are-categorial-quotient}, status=draft, tag=0000000]
+\begin{example}\label{eg:invariant-ring-are-categorial-quotient}
 	Let $G$ be an algebraic group acting on an affine variety $X = \Spec A$.
 	Then $Y = \Spec A^G$ is the categorical quotient in the category of affine schemes. If $G$ is reductive, it is also the categorical quotient in the category of varieties; see \cite[Proof of Theorem 1.1]{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}.
 \end{example}
 
-\begin{remark}[label=\labelNFM{rmk:quotient-by-nonreductive-group-may-be-not-of-finite-type}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:quotient-by-nonreductive-group-may-be-not-of-finite-type}
 	In \cref{eg:invariant-ring-are-categorial-quotient}, if $G$ is reductive, then $Y$ is of finite type over $\kk$; see \cref{thm:quotient-of-reductive-acting-on-affine}.
 	If $G$ is a general algebraic group, then $A^G$ may fail to be of finite type over $\kk$.
 	For some examples, see \cite{Freudenburg-2001-SurveyCounterexamplesHilberts}.
@@ -188,7 +188,7 @@ In algebraic geometry, we have another notion to describe the quotient with a mo
 	In \cite{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}, this is not necessary.
 \end{definition}
 
-\begin{example}[label=\labelNFM{eg:finite-group-acting-on-projective-varieties}, status=draft, tag=0000000]
+\begin{example}\label{eg:finite-group-acting-on-projective-varieties}
 	Let $G$ be a finite group.
 	Then there is a discrete algebraic group $G = \sqcup_{g \in G} \Spec \kk$ with $G(\kk) = G$.
 	Let $X$ be a projective variety over $\kk$ with a $G$-action.
@@ -205,7 +205,7 @@ In general, a categorical quotient may not be a geometric quotient, and the exis
 The most interesting case is when $G$ is a reductive group.
 For some basic knowledge of reductive groups, see \cref{rmk:review-of-reductive-group} and \cref{eg:gln-and-pgln-is-reductive-group}.
 
-\begin{remark}[label=\labelNFM{rmk:review-of-reductive-group}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:review-of-reductive-group}
 	Recall that any affine algebraic group $G$ is a linear algebraic group.
 	For a linear algebraic group $G$ and $g \in G$, we say that $g$ is \emph{semisimple} if it is diagonalizable over the algebraic closure of the base field, and $g$ is \emph{unipotent} if all its eigenvalues are equal to 1.
 	We have the \emph{Jordan decomposition} of $g$ as $g = g_s g_u$, where $g_s$ is semisimple and $g_u$ is unipotent, and they commute with each other.
@@ -217,7 +217,7 @@ For some basic knowledge of reductive groups, see \cref{rmk:review-of-reductive-
 	This is equivalent to saying that the radical $R(G)$ is a torus, i.e., $R(G)_{\kkk} \cong (\bbG_{m,\kkk})^n$ for some $n \geq 0$.
 \end{remark}
 
-\begin{example}[label=\labelNFM{eg:gln-and-pgln-is-reductive-group}, status=draft, tag=0000000]
+\begin{example}\label{eg:gln-and-pgln-is-reductive-group}
 	The general linear group $\GL_n$ is reductive, since its radical is the center of $\GL_n$, which is isomorphic to $\bbG_m$.
 
 	To see this, we may first base change to $\kkk$. Let $R = R(\GL_n)$ be the radical of $\GL_n$.
@@ -231,13 +231,13 @@ For some basic knowledge of reductive groups, see \cref{rmk:review-of-reductive-
 
 We have the following theorem to show the power of reductive groups and for later use.
 
-\begin{theorem}[label=\labelNFM{thm:quotient-of-reductive-acting-on-affine}, status=draft, tag=0000000, title={{ref. \cite[Theorem 1.1 and Amplification 1.3]{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}}}]
+\begin{theorem}[{ref. \cite[Theorem 1.1 and Amplification 1.3]{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}}]\label{thm:quotient-of-reductive-acting-on-affine}
 	Let $G$ be a reductive group acting on an affine variety $X = \Spec A$ over $\kk$.
 	Then the categorical quotient $X \to X / G$ exists and $X/G = \Spec A^{G}$ is also an affine variety (in particular, of finite type) over $\kk$.
 	And it is a geometric quotient if and only if all $G_{\kkk}$-orbits of geometric points in $X_{\kkk}$ are closed.
 \end{theorem}
 
-\begin{example}[label=\labelNFM{eg:eigenvalues-as-categorical-quotients}, status=draft, tag=0000000]
+\begin{example}\label{eg:eigenvalues-as-categorical-quotients}
 	Let $M_n = \bbA^{n^2}$ be the variety of matrices of size $n$ and let $G(\KK) = \GL_n(\KK)$ act on $M_n(\KK)$ by conjugation for any field extension $\KK/\kk$.
 	The variety $M_n$ is affine and we denote it by $M_n = \Spec A$ with $A = \kk[a_{11},\cdots,a_{nn}]$.
 	Then we have $A_\KK^{G(\KK)} = \KK[\sigma_1,\cdots,\sigma_n]$, where $\sigma_k = \Tr(\Phi^k)$ and $\Phi = (a_{ij})_{ij}$ is the matrix with indeterminate entries and $\Phi^k$ is the $k$-th matrix power.
@@ -248,14 +248,14 @@ We have the following theorem to show the power of reductive groups and for late
 \end{example}
 
 
-\begin{remark}[label=\labelNFM{rmk:quotient-for-projective-case-GIT}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:quotient-for-projective-case-GIT}
 	For the projective case, there is also a whole theory to deal with quotients by reductive groups, namely, the \emph{geometric invariant theory}.
 	The standard reference is \cite{Mumford-Fogarty-Kirwan-1994-GeometricInvariantTheorya}.
 \end{remark}
 
 We also need \emph{Luna's \'etale slice theorem}.
 
-\begin{theorem}[label=\labelNFM{thm:luna-etale-slice-theorem}, status=draft, tag=0000000, title={{Luna's \'etale slice theorem, see \cite{Luna-1973-SlicesEtales,Brion-Kraft-Schwarz-2025-LunasSliceTheorem}}}]
+\begin{theorem}[{Luna's \'etale slice theorem, see \cite{Luna-1973-SlicesEtales,Brion-Kraft-Schwarz-2025-LunasSliceTheorem}}]\label{thm:luna-etale-slice-theorem}
 	Work over $\kkk$.
 	Let $G$ be a reductive group acting on an affine variety $X$ via $\sigma$ with quotient $\pi: X \to Y$.
 	Suppose that $x \in X$ has stabilizer $G_x$ and a closed orbit.
@@ -278,7 +278,7 @@ We also need \emph{Luna's \'etale slice theorem}.
 \end{theorem}
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:review-of-moduli-problem}]{Review of moduli problem and Hilbert schemes}
+\subsection{Review of moduli problem and Hilbert schemes}\label{subsec:review-of-moduli-problem}
 
 A moduli space is a geometric space whose points represent isomorphism classes of certain geometric objects.
 For example, fix an algebraically closed field \(\kkk\); all elliptic curves over \(\kkk\) can be classified by the \(j\)-invariant, which gives a bijection between isomorphism classes of elliptic curves and elements of \(\bbA^1(\kkk)\).
@@ -323,7 +323,7 @@ Hence, to study a moduli problem, we follow these steps:
 \end{slogan}
 Here we recall the most important example: Hilbert schemes, which parameterize the subschemes of a fixed scheme $X$ with a fixed Hilbert polynomial.
 
-\begin{theorem}[label=\labelNFM{thm:hilbert-scheme}, status=draft, tag=0000000, title={{Hilbert schemes, see \cite[Theorem 5.14]{Fantechi-Gottsche-Illusie-Kleiman-Nitsure-Vistoli-2006-FundamentalAlgebraicGeometry}}}]
+\begin{theorem}[{Hilbert schemes, see \cite[Theorem 5.14]{Fantechi-Gottsche-Illusie-Kleiman-Nitsure-Vistoli-2006-FundamentalAlgebraicGeometry}}]\label{thm:hilbert-scheme}
 	Let $X$ be a projective variety over $\kk$ , $\calH$ an ample line bundle and $P$ a polynomial with $\bbQ$-coefficients.
 	The \emph{Hilbert functor} is defined by
 	\[ \calHilb_{(X,\calH,P)/\kk}(T) \coloneqq \left\{ \calV \subset X \times T \;\middle|\; \pi: \calV \to T \text{ is flat, } \chi(\calO_{\calV|_{t}} \otimes \calH^{\otimes m}) = P(m) \text{ for all } t \in T \right\}. \]
@@ -332,7 +332,7 @@ Here we recall the most important example: Hilbert schemes, which parameterize t
 
 We list many applications of Hilbert schemes.
 
-\begin{example}[label=\labelNFM{eg:hilbert-scheme-of-points}, status=draft, tag=0000000, title={Hilbert scheme of points}]
+\begin{example}[Hilbert scheme of points]\label{eg:hilbert-scheme-of-points}
 	Let $X$ be a projective variety over $\kk$ and $\calH$ an ample line bundle.
 	Consider $n$ distinct $\kk$-points $x_1,\cdots,x_n$ in $X$ as a reduced subscheme $Z \subset X$.
 	Then its Hilbert polynomial is $\chi(\calO_Z \otimes \calH^{\otimes m}) = h^0(\calO_Z \otimes \calH^{\otimes m}) = n$.
@@ -354,7 +354,7 @@ We list many applications of Hilbert schemes.
 	However, if $X$ is a smooth projective curve, then the Hilbert--Chow morphism is an isomorphism and $\Hilb^n X \cong \Sym^n X$.
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:dual-projective-space}, status=draft, tag=0000000, title={Dual projective spaces}]
+\begin{example}[Dual projective spaces]\label{eg:dual-projective-space}
 	Let $H = \bbP(V) \cong \bbP^n$ for some vector space $V$.
 	Recall that $H$ parameterizes the hyperplanes in $V$.
 	And dually, the space $L = \bbP(V^\vee)$, which parameterizes lines in $V$, is also isomorphic to $\bbP^n$.
@@ -369,7 +369,7 @@ We list many applications of Hilbert schemes.
 \end{example}
 
 
-\begin{example}[label=\labelNFM{eg:moduli-functor-of-morphisms}, status=draft, tag=0000000, title={Schemes of morphisms}]
+\begin{example}[Schemes of morphisms]\label{eg:moduli-functor-of-morphisms}
 	Let $X,Y$ be projective varieties over $\kk$, $\calH$ an ample divisor on $W = X \times Y$ and $P$ a polynomial with $\bbQ$-coefficients.
 	Set
 	\[
@@ -455,7 +455,7 @@ We list many applications of Hilbert schemes.
 	\[ \Mor_{(X,Y;\calH,P)/\kk} \times \Mor_{(Y,Z;\calH',P')/\kk} \to \Mor_{(X,Z;\calH'',P_1,\cdots,P_n)/\kk} \quad ([f],[g]) \mapsto [g \circ f] . \]
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:moduli-functor-of-endmorphisms-on-pn}, status=draft, tag=0000000, title={Schemes of endomorphisms}]
+\begin{example}[Schemes of endomorphisms]\label{eg:moduli-functor-of-endmorphisms-on-pn}
 	Let $X = Y$ and $\calH_W = \calH \boxtimes \calH$ on $W = X \times X$ with $\calH$ ample on $X$ in \cref{eg:moduli-functor-of-morphisms}.
 	For an endomorphism $f: X \to X$, the Hilbert polynomial of $i: X \cong \Gamma_f \subset W$ with respect to $\calH_W$ is given by
 	\begin{align*}
@@ -479,7 +479,7 @@ We list many applications of Hilbert schemes.
 	We will use this fact later.
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:moduli-of-functor-of-automorphisms}, status=draft, tag=0000000, title={Automorphism group fixing an ample class}]
+\begin{example}[Automorphism group fixing an ample class]\label{eg:moduli-of-functor-of-automorphisms}
 	Let $X$ be a projective variety over $\kk$ and $\calH$ an ample line bundle.
 	Its \emph{moduli functor of automorphisms with polarization $\calH$} is defined as $\calAut_{(X,\calH)/\kk}(T) \coloneqq \calEnd_{(X,\calH,[\calH])/\kk}(T)$.
 
@@ -500,7 +500,7 @@ We list many applications of Hilbert schemes.
 
 The main moduli functor we will care about is the moduli functor of dynamics on $\bbP^n$. From now on, for dynamics we assume $n \geq 1$ and $d \geq 2$.
 
-\begin{definition}[label=\labelNFM{def:the-moduli-functor-of-dynamics-on-projective-spaces}, status=draft, tag=0000000]
+\begin{definition}\label{def:the-moduli-functor-of-dynamics-on-projective-spaces}
 	The functor of $d$-polarized dynamics on $\bbP^n$ is defined as
 	\[
 % 	\begin{aligned}
@@ -537,7 +537,7 @@ Hence we require the coarse moduli space $(M,\eta)$ to have the universal proper
 
 In summary, we have the following definition.
 
-\begin{definition}[label=\labelNFM{def:the-coarse-moduli-space}, status=draft, tag=0000000]
+\begin{definition}\label{def:the-coarse-moduli-space}
 	Let $\calM$ be a moduli functor over $\kk$.
 	A \emph{coarse moduli space} of $\calM$ is a pair $(M,\eta)$ with $M$ a $\kk$-scheme of finite type and $\eta: \calM \to \bfh_M$ a natural transformation such that
 	\begin{enumerate}
@@ -559,7 +559,7 @@ Here we only consider $\kk$-schemes (essentially) of finite type.
 
 By the universal property, if the coarse moduli space exists, then it is unique.
 
-\begin{remark}[label=\labelNFM{rmk:fine-moduli-space-is-coarse-moduli-space-and-converse-if-universal-family-exists}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:fine-moduli-space-is-coarse-moduli-space-and-converse-if-universal-family-exists}
 	Let $\calM$ be a moduli functor.
 	Suppose that $\calM$ has a fine moduli space, that is, $\calM$ is representable and represented by a scheme $M$ of finite type.
 	Then we easily see that $M$ is also a coarse moduli space of $\calM$.
@@ -569,7 +569,7 @@ By the universal property, if the coarse moduli space exists, then it is unique.
 	This is also equivalent to the condition that $\eta(T)$ is injective for all $T$ and there exists an element $\calX \in \calM(M)$ which gives the identity morphism $\eta(M)(\calX) = \id_M \in h_{M}(M)$.
 \end{remark}
 
-\begin{example}[label=\labelNFM{eg:linear-map-with-universal-properties-is-not-coarse-moduli}, status=draft, tag=0000000]
+\begin{example}\label{eg:linear-map-with-universal-properties-is-not-coarse-moduli}
 	Let us see an example of a moduli functor with the universal property in \cref{def:the-coarse-moduli-space} but with no coarse moduli space.
 	Consider
 	\[ \calM(T) = \left\{ (f:\calE \to \calE)/T \;\middle|\; \calE \text{ vector bundle of rank $n$ over } T \right\} / \sim, \]
@@ -657,7 +657,7 @@ By the universal property, if the coarse moduli space exists, then it is unique.
 	However, $E_n$ is not a coarse moduli space since $\calM(\kkk)$ is the set of Jordan forms of matrices of size $n$ and $E_n(\kkk)$ only captures the eigenvalues.
 \end{example}
 
-\begin{remark}[label=\labelNFM{rmk:general-construction-of-quotient-by-quotient-stacks}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:general-construction-of-quotient-by-quotient-stacks}
 	The above construction in \cref{eg:linear-map-with-universal-properties-is-not-coarse-moduli} has a very general formulation, namely \emph{quotient stacks}.
 	But we will not explore this theory.
 	I only want to emphasize that in the above construction, the fact that the object (vector bundle) is locally trivial is very important.
@@ -665,11 +665,11 @@ By the universal property, if the coarse moduli space exists, then it is unique.
 \end{remark}
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:automorphism-group-and-construction-of-coarse-moduli}]{Automorphism groups and coarse moduli}
+\subsection{Automorphism groups and coarse moduli}\label{subsec:automorphism-group-and-construction-of-coarse-moduli}
 
 First we show that the automorphism group of a dynamical system $f: \bbP^n \to \bbP^n$ is finite.
 
-\begin{definition}[label=\labelNFM{def:automorphism-group-of-dynamics}, status=draft, tag=0000000]
+\begin{definition}\label{def:automorphism-group-of-dynamics}
 	Let $f \in \End_{(\bbP^n, d)/\kk}(\KK)$.
 	Then its automorphism group is defined as an algebraic subgroup of $\PGL_{n+1}$ over $\KK$ by
 	\[ \Aut_f(T) \coloneqq \left\{ g \in \PGL_{n+1}(T) \;\middle|\; g \circ f_T = f_T \circ g \right\}. \]
@@ -677,7 +677,7 @@ First we show that the automorphism group of a dynamical system $f: \bbP^n \to \
 
 Since the condition $g \circ f_T = f_T \circ g$ is algebraic and $\End_{(\bbP^n,d)/\kk}$ is separated, the functor $\Aut_f$ is representable by an algebraic subgroup of $\PGL_{n+1}$.
 
-\begin{proposition}[label=\labelNFM{prop:automorphism-group-of-dynamics-on-pn-is-finite}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:automorphism-group-of-dynamics-on-pn-is-finite}
 	Let $f: \bbP^n \to \bbP^n$ be a surjective endomorphism with dynamical degree $d \geq 2$ over a field $\kk$.
 	Then its automorphism group is finite, that is,
 	\[ \# \Aut_{f}(\kkk) < \infty. \]
@@ -700,18 +700,18 @@ Since the condition $g \circ f_T = f_T \circ g$ is algebraic and $\End_{(\bbP^n,
 	The latter is finite and hence so is $\Aut_{f/\kk}(\kkk)$.
 \end{proof}
 
-\begin{example}[label=\labelNFM{eg:power-map-has-nontrivial-automorphism-by-unit-roots}, status=draft, tag=0000000]
+\begin{example}\label{eg:power-map-has-nontrivial-automorphism-by-unit-roots}
 	Consider the power map $f: z \mapsto z^d$ for $d \geq 3$.
 	Then $\mu_{d-1} \subset \Aut_{f/\kk}(\kkk)$ since $m_\xi \circ f \circ m_{\xi^{-1}} (z) = \xi \cdot \xi^{-d} z^{d} = z^d = f(z)$ for $\xi \in \mu_{d-1}$ and $m_a$ is the map given by multiplication by $a$.
 \end{example}
 
-\begin{example}[label=\labelNFM{eg:power-map-has-nontrivial-automorphism-by-permutation}, status=draft, tag=0000000]
+\begin{example}\label{eg:power-map-has-nontrivial-automorphism-by-permutation}
 	More generally, let $f: [x_0:\cdots:x_n] \mapsto [x_0^d:\cdots:x_n^d]$.
 	Then any involution $\tau \in \frakS_{n+1}$, i.e., a permutation of $n+1$ symbols satisfying $\tau^2 = \id$, induces an automorphism $g_\tau \in \Aut_{\bbP^n}(\kk)$ by $[x_0:\cdots : x_n] \mapsto [x_{\tau(0)}:\cdots:x_{\tau(n)}]$ which commutes with $f$.
 	In particular, $f$ has a non-trivial automorphism group and $\calD_{d\acts n}$ can't have a fine moduli space by \cref{rmk:isotrivial-family-of-dynamics}.
 \end{example}
 
-\begin{remark}[label=\labelNFM{rmk:isotrivial-family-of-dynamics}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:isotrivial-family-of-dynamics}
 	Let $\calM$ be a moduli functor.
 	If some element $X \in \calM(\kkk)$ has a ``non-trivial automorphism group'', it is usually easy to construct an ``isotrivial but not trivial family''.
 	Let us illustrate it using $\calD_{d \acts n}$ as an example.
@@ -765,7 +765,7 @@ Since the condition $g \circ f_T = f_T \circ g$ is algebraic and $\End_{(\bbP^n,
 
 % Moreover, the bound is uniform in terms of dimension $n$ and degree $d$.
 %
-% \begin{theorem}[label=\labelNFM{thm:uniform-bound-for-the-auto-group-of-dynamics-on-pn}, status=draft, tag=0000000, title={{ref. \cite[Theorem 3.1]{Levy-2011-SpaceMorphismsProjective}}}]
+% \begin{theorem}[{ref. \cite[Theorem 3.1]{Levy-2011-SpaceMorphismsProjective}}]\label{thm:uniform-bound-for-the-auto-group-of-dynamics-on-pn}
 % 	Let $f: \bbP^n \to \bbP^n$ be a surjective endomorphism of dynamical degree $d \geq 2$ over a field $\kk$.
 % 	There exists a number $C$ depending only on $n$ and $d$ such that for any field $\KK$ and $[f] \in \calD_{d \acts n}(\KK)$,
 % 	\[ \# \Aut_{f}(\KK) \leq C. \]
@@ -806,7 +806,7 @@ Since the condition $g \circ f_T = f_T \circ g$ is algebraic and $\End_{(\bbP^n,
 Now let us turn to constructing the coarse moduli space of dynamics on $\bbP^n$ by GIT.
 % The \cref{prop:automorphism-group-of-dynamics-on-pn-is-finite} is enough to show the existence of the coarse moduli space.
 
-\begin{theorem}[label=\labelNFM{thm:existence-of-coarse-moduli-of-dynamics-on-projective-space}, status=draft, tag=0000000]
+\begin{theorem}\label{thm:existence-of-coarse-moduli-of-dynamics-on-projective-space}
 	The coarse moduli space $D_{d \acts n}$ of the moduli functor $\calD_{d \acts n}$ exists and is an affine variety.
 	% of dimension $(n+1)C_{n+d}^d - (n+1)^2$.
 \end{theorem}
@@ -895,7 +895,7 @@ Now let us turn to constructing the coarse moduli space of dynamics on $\bbP^n$ 
 	Then they coincide on $T$.
 \end{proof}
 
-\begin{lemma}[label=\labelNFM{lem:pn-bundle-is-etale-trivial}, status=draft, tag=0000000]
+\begin{lemma}\label{lem:pn-bundle-is-etale-trivial}
 	Let $\pi: X \to S$ be a proper flat morphism with geometric fibers isomorphic to $\bbP^n$ and $S$ noetherian.
 	Then
 	\begin{enumerate}
@@ -919,14 +919,14 @@ Now let us turn to constructing the coarse moduli space of dynamics on $\bbP^n$ 
 
 A good example is the degree two dynamics on the projective line; see \cref{eg:moduli-of-degree-two-maps-on-p1}.
 
-\begin{remark}[label=\labelNFM{rmk:rational-and-unirational-of-coarse-moduli-of-dynamics-on-pn}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:rational-and-unirational-of-coarse-moduli-of-dynamics-on-pn}
 	The coarse moduli space $D_{d\acts n}$ is unirational since $\End_{\bbP^n,d}$ is rational and the quotient map $\End_{\bbP^n,d} \to D_{d\acts n}$ is surjective.
 	Moreover, $D_{d \acts 1}$ is indeed rational for all $d \geq 2$; see \cite[Theorem 4.1]{Levy-2011-SpaceMorphismsProjective}.
 \end{remark}
 
 Let us describe the distribution of dynamics with automorphism groups.
 
-\begin{theorem}[label=\labelNFM{prop:semicontinuity-of-automorphism-group-of-dynamics}, status=draft, tag=0000000]
+\begin{theorem}\label{prop:semicontinuity-of-automorphism-group-of-dynamics}
 	Work over $\kkk$.
 	Set $\Sigma \coloneqq \left\{ G < \PGL_{n+1}(\kkk) \;\middle|\; \#G < \infty \right\}/ \PGL_{n+1}(\kkk)$ with the conjugation action.
 	The set $\Sigma$ inherits a partial order from inclusion on $\left\{ G < \PGL_{n+1}(\kkk) \;\middle|\; \#G < \infty \right\}$.
@@ -1016,35 +1016,35 @@ Let us describe the distribution of dynamics with automorphism groups.
 	% \Yang{}
 \end{proof}
 
-\begin{remark}[label=\labelNFM{rmk:semicontinuity-of-automorphism-group-of-dynamics}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:semicontinuity-of-automorphism-group-of-dynamics}
 % Parts (a)-(c) in
 	The \cref{prop:semicontinuity-of-automorphism-group-of-dynamics} can be explained as some semicontinuity of stabilizer groups under inclusion.
 \end{remark}
 
-\begin{corollary}[label=\labelNFM{cor:uniform-bound-for-the-auto-group-of-dynamics-on-pn}, status=draft, tag=0000000]
+\begin{corollary}\label{cor:uniform-bound-for-the-auto-group-of-dynamics-on-pn}
 	There are only finitely many possible conjugacy classes of $\Aut_{[f]}(\kkk) < \PGL_{n+1}(\kkk)$ with $[f] \in \calD_{d\acts n}$.
 	In particular, there is a number $C_{n,d}$ depending only on $d,n$ such that $\# \Aut_{[f]}(\kkk) < C_{n,d}$ for all $[f] \in \calD_{d\acts n}(\kkk)$.
 \end{corollary}
 
-\begin{remark}[label=\labelNFM{rmk:uniform-bound-for-the-auto-group-of-dynamics-on-pn-by-Levy}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:uniform-bound-for-the-auto-group-of-dynamics-on-pn-by-Levy}
 	In his paper \cite{Levy-2011-SpaceMorphismsProjective}, Levy provided a more concrete proof for the uniform bound on the size of automorphism groups.
 	His proof depends on the explicit expressions of endomorphisms and automorphisms on $\bbP^n$.
 \end{remark}
 
-\begin{remark}[label=\labelNFM{rmk:general-dynamics-has-trivial-auto}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:general-dynamics-has-trivial-auto}
 	In his paper \cite{Levy-2011-SpaceMorphismsProjective}, Levy also proves that for general $[f] \in D_{d\acts n}(\kkk)$, $\Aut_{f} = \{*\}$ is the trivial group.
 	By \cref{prop:semicontinuity-of-automorphism-group-of-dynamics}, we only need to find one dynamical system with trivial automorphism group.
 \end{remark}
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:multipliers-and-example-of-degree-two-rational-functions}]{Multipliers and example of degree two rational functions}
+\subsection{Multipliers and example of degree two rational functions}\label{subsec:multipliers-and-example-of-degree-two-rational-functions}
 
 In this subsection, we use the \emph{multiplier spectra} to describe $\calD_{2 \acts 1}$.
 We temporarily use the notation $N_m = N_m(d \acts n) = ((d^m)^{n+1}-1)/(d^m-1)$ to denote the number of elements in the set $\Per_m(f)$ for a general $f \in \calD_{d \acts n}(\kkk)$.
 
 First we define the morphism to the set of periodic points.
 
-\begin{definition}[label=\labelNFM{def:periodic-points}, status=draft, tag=0000000]
+\begin{definition}\label{def:periodic-points}
 
 
 	Let $f: X \to X$ be a surjective endomorphism of a smooth projective variety and $m \geq 1$.
@@ -1058,7 +1058,7 @@ First we define the morphism to the set of periodic points.
 \end{definition}
 Note that $f \in \calD_{d \acts n}(\kkk)$ always has isolated periodic points. Indeed, if $f^m$ fixes a positive-dimensional subvariety $Z$ pointwise, then restricting $(f^m)^*\calO(1) \cong \calO(d^m)$ to $Z$ gives $\calO_Z(1) \cong \calO_Z(d^m)$, contradicting ampleness since $d \geq 2$.
 
-\begin{proposition}[label=\labelNFM{prop:periodic-points-is-a-morphism}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:periodic-points-is-a-morphism}
 	For any $m\geq 1$, the map
 	\[ \End_{\bbP^n,d}(\kkk) \to \Sym^{N_m} \bbP^n(\kkk), \quad [f] \mapsto [\Per_m(f)] \]
 	comes from a morphism $\Per_m: \End_{d \acts n} \to \Sym^{N_m} \bbP^n$.
@@ -1084,7 +1084,7 @@ Note that $f \in \calD_{d \acts n}(\kkk)$ always has isolated periodic points. I
 \end{proof}
 
 
-\begin{definition}[label=\labelNFM{def:multipliers-spectra-of-rational-functions}, status=draft, tag=0000000]
+\begin{definition}\label{def:multipliers-spectra-of-rational-functions}
 	Let $f \in \End_{\bbP^n,d}(\kkk)$.
 	We define
 	\[ \Lambda^m(f) \coloneqq \bigcup_{p \in \Per_m(f)} \left\{ \text{ eigenvalues of } (f^m)_*: T_p \bbP^n \to T_p \bbP^n \right\}. \]
@@ -1092,7 +1092,7 @@ Note that $f \in \calD_{d \acts n}(\kkk)$ always has isolated periodic points. I
 \end{definition}
 We easily see that $\Lambda^m(f)$ depends only on $[f] \in \calD_{d \acts n}$ and it takes values in $E_{nN_m}(\kkk) \cong \Sym^{nN_m}\bbA^1(\kkk) \cong \bbA^{nN_m}(\kkk)$, where $E_n = M_n/\GL_n$ as in \cref{eg:eigenvalues-as-categorical-quotients} and \cref{eg:linear-map-with-universal-properties-is-not-coarse-moduli}.
 
-\begin{proposition}[label=\labelNFM{prop:multipliers-map-is-a-morphism-of-schemes}, status=draft, tag=0000000]
+\begin{proposition}\label{prop:multipliers-map-is-a-morphism-of-schemes}
 	For any $m \geq 1$, the map
 	\[ \calD_{d \acts n}(\kkk) \to \bbA^{nN_m}(\kkk), \quad [f] \mapsto \Lambda^m(f) \]
 	indeed comes from a morphism $\Lambda^m: D_{d \acts n} \to E_{nN_m} \cong \bbA^{nN_m}$.
@@ -1147,13 +1147,13 @@ We easily see that $\Lambda^m(f)$ depends only on $[f] \in \calD_{d \acts n}$ an
 	Hence we get the desired gray morphism.
 \end{proof}
 
-\begin{remark}[label=\labelNFM{rmk:multiplier-spectra-work-for-isolated-dynamics}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:multiplier-spectra-work-for-isolated-dynamics}
 	The above arguments work for smooth $X$ with a smooth Hilbert scheme of amplified endomorphisms since amplified dynamical systems have dense and isolated periodic points;
 	% \Yang{}
 	see \cite{Meng-2023-EndomorphismsProjectiveVarieties}.
 \end{remark}
 
-\begin{example}[label=\labelNFM{eg:moduli-of-degree-two-maps-on-p1}, status=draft, tag=0000000]
+\begin{example}\label{eg:moduli-of-degree-two-maps-on-p1}
 	For $n = 1$, $d = 2$, the morphism $\Lambda^1: D_{2 \acts 1} \to E_3 \cong \Sym^3 E_1 \cong \bbA^3$ in \cref{prop:multipliers-map-is-a-morphism-of-schemes} is a closed embedding with image $\bbA^2$.
 	Here we sketch a proof; for details, see \cite[Section 2.5]{Silverman-2012-ModuliSpacesArithmetic}.
 
@@ -1185,7 +1185,7 @@ where $\lambda_i$ are the three multipliers of $f \in D_{2 \acts 1}(\kkk)$, coun
 	Therefore $\Lambda^1$ is a closed embedding with the stated image.
 \end{example}
 
-\begin{remark}[label=\labelNFM{rmk:finiteness-and-injectivity-of-multiplier-spactra}, status=draft, tag=0000000]
+\begin{remark}\label{rmk:finiteness-and-injectivity-of-multiplier-spactra}
 	Consider $L^m = (\Lambda^1,\cdots,\Lambda^m): D_{d \acts 1} \to \bbA^N$.
 	 McMullen shows that $L^m$ is finite-to-one onto its image outside the Latt\`es family for all $d \geq 2$ and $m$ sufficiently large; see \cite{McMullen-1987-FamiliesRationalMaps}.
 	Ji and Xie show it is generically injective for $m$ sufficiently large; see \cite{Ji-Xie-2025-MultiplierSpectrumMorphism}.

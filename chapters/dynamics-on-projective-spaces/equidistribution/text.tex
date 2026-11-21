@@ -6,7 +6,7 @@
 % \Yang{This section is fully by AI, need human to read and rewrite}
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:arithmetic-Equidistribution}]{Arithmetic equidistribution}
+\subsection{Arithmetic equidistribution}\label{subsec:arithmetic-Equidistribution}
 
 
 \Yang{}
@@ -19,7 +19,7 @@ For $v \in M_K$ and $x \in X(\bar K)$, put
 \[ \delta_{x,v} \coloneqq \frac{1}{[K(x):K]}\sum_{\substack{\sigma:K(x)\hookrightarrow\bbC_v\\\sigma|_K=v}}\delta_{\sigma(x)}. \]
 Here $K(x)$ is the residue field, and the sum is over embeddings extending the fixed embedding at $v$.
 
-\begin{theorem}[label=\labelNFM{thm:equidistribution-of-small-points}, status=draft, tag=0000000]
+\begin{theorem}\label{thm:equidistribution-of-small-points}
 Let $\bar L$ be a nef adelic line bundle with $L$ big, and let $(x_m) \subset X(\bar K)$ be generic.
 Then
 \[ h_{\bar L}(x_m) \longrightarrow h_{\bar L}(X) \quad\Longrightarrow\quad \delta_{x_m,v} \longrightarrow \mu_{\bar L,v} \qquad(v \in M_K), \]
@@ -56,7 +56,7 @@ See \cite[Theorem~5.4.3]{Yuan-Zhang-2026-AdelicLineBundles}.
 
 
 
-\subsection[status=draft,tag=0000000,label=\labelNFM{subsec:algebraic-Equidistribution}]{Algebraic equidistirbution in dynamics}
+\subsection{Algebraic equidistirbution in dynamics}\label{subsec:algebraic-Equidistribution}
 
 
 
@@ -72,7 +72,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % We say that $C$ is totally invariant if $f^{-1}(C) = C$, and that $W$ belongs to a totally invariant cycle if $(f^p)^{-1}(W) = W$ for some $p \geq 1$.
 % The references are \cite[\S\S 2--5]{Gignac-2014-EquidistributionPreimages} and \cite[\S 7]{Gignac-2012-NoetherianSpaces}.
 
-% \begin{lemma}[label=\labelNFM{lem:algebraic-multiplicity-cocycle}, status=draft, tag=0000000]
+% \begin{lemma}\label{lem:algebraic-multiplicity-cocycle}
 % For $x \in X$, $y = f(x)$, put
 % \[ e_f(x) \coloneqq \operatorname{length}_{\calO_{X,x}}(\calO_{X,x}/\frakm_y\calO_{X,x}), \qquad m_f(x) \coloneqq e_f(x)[\rkk(x):\rkk(y)]. \]
 % Then $e_f:X \to \{1,\ldots,D\}$ is upper semicontinuous, and
@@ -100,7 +100,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % \[ [k(F):(f^p)^*k(F)]\deg(F) = \bigl((f^p)^*\calO(1)\bigr)^r\cdot[F] = q^{pr}\deg(F). \]
 % \end{proof}
 
-% \begin{lemma}[label=\labelNFM{lem:noetherian-diagonal-limits-and-orbits}, status=draft, tag=0000000]
+% \begin{lemma}\label{lem:noetherian-diagonal-limits-and-orbits}
 % Every sequence of probability measures admits a subsequence converging on constructible sets to a positive finitely additive $\ell$, with $\ell(X) = 1$.
 % For $x \in X$ and bounded upper semicontinuous $\tau$,
 % \[ \frac1n\sum_{j<n}\tau(f^j(x)) \longrightarrow \frac1p\sum_{i<p}\tau(\eta_i), \]
@@ -138,7 +138,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % Let $N \to \infty$, then $\epsilon \to 0$, and average the $p$ residue classes.
 % \end{proof}
 
-% \begin{lemma}[label=\labelNFM{lem:reverse-multiplicity-growth}, status=draft, tag=0000000]
+% \begin{lemma}\label{lem:reverse-multiplicity-growth}
 % The following limit exists and is upper semicontinuous:
 % \[ e_-(x) \coloneqq \lim_{n\to\infty}\left(\max_{f^n(y)=x}e_{f^n}(y)\right)^{1/n} = \max_{\substack{F\ni x\text{ integral, periodic}\\p=\operatorname{per}(F)}}e_{f^p}(\eta_F)^{1/p}. \]
 % \end{lemma}
@@ -173,7 +173,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % Exponentiate to obtain $e_-$.
 % \end{proof}
 
-% \begin{lemma}[label=\labelNFM{lem:ramification-gap-and-fiber-count}, status=draft, tag=0000000]
+% \begin{lemma}\label{lem:ramification-gap-and-fiber-count}
 % For integral $W\subset X$, put $r=\dim W$, $c=d-r$.
 % Then
 % \[ e_-(\eta_W)\leq q^c, \qquad e_-(\eta_W)=q^c \iff (f^p)^{-1}(W)=W\text{ for some }p\geq1, \]
@@ -205,7 +205,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % This union is therefore $\calE_f$.
 % \end{proof}
 
-% \begin{lemma}[label=\labelNFM{lem:gignac-escape-from-proper-subset}, status=draft, tag=0000000]
+% \begin{lemma}\label{lem:gignac-escape-from-proper-subset}
 % Put $\nu_{n,a}=D^{-n}(f^n)^*\delta_a$, with $a$ closed.
 % If $\nu_{n_i,a}\to\ell$ on constructible sets and $W$ is a minimal closed subset with $\ell(W)>0$, then $(f^p)^{-1}(W)=W$ for some $p\geq1$.
 % \end{lemma}
@@ -234,7 +234,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % contradicting the claim.
 % \end{proof}
 
-% \begin{theorem}[label=\labelNFM{thm:gignac-algebraic-preimages}, status=draft, tag=0000000, title={Gignac}]
+% \begin{theorem}[Gignac]\label{thm:gignac-algebraic-preimages}
 % Let $f:\bbP^d_{\bar K}\to\bbP^d_{\bar K}$ have degree $q\geq2$.
 % For $a\in\bbP^d(\bar K)\setminus\calE_f$ and proper closed $Z\subsetneq\bbP^d_{\bar K}$,
 % \[ \nu_{n,a}(Z)=q^{-dn}\sum_{y\in f^{-n}(a)\cap Z}m_{f^n}(y)\longrightarrow0. \]
@@ -249,7 +249,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % a contradiction.
 % \end{proof}
 
-% % \subsection[status=draft,tag=0000000,label=\labelNFM{subsec:distribution-of-periodic-points}]{Distribution of periodic points}
+% % \subsection{Distribution of periodic points}\label{subsec:distribution-of-periodic-points}
 
 % Here $k$ may be any algebraically closed field.
 % Let $f:\bbP^d_k\to\bbP^d_k$ have degree $q\geq2$.
@@ -260,7 +260,7 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % \[ \operatorname{Fix}(f^n)\text{ is reduced for every }n\geq1. \tag{R}\label{eq:reduced-fixed-point-hypothesis} \]
 % Equivalently, $\det(Df^n_y-I)\neq0$ for all $y\in S_n$.
 
-% \begin{theorem}[label=\labelNFM{thm:algebraic-periodic-avoidance}, status=draft, tag=0000000]
+% \begin{theorem}\label{thm:algebraic-periodic-avoidance}
 % Assume (R), and let $\varnothing\neq Z\subsetneq\bbP^d$ have dimension $r$.
 % For some $C_Z>0$ independent of $n$,
 % \[ 0\leq N_n-\#R_n(Z)\leq nC_Z(q^n+1)^r, \qquad \#R_n(Z)=q^{dn}(1+o(1)), \]
@@ -276,14 +276,14 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 % For $Z=\varnothing$, they are immediate.
 % \end{proof}
 
-% \begin{remark}[label=\labelNFM{rmk:reducedness-is-an-extra-hypothesis}, status=draft, tag=0000000]
+% \begin{remark}\label{rmk:reducedness-is-an-extra-hypothesis}
 % Condition (R) is extra: $f(z)=z+z^2$ has a double fixed point at $0$.
 % The power map $[x_i]\mapsto[x_i^q]$ satisfies (R) in characteristic zero, since in a fixed-point chart
 % \[ x_i^{q^n}-x_i=0, \qquad (x_i^{q^n}-x_i)'\in\{-1,q^n-1\}. \]
 % Without (R), B\'ezout bounds distinct points, not their ambient fixed-point multiplicities.
 % \end{remark}
 
-% \begin{theorem}[label=\labelNFM{thm:dinh-zhong-periodic-avoidance-cited}, status=draft, tag=0000000, title={Dinh--Zhong, cited}]
+% \begin{theorem}[Dinh--Zhong, cited]\label{thm:dinh-zhong-periodic-avoidance-cited}
 % For $f:\bbP^d_\bbC\to\bbP^d_\bbC$ of degree $q\geq2$ and every proper closed $Z$,
 % \[ \#R_n(Z)=q^{dn}(1+o(1)). \]
 % Here points are distinct and their periods divide $n$.
@@ -326,14 +326,14 @@ The main reference are \cite{Gignac-2014-EquidistributionPreimagesNonarchimedean
 
 
 
-% \subsection[status=draft,tag=0000000,label=\labelNFM{subsec:dynamical-equidistribution}]{Complex-dynamical equidistribution}
+% \subsection{Complex-dynamical equidistribution}\label{subsec:dynamical-equidistribution}
 
 % Let $f:\bbP^d_K\to\bbP^d_K$ have degree $q\geq2$, with $K\subset\bbC$ a number field.
 % Write $\mu_f=\mu_{\bar L_f,v}=c_1(\bar L_f)_v^d$ for the canonical measure at the chosen complex embedding.
 % For a finite Galois-invariant cycle $P_n=\sum_y m_n(y)[y]$, put
 % \[ M_n=\sum_y m_n(y), \qquad \mu_{P_n}=M_n^{-1}\sum_y m_n(y)\delta_y. \]
 
-% \begin{theorem}[label=\labelNFM{thm:arithmetic-equidistribution-of-dynamical-cycles}, status=draft, tag=0000000]
+% \begin{theorem}\label{thm:arithmetic-equidistribution-of-dynamical-cycles}
 % For $a\in\bbP^d(\bar K)\setminus\calE_f$,
 % \begin{gather*}
 % q^{-dn}\sum_{y\in f^{-n}(a)}m_{f^n}(y)\delta_y\longrightarrow\mu_f,\\
