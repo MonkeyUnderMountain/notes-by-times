@@ -1,7 +1,61 @@
 % !TeX root = metrized-line-bundles.tex
 \section{Metrized line bundles}
 
+The main references of this section are \Yang{}
+
+Before the math, let us talk about why \textbf{metrized} line bundles.
+When we enter to university and begin to learn algebra, there are two important and fundamental examples of rings, namely, ring of integers $\bbZ$ and ring of polynomials over one variable $\kkk[t]$.
+After then, we begin to study the geometry.
+The geometry of $\kkk[t]$ is the line, which will become perfect if we add a point of ``infinity'', that is, to consider
+\[ \bbP^1(\kkk) = \bbA^1(\kkk) \cup \{\infty\}. \]
+The space $\bbP^1$ is ``compact'' in some way.
+And on $\bbP^1$, we can count the degree of a line bundle and hence develop the intersection theory on higher dimension.
+By the theory of scheme, we can also consider the geometry of $\bbZ$, that is, the scheme $\Spec \bbZ$.
+Now, the question is,
+\begin{question}\label{ques:compactifiction-of-spec-z}
+	what is the compactifiction of $\Spec \bbZ$?
+\end{question}
+
+To answer this question, let us return to the description of $\bbP^1$.
+The completeness of $\bbP^1$ can be viewed from the following fact:
+\[ \bbP^1(\kkk) \cong M_{\kkk(t)/\kkk} = \{\text{ the equivalent class of valuation (trivial on $\kkk$) on } \kkk(t) = \Frac \kkk[t] \ \}. \]
+The degree of line bundle is well-defined since
+\[ \sum_{v \in M_{\kkk(t)/\kkk}} v(f) = 0, \qquad \forall f \neq 0 \in \kkk(t). \]
+For $\Spec \bbZ$, above two fact also makes sense.
+That is, we have
+\[ M_\bbQ = \left\{ |\cdot|_p \;\middle|\; p = \infty \text{ or a prime number } \right\} \cong \mSpec \bbZ \cup \{ |\cdot |_\infty \}, \]
+and
+\[ \sum_{v \in M_{\bbQ}} - \log |a|_v = - \log \left( \prod_{v \in M_{\bbQ}} |a|_v \right) = 0, \qquad \forall a \neq 0 \in \bbQ. \]
+For the notations, see \Yang{}.
+Hence, we also expect there is a ``degree'' of ``line bundles'' on $M_\bbQ$ and an intersection theory on ``higher dimension''.
+The archimedean palce $|\cdot|_\infty$ cannot be described in the framework of scheme.
+These inspire and require us to consider the metrics and lead to the Arakelov geometry eventually.
+
+\begin{remark}\label{rmk:the-ed-structure-on-z-and-k-t}
+	A similar point of $\bbZ$ and $\kkk[t]$ is that both of them are Euclidean domains.
+	In particular, there exists a function $\delta: R \setminus \{0\} \to \bbR$ to describe the ``size'' of an element in $R$.
+
+	For $\kkk[t]$, it is given by the degree of polynomials.
+	If we denote by $v_\infty$ the valuation correspondence to $\infty \in \bbP^1(\kkk)$, then, for every polynomial $f \in \kkk[t]$, we have
+	\[ \deg f = - v_\infty(f). \]
+
+	For $\bbZ$, it is given by $a \mapsto |\cdot|_\infty$.
+	Or we can also choose it as $\log |\cdot|_\infty$.
+	This can be viewed as an evidence of that $|\cdot|_\infty$ is an analogue of $\infty \in \bbP^1(\kkk)$.
+\end{remark}
+
+
+
+
+
+
+
+
+
+
 \subsection{Hermitian line bundles in complex settings}\label{subsec:hermitian-line-bundles-complex}
+
+On this subsection, we work in the settings of complex manifolds or complex analytic varieties.
 
 Let $X$ be a projective manifold.
 Recall that we have the exponential sequence
@@ -41,7 +95,7 @@ In this note, we will focus on the case of hermitian line bundles.
 	\[ \|f(x)\|_{\varphi} = \exp(\varphi(x))|f(x)|, \qquad x \in U. \]
 \end{example}
 
-\begin{example}\label[example]{eg:Fubini-Study_metric_on_O_1}
+\begin{example}\label[example]{eg:Fubini-Study-metric-on-O1}
 	Let \(X =  \bbP^d\) be the complex projective space in the sense of Grothendieck, i.e., it is equipped with a universal quotient $\scrO^{ \oplus d+1} \surjmap \scrO(1) \to 0$.
 	Recall that on $U_k = \{X_k \neq 0\} \cong \bbA^d(\bbC)$ with coordinates $(X_i/X_k)_{i = 0,\cdots,\hat{k},\cdots,d}$, $\scrO(1)$ is given by
 	\begin{gather*}
@@ -71,6 +125,17 @@ In this note, we will focus on the case of hermitian line bundles.
 	\[ \|X_0\|_{\mathrm{FS}}^{2} = \left< \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F, \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F \right> = \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2}. \]
 \end{example}
 
+\begin{example}\label{eg:other-hermitian-metric-on-O1}
+	More generally, let $\|\cdot\|$ be any hermitian norm on the complex vector space $\bbC^{d+1}$, it induces a hermitian metric
+	\[ \|X_i(x)\| \coloneqq \frac{|X_i(x)|}{\|(X_0(x),\cdots,X_d(x))\|}. \]
+	Here $(X_0(x),\cdots,X_d(x)) \in \bbC^{d+1}$ is a vector represents the coordinates of point $x \in \bbP^d(\bbC)$.
+	For example, take $\|\cdot\|$ be the $p$-norm, we get
+	\[ \|X_i\| \coloneqq \frac{|X_i|}{\left(|X_0|^p + \cdots + |X_d|^p\right)^{1/p}}. \]
+	And take the maximal norm, we get
+	\[ \|X_i\| \coloneqq \frac{|X_i|}{\max \{|X_0|, \cdots, |X_d|\}}. \]
+	In general, such a metric is only continuous.
+\end{example}
+
 
 \begin{definition}\label{def:tensor-product-of-metrics}
 	Let $X$ be a complex analytic variety and $\bar{L} = (L,\|\cdot\|)$, $\bar{L}_1 = (L_1,\|\cdot\|_1)$, $\bar{L}_2 = (L_2,\|\cdot\|_2)$ be metrized line bundles.
@@ -84,7 +149,6 @@ In this note, we will focus on the case of hermitian line bundles.
 	Write $\aPic^\infty(X)$ for the subgroup of classes with smooth metrics.
 \end{definition}
 
-
 \begin{proposition}\label{prop:group-of-hermitian-line-bundles}
 	Let $X$ be a complex analytic variety.
 	There is an exact sequence
@@ -97,6 +161,12 @@ In this note, we will focus on the case of hermitian line bundles.
 	Every holomorphic line bundle admits a smooth hermitian metric by a partition of unity.
 	And any metric on $\scrO$ is given by a $\scrC_{X,\bbR}$ function as in \cref{eg:hermitian-metric-on-trivial-bundle}.
 \end{proof}
+
+\begin{corollary}\label{cor:distance-of-two-hermitian-metrics}
+	Let $X$ be a projective complex analytic variety over $\kk$ and $L$ a line bundle on $X$.
+	All continuous metric on $L$ forms a complete metric space with distance
+	\[ \dist(\|\cdot\|_1, \|\cdot\|_2) \coloneqq \max_{x \in X^\an} \left| \log \frac{\|s(x)\|_1}{\|s(x)\|_2} \right|. \]
+\end{corollary}
 
 Under the correspondence of sections in a line bundle and Cartier divisors, the metric will become the \emph{green functions}.
 
@@ -112,8 +182,8 @@ Under the correspondence of sections in a line bundle and Cartier divisors, the 
 
 \begin{example}\label{eg:green-function-of-a-line}
 	Let $H = \{X_0 = 0\} \subset X = \bbP^d$ be a hyperplane.
-	With the notation in \cref{eg:green-function-of-lines-is-psh}, define on $X \setminus H$
-	\[ g_H([X]) \coloneqq \log\frac{\|X\|}{|X_0|} = -\rho_0([X]). \]
+	On $X \setminus H$, define
+	\[ g_H([X]) \coloneqq \log\frac{\|X\|}{|X_0|}. \]
 	On $U_j = \{X_j \neq 0\}$, a local equation of $H$ is $f_j = X_0/X_j$.
 	On $U_j \setminus H$, we have
 	\[ g_H + \log|f_j| = \log\frac{\|X\|}{|X_j|}. \]
@@ -191,7 +261,7 @@ Finally, we compare the green divisors, metrized line bundles and forms as in th
 	% 	g_H       & = \log \frac{\|X\|}{|X_0|} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_0|^2} \right),      \\
 	% 	\varphi_j & = (g_H + \log |X_0/X_j|)|_{U_j} = \frac{1}{2} \log \left( \frac{|X_0|^2 + \cdots + |X_d|^2}{|X_j|^2} \right).
 	% \end{align*}
-	By \cref{eg:Fubini-Study_metric_on_O_1}, we have the Fubini-Study metric
+	By \cref{eg:Fubini-Study-metric-on-O1}, we have the Fubini-Study metric
 	\[ \|X_j\|_{\mathrm{FS}}^2 = \frac{|X_j|^2}{|X_0|^2 + \cdots + |X_d|^2}, \quad \forall j = 0,\cdots,d. \]
 	By \cref{eg:fubini-study-form-on-pn-as-kahler-manifold}, on $U_j = \{X_j \neq 0\}$,
 	we have the Fubini-Study form
@@ -295,111 +365,43 @@ By the curvature form, we can discuss the positivity of metrics.
 
 
 
-\subsection{Berkovich space, adic metric and model metric}\label{subsec:adic-metric-and-model-metric}
 
-On this subsection, fix a non-archimedean completed valuation field $\kk$.
 
-Let $X$ be a variety over $\kk$.
-Recall its Berkovich analytification.
 
-\begin{construction}\label{constr:berkovich-analytification}
-	Let $X$ be a variety over a complete valuation field $(\kk,|\cdot|)$.
-	For an affine open $U = \Spec \calO_X(U) \subset X$, its \emph{Berkovich analytification} is defined as
-	\[ U^\an \coloneqq \left\{  \text{  multiplicative seminorm } \rho: \calO_X(U) \to \bbR_{\geq 0} \text{ whose restriction on } \kk \text{ is } |\cdot| \right\}. \]
-	We have a natural \emph{forget map}:
-	\[ \frakf: U^\an \to |U|, \quad \rho \mapsto \rho^{-1}(0) \in \Spec \calO_X(U). \]
-	For every $x \in |U|$ corresponding to prime ideal $\wp_x \subset \calO_X(U)$, we have that $\frakf^{-1}(x)$ is the set of multiplicative norm on $\calO_X(U)/\wp_x$ extending the one on $\kk$.
-	And this is naturally bijective the absolute value on $\rkk(x) = \Frac(\calO_X(U)/\wp_x)$ extending the one on $\kk$.
-	Hence, we get
-	\[ U^\an = \left\{ (x,\gamma) \;\middle|\; x \in |U|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
-	Glue these affine pieces, we get a set
-	\[ X^\an = \left\{ (x,\gamma) \;\middle|\; x \in |X|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
-	Its topology is given by the weak topology with respect to the following maps
-	\begin{itemize}[nosep]
-		\item the forget map $\frakf: X^\an \to |X|, (x,\gamma) \mapsto x$, where $|X|$ is equipped with the Zariski topology;
-		\item For any affine $U \subset X^{\an}$, and any $f \in \calO_X(U)$, the map given by evaluation:
-		      \[ ev_f: U^\an \to \bbR_{\geq 0}, (x,|\cdot|_\gamma) \mapsto |\bar{f}|_\gamma, \quad \bar{f} \in \calO_X(U)/\wp_x \subset \rkk(x). \]
-		      \Yang{}
-	\end{itemize}
-	For our now propose, we only consider $X^\an$ as a topological space.
-	For more structure, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
-\end{construction}
 
-There are some useful construction and properties related to the Berkovich analytification.
 
-\begin{construction}\label{constr:related-construction-in-berkovich-space}
-	Let us recall some construction; see \cite[Section 9.1.1]{Yuan-Guo-2025-FirstCourseArakelov}.
-	\begin{itemize}
-		\item \emph{Completed residue field.} Let $X/\kk$ be a variety and $(x,\rho) \in X^\an$.
-		      The \emph{completed residue field} at $x$ is defined as the completion of $\rkk(x)$ with respect to $\rho$, denoted by $\scrH(x)$.
-		      It is an extension of $\kk$ as complete valuation fields.
-		\item \emph{Classical points.} Recall that for a finite extension $\bfl/\kk$ with $\kk$ completed valuation field, there exists a unique absolute valuation $\rho_{\bfl/\kk}$ on $\bfl$ extending the one on $\kk$.
-		      Then we have a map
-		      \[ \fraki: X(\overline{\kk}) \to X^\an, \qquad x \mapsto (x,\rho_{\rkk(x)/\kk}). \]
-		      It factor as $X(\overline{\kk}) \to X(\overline{\kk})/G_\kk = \{\text{cloesd points in } |X|\} \injmap X^\an$.
-		\item \emph{Reduction map.} Let $X/\kk$ be a projective variety with a projective integral model $\calX/\calO_\kk$.
-		      For every $x = (x,\rho) \in X^\an$, by the valuation criterion, we have the diagram
-		      \[
-			      \begin{tikzcd}
-				      \Spec \scrH(x) & \Spec \rkk(x) & \calX \\
-				      \Spec \calO_{\scrH(x)} = \{\scrH(x), \calk_{\scrH(x)}\} & & \Spec \calO_\kk = \{\kk,\calk\}.
-				      \arrow[from=1-1, to=1-2]
-				      \arrow[from=1-2, to=1-3, "x"]
-				      \arrow[from=1-1, to=2-1]
-				      \arrow[from=1-3, to=2-3]
-				      \arrow[from=2-1, to=2-3]
-				      \arrow[from=2-1, to=1-3, gray, "\exists! \tilde{x}"]
-			      \end{tikzcd}
-		      \]
-		      Set the reduction map as
-		      \[ \frakr_\calX: X^\an \to \calX_\calk, \qquad x \mapsto \tilde{x}(\calk_{\scrH(x)}). \]
-		      This reduction map $\frakr_\calX$ extends the reduction map of classical points in \cref{prop:spreading-out-for-berkovich} along $\fraki$.
-	\end{itemize}
-\end{construction}
 
-\begin{proposition}\label{prop:properties-of-berkovich-analytification}
-	Let $X,Y$ be varieties over $\kk$ with $\kk$ complete and non-archimedean.
-	\begin{enumerate}
-		\item A morphism $g:X \to Y$ induces a continuous (indeed analytic) $g^\an:X^\an \to Y^\an$.
-		\item The analytification $X^\an$ is compact (resp. connected) iff $X$ is proper over $\kk$ (resp. connected).
-		\item Let $\kkk$ be the completion of $\overline{\kk}$, we have $X^\an \cong X_\kkk^\an/G_\kk$ as topological spaces.
-	\end{enumerate}
-	\Yang{ref}
-	% \begin{enumerate}
-	% \item \emph{Functoriality} \latexdeleted{and commutative with base change}\latexgrammar{and compatibility with base change.}
-	% \begin{latexmathchange}
-	% A morphism $g:X \to Y$ induces a continuous $g^\an:X^\an \to Y^\an$, with
-	% \[ (h\circ g)^\an = h^\an\circ g^\an, \qquad (\id_X)^\an = \id_{X^\an}. \]
-	% For every complete isometric extension $\kk'/\kk$,
-	% \[ (X_{\kk'})^\an \cong X^\an\widehat\otimes_\kk\kk'. \]
-	% Here $\widehat\otimes$ denotes analytic base change.
-	% \end{latexmathchange}
-	% \item \latexdeleted{gaga, in particuler, compact}\latexgrammar{Properness and GAGA.}
-	% \begin{latexmathchange}
-	% If $X$ is projective, $X^\an$ is compact and Hausdorff.
-	% With its analytic structure, analytification gives
-	% \[ \operatorname{Coh}(X) \simeq \operatorname{Coh}(X^\an), \qquad H^i(X,\scrF) \cong H^i(X^\an,\scrF^\an) \quad(i \geq 0). \]
-	% In particular, $H^0(X,L) \cong H^0(X^\an,L^\an)$ for every line bundle $L$.
-	% \end{latexmathchange}
-	% \end{enumerate}
-	% \Yang{}
-	% \latexdeleted{To Ai: fill}
-\end{proposition}
-% \Needspace{14\baselineskip}
-% \begin{proof}[References for proof]
-% \leavevmode\par
-% \begin{latexmathchange}
-% On affine charts, $g^\an$ is restriction of seminorms along the map of coordinate rings; this gives functoriality.
-% Extension of scalars gives the stated analytic base change.
-% The closed unit polydiscs
-% \[ \{|X_j/X_i| \leq 1\text{ for all }j\} \subset \bbP^{N,\an}_\kk \quad(0 \leq i \leq N) \]
-% are compact and cover projective space.
-% A projective $X$ is a closed analytic subspace, hence compact; separatedness gives Hausdorffness.
-% The coherent-sheaf and cohomology comparisons are Berkovich GAGA; see \cite[\S\S 3.4--3.5]{Berkovich-2012-SpectralTheoryAnalytic}.
-% \end{latexmathchange}
-% \end{proof}
 
-Let us turn to the metric on line bundles.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Adic and model metric in the NA settings}\label{subsec:adic-metric-and-model-metric}
+
+We use the following notations.
+
+For non-archimedean place, the analogue of hermitian metrics and $\cinf$-metrics are adic metric and model metric.
+Let us fix a nonarchimedean complete valuation field $\kk$ with non-trivial valuation.
+Given a variety $X$ over $\kk$, its analytification is defined by
+\[ X^\an = \left\{ (x,\gamma) \;\middle|\; x \in |X|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
+The closed points in $X$ canonically lift to $X^\an$ since finite extension of $\kk$ has a unique valuation extending the one on $\kk$.
+We will only consider these classical points.
+For a compherence ..., see \cref{subsec:berkovich-space}.
+
+Let us focus on the metric on line bundles.
 
 \begin{definition}\label{def:adic-metric}
 	Let $X$ be a variety over $\kk$ and $L$ a line bundle on $X$.
@@ -428,7 +430,7 @@ As the archimedean case, we have the following definition.
 \begin{example}\label{eg:standard-metrics-on-projective-space}
 	Let $\bbP^d$ with coordinates $[x_0:\cdots:x_d]$ and $L = \calO(1)$.
 	The following rule gives a continuous metric on $L$:
-	\[ X_k \mapsto \frac{|X_k|_v}{\max_{0 \leq i \leq d}|X_i|_v}. \]
+	\[ \|X_k\| \coloneqq \frac{|X_k|_v}{\max_{0 \leq i \leq d}|X_i|_v}, \qquad X_k \in H^0(\bbP^d,L). \]
 	This is called the \emph{standard metric} on $\calO(1)$.
 \end{example}
 
@@ -452,71 +454,263 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 
 \begin{construction}\label{constr:model-metric}
 	Let $X$ be a projective variety over $\kk$ and $L$ line bundle on $X$.
-	Given an integral model $(\calX,\calL)$, where $\calX$ is an integral model of $X$, $\calL$ a line bundle on $\latexdeletedmath{X}\latexaddedmath{\calX}$ with an isomorphism $\calL|_X \cong L$,
+	Given an integral model $(\calX,\calL)$, where $\calX$ is an integral model of $X$, $\calL$ a line bundle on $\calX$ with an isomorphism $\calL|_X \cong L$,
 	then we can define a \emph{model metric} $\|\cdot\|_{(\calX,\calL)}$ by the frame of $\calL$ on $X$.
-	More explicitly, let $\{(\calU_i,\calL|_{\calU_i} = \calO_{\calU_i} \cdot e_i) \}$ be a trivialization of $\calL$.
-	\latexdeleted{This also gives a trivialization}
-	\[ \latexdeletedmath{\{((\calU_i \cap X \eqqcolon U_i)^{\an}, L|_{U_i}^{\an} = \calL|_{U_i}^{\an} \cong \scrO_{U_i^\an} \cdot e_i\}} \]
-	\latexdeleted{of $L^\an$ on $X^\an$.}
-	\latexdeleted{For any local continuous section $ae_i$, set $\|ae_i(x)\|_{(\calX,\calL)}\coloneqq|a|_x$.}
-	\begin{latexmathchange}
-		The unit-frame rule is used on reduction tubes:
-		\[ V_i \coloneqq \frakr_\calX^{-1}(\calU_i\cap\calX_\calk), \qquad \|ae_i(x)\|_{(\calX,\calL)} \coloneqq |a(x)|\quad(x \in V_i). \]
-		The $V_i$ are analytic domains covering $X^\an$.
-		On $V_i\cap V_j$, the transition $u_{ij}$ and its inverse are integral at the reduction of $x$, hence
-		\[ |u_{ij}(x)| \leq 1, \qquad |u_{ij}^{-1}(x)| \leq 1, \qquad |u_{ij}(x)| = 1. \]
-		Thus the local rules agree and give a continuous metric.
-	\end{latexmathchange}
+
+	Here we describe it on the closed points.
+	For such a point $x \in X$, we have a reduction map given by $\frakr(x) \coloneqq \tilde{x}(\calk_{\rkk(x)})$, where $\tilde{x}$ is given by t he valuation criterion of properness in the following diagram
+	\[
+		\begin{tikzcd}
+			\Spec \rkk(x) \ar[r,"x"] \ar[d] & \calX \ar[d] \\
+			\Spec \calO_{\rkk(x)} = \{\rkk, \calk_{\rkk(x)}\} \ar[ru, gray, "\exists! \tilde{x}"] \ar[r] & \Spec \calO_\kk = \{\kk,\calk\}.
+		\end{tikzcd}
+	\]
+	This gives a map $\frakr: X(\overline{\kk}) \to \calX_\calk$.
+	For simplicity, we assume $x \in X(\kk)$.
+	Geometrically, the closure of $x$ in $\calX$ is equal to $\{x, \frakr(x)\}$.
+	For any $f \in \calO_\calX(\calU)$ with $x \in \calU$, we have the diagram (without the gray arrow)
+	\[
+		\begin{tikzcd}
+			\Spec \kk \ar[r,"x"] \ar[d] & \calU \cap X \ar[r,"f_\kk"] & \bbA^1. \\
+			\Spec \calO_\kk \ar[r, gray, "{\{x,\frakr(x)\}}"] & \calX \ar[ru,"f"] &
+		\end{tikzcd}
+	\]
+	If $\frakr(x) \in \calU$ also, we get the gray arrow and hence the $\kk$-point $f_\kk(x) \in \bbA^1(\kk)$ becomes a $\calO_\kk$-point $f(\{x,\frakr(x)\}) \in \bbA^1(\calO_\kk)$.
+	That is, the evaluation of $f$ at $x$ has valuation $f(x) \in \calO_\kk \subset \kk$.
+	In particular, in our settings, $|f(x)| \leq 1$.
+
+	Let $\{(\calU_i,\calL|_{\calU_i} = \calO_{\calU_i} \cdot e_i) \}$ be a trivialization of $\calL$ with transition functions $u_{ij} \in \calO_{\calX}^*(\calU_{ij})$.
+	And set
+	\[ V_i \coloneqq \frakr^{-1}(\calU_i\cap\calX_\calk), \qquad \|ae_i(x)\|_{(\calX,\calL)} \coloneqq |a(x)|\quad(x \in V_i(\overline{\kk})). \]
+	Such $\{V_i\}$ covers $X(\overline{\kk})$ since every closed point has a reduction.
+	On the overlap, we have $\frakr(x) \in \calU_{ij}$ and hence
+	\[ |u_{ij}(x)| \leq 1, \qquad |u_{ij}^{-1}(x)| \leq 1, \qquad |u_{ij}(x)| = 1. \]
+	Hence the metric $\|\cdot\|_{(\calX,\calL)}$ is globally well-defined.
 
 	For latter use, we also need a version with rational coefficients.
 	Given an integral model $(\calX,\calM)$ of $(X,L^{\otimes m})$, the \emph{model metric (with rational coefficients)} of $(\calX,\calM, m)$ is defined as
 	\[ \|s\|_{(\calX,\calM,m)} \coloneqq \|s^{\otimes m}\|_{(\calX,\calM)}^{1/m}.\]
 \end{construction}
+\begin{remark}\label{rmk:use-reduction-map-to-define-metric-frame}
+	The $V_i$ in above construction are not Zariski open subset in general.
+	But they are ``analytic opne subset''.
 
-\Needspace{16\baselineskip}
-\begin{remark}\label{rmk:generic-fiber-and-reduction-domains}
-	\leavevmode\par
-	\begin{latexmathchange}
-		The frame $e_i$ does trivialize $L^\an$ on $U_i^\an$, where $U_i = \calU_i\cap X$.
-		The smaller domain $V_i \subset U_i^\an$ requires the reduction of $x$ to lie in $\calU_i\cap\calX_\calk$.
-		For example, take $(\calX,\calL) = (\bbP^1_{\kk^\circ},\calO(1))$, with
-		\[ \calU_0 = \{X_0 \ne 0\}, \qquad \calU_1 = \{X_1 \ne 0\}, \qquad t = X_1/X_0. \]
-		Then
-		\[ U_0^\an = (\bbA^1_\kk)^\an, \qquad V_0 = \{x \in U_0^\an : |t(x)| \leq 1\}. \]
-		Choose $\pi \in \kk$ with $0 < |\pi| < 1$.
-		The point $x = [1:\pi^{-1}]$ belongs to $U_0^\an$, but
-		\[ x = [\pi:1] \quad\Longrightarrow\quad \frakr_\calX(x) = [0:1] \notin \calU_0\cap\calX_\calk, \qquad x \notin V_0. \]
-		Moreover,
-		\[ U_0^\an\cap U_1^\an = (\bbG_{m,\kk})^\an, \qquad V_0\cap V_1 = \{x \in (\bbG_{m,\kk})^\an : |t(x)| = 1\}. \]
-		The frames $e_0 = X_0$, $e_1 = X_1$ satisfy $e_1 = te_0$.
-		Although $t \in \calO_\calX(\calU_0\cap\calU_1)^*$, we have $|t(x)| = |\pi|^{-1} > 1$ at the above point.
-		Thus the prescriptions $\|e_0\| = \|e_1\| = 1$ agree on $V_0\cap V_1$, but not on the whole $U_0^\an\cap U_1^\an$.
-	\end{latexmathchange}
+	For example, take $X = \bbP^1_\kk, \calX = \bbP^1_{\calO_\kk}$ with coordinates $[T_0:T_1]$ and $\calU_i = \{T_i \neq 0\}$.
+	The reduction map is given by
+	\[ x = [x_0:x_1] \in \bbP^1(\kk) \longmapsto \frakr(x) = \left[ \widetilde{x_0/x_m} : \widetilde{x_1/x_m} \right] \in \bbP^1(\calk), \]
+	where $|x_m| = \max \{ |x_0|,|x_1| \}$ and $\tilde{a} \in \calk$ is the image of $a \in \calO_\kk$ under $\calO_\kk \to \calk$.
+	Then on $\calU_1 \cong \bbA^1_{\calO_\kk}$ with coordinates $t = T_1/T_0$,
+	\[ V_1 = \frakr^{-1}(\calU_1 \cap \bbP^1_\calk) = \left\{ t \in \bbA^1(\kk)  \;\middle|\; |t| \leq 1 \right\}. \]
+	Geometrically, the $V_1$ is the closed unit disc on the affine line and $\bbP^1(\kk)$ is given by gluing such two disc along their boundary.
 \end{remark}
 
-\begin{example}\label{eg:model-metric-by-standard-p1-and-blowup}
-	Let $X = \bbP^1_\kk$ and $L = \calO_X$.
-
-
-
-	Consider the standard model $(\bbP^d_{\calO_\kk},\calO(1))$ of $(\bbP^d_{\kk},\calO(1))$.
-
-
-	Let $\|\cdot\|$ be the standard metric on $(\bbP^d,\calO(1))$.
-
-	\Yang{}
-\end{example}
-
 \begin{example}\label{eg:standard-metric-are-model-metric}
-	Consider the standard model $(\bbP^d_{\calO_\kk},\calO(1))$ of $(\bbP^d_{\kk},\calO(1))$.
+	Consider the standard model $(\calX,\calL) = (\bbP^1_{\calO_\kk},\calO(1))$ of $(X,L) = (\bbP^1_{\kk},\calO(1))$.
+	We have a cover $\calU_0,\calU_1$ of $\calX$ with $\calU_i = \{T_i \neq 0\}$.
+	Then
+	\[ V_0 = \left\{ [x_0:x_1] \;\middle|\; |x_0| \geq |x_1| \right\}, \qquad V_1 = \left\{ [x_0:x_1] \;\middle|\; |x_0| \leq |x_1| \right\}. \]
+	On $\calU_i \cong \Spec \calO_\kk[t_i]$, $t_i = T_j/T_i$, $\calO(1) = \calO_\kk[t_i] \cdot T_i$.
+	The model metric is given by
+	\[ \| T_0(x) \| = \begin{cases}
+			1 = \frac{|x_0|}{|x_0|}, & x \in V_0 \\
+			\frac{|x_0|}{|x_1|},     & x \in V_1
+		\end{cases}. \]
+	Hence, we have
+	\[ \| T_0 \| = \frac{|T_0|}{\max \{|T_0|,|T_1|\}}. \]
+	The same formula holds for other global sections and for $\bbP^d$.
+	Hence the standard metric in \cref{eg:standard-metrics-on-projective-space} on $(\bbP^1_{\kk},\calO(1))$ is a model metric given by the standard model $(\bbP^1_{\calO_\kk},\calO(1))$.
+\end{example}
+
+\begin{example}\label{eg:model-metric-by-standard-p1-and-blowup}
+	Still set $(X,L) = (\bbP^1_{\kk},\calO(1))$.
+	And set $\calX = \Bl_{p}\bbP^1_{\calO_\kk}$ with $\pi : \calX \to \latexdeletedmath{\Bl_{p}\bbP^1_{\calO_\kk}} \latexaddedmath{\bbP^1_{\calO_\kk}}$,
+	where $p$ is a point in the special fiber $\bbP^1_\calk$.
+	Denote by $E$ the exceptional divisor and $\calL = \pi^*\calO(1) \otimes \calO_\calX(E)^\vee$.
+
+	Let us first desribe $\calX$.
+	Use the coordinates $[T_0:T_1]$ on $\bbP^1_{\calO_\kk}$ and choose $p = [0:1]$.
+	Near $p$, we consider the affine chart $\calU_1 = \bbA^1_{\calO_\kk} = \Spec \calO_\kk[t]$.
+	For simple, assume $\calO_\kk$ is a DVR with uniformizer $\varpi$.
+	Then $p$ is given by the ideal $I = (t,\varpi)$.
+	We have $\bigoplus \Sym^\bullet I = \calO_\kk[t][S,W] / (\varpi S - t W) $, where $S,W$ are the formal variable representing $t$ and $\varpi$.
+	Then $\Bl_p \calU_1 = \Proj \bigoplus \Sym^\bullet I$ has an affine covers by
+	\[ \calU_s = \Spec \calO_\kk[t,s]/(\varpi s - t) = \Spec \calO_\kk[s], \qquad \calU_w = \Spec \calO_\kk[t,w]/(\varpi - t w). \]
+	The $\calU_s \cong \bbA^1_{\calO_\kk}$, $E|_{\calU_s} = \{\varpi = 0\}$ is the special fiber of $\calU_s$.
+	For $\calU_w$, on generic fiber it is a regular quadic curve $tw = \varpi$ on $\bbA^2_\kk$ and two cross lines $tw = 0$ on special fiber.
+	The exceptional divisor $E$ is given by $t = 0$ \latexmath{on $\calU_w$},
+	\latexdeleted{which}\latexmath{and $E$} is a component of the special fiber.
+	See \cref{fig:blowup-fibers}.
+	Then transition functions of these formal symbal are given by
+	\[ t = \frac{T_0}{T_1}, \qquad s = \frac{t}{\varpi} = \frac{T_0}{\varpi T_1}, \qquad w = \frac{\varpi}{t} = \frac{\varpi T_1}{T_0}. \]
+
+	Given a $\calO_\kk$ point $s=a$ in $\calU_s$, the generic point sends to $[a\varpi:1] \in \bbP^1(\kk)$ and special point sends to $\tilde{a} \in \bbA^1(\calk)$.
+	Given $1/t = a$ in $\calU_0(\calO_\kk)$, the generic point sends to $[1:a] \in \bbP^1(\kk)$ and special point sends to $\tilde{a}$.
+	Given $(t,w) = (a,b)$ with $ab = \varpi$ in $\calU_w(\calO_\kk)$, the generic point sends to $[a:1] = [\varpi:b] \in \bbP^1(\kk)$ and the special point sends to $(\tilde{a},\tilde{b})$.
+	Hence the reduction map is given by
+	\[ \frakr([x_0:x_1]) = \begin{cases}
+			\widetilde{x_0/(\varpi x_1)} \in \calU_s \cap \calX_\calk,                      & |x_0| \leq |\varpi x_1|;             \\
+			(\widetilde{x_0/x_1}, \widetilde{\varpi x_1/x_0}) \in \calU_w \cap \calX_\calk, & |\varpi x_1| \leq |x_0| \leq |x_1| ; \\
+			\widetilde{x_1/x_0} \in \calU_0 \cap \calX_\calk,                               & |x_1| \leq |x_0|.
+		\end{cases} \]
+	\begin{latexmathchange}
+		For a point $[x_0:x_1] \in \bbP^1(\overline{\kk})$, use the extended absolute value and take residues in $\calk_K$ for a finite extension $K/\kk$ containing the coordinates.
+		In the first case, $x_1 \neq 0$, so the inequality is equivalent to $|x_0| \leq |\varpi||x_1| < |x_1|$.
+	\end{latexmathchange}
+	\latexmath{Write $p_E$ for $s = 0$ on $E \cap \calU_s$.}
+	Note that $\frakr^{-1}(\latexdeletedmath{p}\latexaddedmath{p_E}) = \{t \;|\; |t| < |\varpi| \}$.
+	\begin{latexmathchange}
+		Let $q = C \cap E$, where $C$ is the strict transform of $\bbP^1_\calk$.
+		In $\calU_w$, both $t$ and $w = \varpi/t$ reduce to zero exactly when $|\varpi| < |t| < 1$.
+		Hence $\frakr^{-1}(q) = \{t \mid |\varpi| < |t| < 1\}$.
+	\end{latexmathchange}
+	Also see \cref{fig:blowup-fibers} for a intuition.
+	Then on $\bbP^1(\latexdeletedmath{\kk}\latexaddedmath{\overline{\kk}})$,
+	use the coordinates $t = T_0/T_1$, with $|\infty| = +\infty$, we have
+	\[ V_s = \left\{ t \;\middle|\; |t| \leq |\varpi| \right\},\qquad  V_w = \left\{ t \;\middle|\; |\varpi| \leq |t| \leq 1 \right\}, \qquad V_{\latexdeletedmath{w}\latexaddedmath{0}} = \left\{ t \;\middle|\; 1 \leq |t| \right\}. \]
+	Consider a trivialization of $\calL$.
+	On $\calU_s$, $\calL = \calO_{\calU_s} \cdot (\varpi T_1)$.
+	On $\calU_w$, $\calL = \calO_{\calU_w} \cdot (t T_1) = \calO_{\calU_w} \cdot T_0$.
+	On $\calU_0$, which disjoint with $E$, $\calL = \calO_{\calU_0} \cdot T_0$.
+	Then we have
+	\[ \|T_0(t)\|_{(\calX,\calL)} = \begin{cases}
+			\left| \frac{t}{\varpi} \right| = \frac{|x_0|}{|\varpi x_1|} , & |x_0| \leq |\varpi x_1|,            \\
+			1 = \frac{|x_0|}{|x_0|},                                       & |\varpi x_1| \leq |x_0| \leq |x_1|, \\
+			1 = \frac{|x_0|}{|x_0|},                                       & |x_1| \leq |x_0|,
+		\end{cases}
+		\quad
+		\|T_1(t)\|_{(\calX,\calL)} = \begin{cases}
+			\left| \frac{1}{\varpi} \right| = \frac{|x_1|}{|\varpi x_1|} , & |x_0| \leq |\varpi x_1|,            \\
+			\left|\frac{1}{t}\right| = \frac{|x_1|}{|x_0|},                & |\varpi x_1| \leq |x_0| \leq |x_1|, \\
+			\left|\frac{1}{t}\right| = \frac{|x_1|}{|x_0|},                & |x_1| \leq |x_0|.
+		\end{cases} \]
+	Hence
+	\[ \|T_k\|_{(\calX,\calL)} = \frac{|T_k|}{\max\{ |T_0|, |\varpi T_1| \}}. \]
 
 
-	Let $\|\cdot\|$ be the standard metric on $(\bbP^d,\calO(1))$.
+
 
 	\Yang{}
 \end{example}
 
-Recall that in the archimedean case, any $\cinf_{-,\bbR}$-function can be got by $-\log \|1\|$ for some $\cinf$-metric $\|\cdot\|$ on $\scrO_X$.
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+			every node/.style={font=\small, inner sep=2pt},
+			line width=1.15pt, line cap=round,
+			chart zero/.style={color=MidnightBlue},
+			chart s/.style={color=BurntOrange!70!black},
+			chart w/.style={color=magenta},
+			reduction arrow/.style={->, semithick},
+			pics/blowup special fiber/.style={code={
+				\draw[chart zero] (0,-0.94)
+				.. controls (0,-1.56) and (0.30,-1.99) .. (1.04,-1.99)
+				.. controls (1.79,-1.99) and (2.12,-1.10) .. (2.12,0)
+				.. controls (2.12,1.10) and (1.79,1.99) .. (1.04,1.99)
+				.. controls (0.30,1.99) and (0,1.56) .. (0,0.94);
+				% The gap below the node marks a crossing of the projected arcs.
+				\draw[chart s, preaction={draw=white,line width=4pt}] (-1.20,0)
+				.. controls (-2.05,0) and (-2.96,-0.08) .. (-2.96,-0.62)
+				.. controls (-2.96,-1.16) and (-1.92,-1.36) .. (-0.72,-1.36)
+				.. controls (0.45,-1.36) and (1.53,-1.08) .. (1.53,-0.55)
+				.. controls (1.53,-0.21) and (1.35,0) .. (0.90,0);
+				\draw[chart w] (0,-0.94) -- (0,0.94);
+				\draw[chart w] (-1.20,0) -- (0.90,0);
+				\fill (0,0) circle[radius=1.75pt];
+			}},
+		]
+		\begin{scope}[shift={(3.15,2.85)}]
+			\node[font=\small\bfseries] at (0,3) {Generic fiber \(\bbP^1_{\kk}\)};
+
+			% The three offset traces represent opens in the same projective line.
+			\draw[chart zero] ({1.50*cos(165)},{2.11*sin(165)})
+			arc[start angle=165,end angle=-165,x radius=1.50cm,y radius=2.11cm];
+			\draw[chart s] ({1.24*cos(17)},{1.78*sin(17)})
+			arc[start angle=17,end angle=343,x radius=1.24cm,y radius=1.78cm];
+			\draw[chart w] ({0.98*cos(19)},{1.45*sin(19)})
+			arc[start angle=19,end angle=161,x radius=0.98cm,y radius=1.45cm];
+			\draw[chart w] ({0.98*cos(199)},{1.45*sin(199)})
+			arc[start angle=199,end angle=341,x radius=0.98cm,y radius=1.45cm];
+
+			\fill[chart s] (-1.24,0) circle[radius=1.6pt] node[left=2pt] {\(0\)};
+			\fill[chart zero] (1.50,0) circle[radius=1.6pt] node[right=2pt] {\(\infty\)};
+			\node[chart s, align=right, anchor=east] (generic s) at (-1.14,1.82) {\(\calU_s\)\\\(s\)-line};
+			\draw[chart s, thin, ->] (generic s.south east) -- ({1.24*cos(137)},{1.78*sin(137)});
+			\node[chart zero, align=left, anchor=west] (generic zero) at (1.47,-1.56) {\(\calU_0\)\\\(\frac{1}{t}\)-line};
+			\draw[chart zero, thin, ->] (generic zero.west) -- ({1.50*cos(-43)},{2.11*sin(-43)});
+			\node[chart w, align=center] at (0,0) {\(\calU_w\)\\[2pt]\(tw=\varpi\)\\\(w=1/s\)};
+		\end{scope}
+
+		\begin{scope}[shift={(10.23,2.85)}]
+			\node[font=\small\bfseries] at (0,3) {Special fiber \(C \cup E\)};
+			\pic {blowup special fiber};
+
+			\node[chart zero] at (1.04,2.30) {Strict transform \(C\)};
+			\node[chart s] at (-1.69,-1.76) {Exceptional \(E\)};
+			\node[chart zero, align=center] (special zero) at (2.86,1.10) {\(\calU_0\)\\\(\frac{1}{t}\)-line};
+			\draw[chart zero, thin, ->] (special zero.west) -- (1.98,1.10);
+			\node[chart s, align=center] at (-1.77,-0.65) {\(\calU_s\)\\\(s\)-line};
+			\node[chart w] (special w) at (-2.38,1.36) {\(\calU_w = \{tw = 0\}\)};
+			\coordinate (special w fork) at (-0.76,0.90);
+			\draw[chart w, thin] (special w.east) -- (special w fork);
+			\draw[chart w, thin, ->] (special w fork) -- (0,0.64);
+			\draw[chart w, thin, ->] (special w fork) -- (-0.36,0);
+			\node[chart w] at (0.52,0.75) {\(t\)-line};
+			\node[chart w] at (-1.02,0.25) {\(w\)-line};
+		\end{scope}
+
+		\draw[gray, thin, dashed] (0.55,0) -- (13.05,0);
+		\draw[gray, thin, ->] (3.15,0.57) -- (3.15,0.11);
+		\draw[gray, thin, ->] (10.23,0.69) -- (10.23,0.11);
+		\fill (3.15,0) circle[radius=1.6pt] node[below=3pt] {\((0)\)};
+		\fill (10.23,0) circle[radius=1.6pt] node[below=3pt] {\((\varpi)\)};
+		\node[below=3pt] at (6.69,0) {\(\Spec\calO_\kk\)};
+
+		\begin{scope}[yshift=-3.60cm]
+			\filldraw[chart zero, fill=MidnightBlue!8] (3.15,0) ellipse (1.78cm and 1.96cm);
+			\filldraw[chart zero, fill=magenta!8, dashed] (3.15,0) ellipse (1.45cm and 1.43cm);
+			\filldraw[chart s, fill=BurntOrange!12, dashed] (3.15,0) ellipse (0.82cm and 0.59cm);
+			\node[chart zero] at (3.15,1.69) {\(|t| > 1\)};
+			\node[chart w] at (3.15,0.96) {\(|\varpi| < |t| < 1\)};
+			\node[chart s] at (3.15,0) {\(|t| < |\varpi|\)};
+
+			\pic at (10.23,0) {blowup special fiber};
+			\coordinate (infinity reduction) at (11.27,1.99);
+			\coordinate (node reduction) at (10.23,0);
+			\coordinate (zero reduction) at (7.27,-0.62);
+
+			\draw[chart zero, reduction arrow] (4.51,1.15)
+			.. controls (6.70,2.20) and (9.55,2.58) .. (infinity reduction);
+			\draw[chart zero, reduction arrow, dashed] ({3.15+1.45*cos(20)},{1.43*sin(20)})
+			.. controls (6.36,1.47) and (8.48,1.43) .. (10.23,0.62)
+			node[pos=0.43, above] {\(|t| = 1\)};
+			\draw[chart w, reduction arrow, shorten >=2.5pt] (4.25,-0.04)
+			.. controls (6.35,0.60) and (8.90,0.57) .. (node reduction);
+			\draw[chart s, reduction arrow, dashed] ({3.15+0.82*cos(-27)},{0.59*sin(-27)})
+			.. controls (5.25,-0.40) and (7.98,-0.58) .. (9.50,0)
+			node[pos=0.46, below] {\(|t| = |\varpi|\)};
+			\draw[chart s, reduction arrow] (3.55,-0.43)
+			.. controls (4.97,-1.60) and (6.40,-1.58) .. (zero reduction);
+
+			\fill[chart zero] (infinity reduction) circle[radius=1.6pt]
+			node[right=3pt] {\(\frac{1}{t} = 0\)};
+			\fill[chart s] (zero reduction) circle[radius=1.6pt] node[right=3pt] {\(s = 0\)};
+			\node[black, below right=1pt] at (node reduction) {\(q\)};
+			\node[chart zero] at (10.75,0.64) {\(t \neq 0\)};
+			\node[chart s] at (9.79,-0.45) {\(w \neq 0\)};
+			\node[chart zero] at (11.65,0.78) {\(C\)};
+			\node[chart s] at (8.85,-0.87) {\(E\)};
+
+			\node[font=\small\bfseries] at (3.15,-2.35) {\(\bbP^1(\overline{\kk})\)};
+			\node at (7.20,-2.35) {Reduction \(\frakr\)};
+			\node[font=\small\bfseries] at (11.27,-2.35) {\(\calX_\calk = C \cup E\)};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{The model \(\calX\) and its reduction map in \cref{eg:model-metric-by-standard-p1-and-blowup}.
+		The dashed arrows in the lower panel show the two boundary radii, and \(q = C \cap E\).}
+	\label{fig:blowup-fibers}
+\end{figure}
+
+Recall that in the archimedean case, any real $\cinf$-function can be got by $-\log \|1\|$ for some $\cinf$-metric $\|\cdot\|$ on $\scrO_X$.
 By this way, we have the following define.
 
 \begin{definition}\label{def:model-function-over-na-place}
@@ -618,4 +812,350 @@ By the model metric, we can define the positivity of non-archimedean continuous 
 	Thus $\mu_{\bar L,v}$ is a probability measure.
 	\Yang{}
 \end{definition}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Appendix: Berkovich space}\label{subsec:berkovich-space}
+
+
+The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov}.
+
+We also refer to \cite[Appendices~A.5--A.6 and \S 5.4]{Yuan-Zhang-2026-AdelicLineBundles} and \cite[Chapter~3]{Chambert-Loir-2012-ArakelovGeometryHeights}.
+
+We will use the language of Berkovich space, for reference, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
+
+\begin{notation}\label{not:valuation-fields-places-and-berkovich}
+	We fix some notations that will be frequently used in this section.
+	\begin{itemize}
+		\item A \emph{valuation field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
+		      $|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
+		      Completeness always refers to the metric $|a-b|$.
+		      It is non-archimedean if $|a + b| \leq \max\{|a|,|b|\}$.
+		      Two nontrivial absolute values define the same \emph{place} if they define the same topology on $\kk$.
+		      For a non-archimedean valuation field, put
+		      \[ \calO_\kk = \kk^\circ \coloneqq \{a \in \kk : |a| \leq 1\}, \quad \frakm_\kk = \kk^{\circ\circ} \coloneqq \{a \in \kk : |a| < 1\}, \quad \calk_\kk = \widetilde{\kk} \coloneqq \kk^\circ/\kk^{\circ\circ}. \]
+		      Then $\kk^\circ$ is a valuation ring with fraction field $\kk$, unique maximal ideal $\frakm_\kk$, and residue field $\calk_\kk$.
+		\item Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
+		      Write $K_v$ for the completion at $v$.
+		      For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
+		      Set $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
+		      Thus $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 1/[K:\bbQ]$ at a real place and $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
+		      Then we have the product formula
+		      \[ \sum_{v \in M_K}\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v}\log|a|_v = 0 \quad (a \in K^*). \]
+		      Write $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
+		\item Unless otherwise stated, $X$ is a geometrically integral projective variety over $K$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
+		      If $\kk = K$ is a number field, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
+		      Also write $X(\bbC_v)$ be the points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
+		      In particular, $X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$, here the base change is for a fixed embedding $K \to \bbC_v$.
+		      \Yang{}.
+
+		\item Let $\kk$ be a field and $R$ be a ring such that $\Frac R = \kk$.
+		      Let $X$ be a projective variety over $\kk$.
+		      An \emph{integral model} of $X$ over $R$ is a projective, flat, separated $R$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
+		      On this section, we only consider the projective case.
+		      % If $X/\kk$ is proper (resp. projective), we require that $\calX/R$ is also proper (resp. projective).
+		      \Yang{}
+	\end{itemize}
+	\Yang{}
+\end{notation}
+
+\begin{proposition}\label{prop:spreading-out-for-valuation-fields}
+	Let $R$ be a domain with fraction field $\kk$, and let $X/\kk$ be a projective variety.
+	\begin{enumerate}
+		\item There exists $U \subset \Spec R$ non-empty such that $X$ has an integral model over $U$.
+		\item If $R = \kk^\circ$ with $\kk$ a non-archimedean valuation field, we can take $U = \Spec R$.
+		\item Let $\calX,\calX'$ be two integral model of $X/\kk$ over $R$, then there exist a common dominant model $\calX''$ of $X/\kk$ over $R$ with $R$-morphisms $\calX'' \to \calX$, $\calX'' \to \calX'$.
+	\end{enumerate}
+	\Yang{}
+\end{proposition}
+\begin{proof}
+
+	\Yang{}
+	For spreading out and generic flatness, see \cite[Tags \href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM}, \href{https://stacks.math.columbia.edu/tag/051S}{051S}]{Stacksprojectauthors-2026-StacksProject}.
+	For the valuation-ring argument and proper extension of points, see Tags \href{https://stacks.math.columbia.edu/tag/0539}{0539} and \href{https://stacks.math.columbia.edu/tag/0BX4}{0BX4} of the same reference.
+	\Yang{}
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+On this subsection, fix a non-archimedean completed valuation field $\kk$.
+Recall the Berkovich analytification.
+
+\begin{construction}\label{constr:berkovich-analytification}
+	Let $X$ be a variety over a complete valuation field $(\kk,|\cdot|)$.
+	For an affine open $U = \Spec \calO_X(U) \subset X$, its \emph{Berkovich analytification} is defined as
+	\[ U^\an \coloneqq \left\{  \text{  multiplicative seminorm } \rho: \calO_X(U) \to \bbR_{\geq 0} \text{ whose restriction on } \kk \text{ is } |\cdot| \right\}. \]
+	We have a natural \emph{forget map}:
+	\[ \frakf: U^\an \to |U|, \quad \rho \mapsto \rho^{-1}(0) \in \Spec \calO_X(U). \]
+	For every $x \in |U|$ corresponding to prime ideal $\wp_x \subset \calO_X(U)$, we have that $\frakf^{-1}(x)$ is the set of multiplicative norm on $\calO_X(U)/\wp_x$ extending the one on $\kk$.
+	And this is naturally bijective the absolute value on $\rkk(x) = \Frac(\calO_X(U)/\wp_x)$ extending the one on $\kk$.
+	Hence, we get
+	\[ U^\an = \left\{ (x,\gamma) \;\middle|\; x \in |U|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
+	Glue these affine pieces, we get a set
+	\[ X^\an = \left\{ (x,\gamma) \;\middle|\; x \in |X|, \gamma \text{ an absolute value on } \rkk(x) \text{ extending } |\cdot| \text{ on } \kk \right\}. \]
+	Its topology is given by the weak topology with respect to the following maps
+	\begin{itemize}[nosep]
+		\item the forget map $\frakf: X^\an \to |X|, (x,\gamma) \mapsto x$, where $|X|$ is equipped with the Zariski topology;
+		\item For any affine $U \subset X^{\an}$, and any $f \in \calO_X(U)$, the map given by evaluation:
+		      \[ \ev_f: U^\an \to \bbR_{\geq 0}, (x,|\cdot|_\gamma) \mapsto |\bar{f}|_\gamma, \quad \bar{f} \in \calO_X(U)/\wp_x \subset \rkk(x). \]
+	\end{itemize}
+	For our now propose, we only consider $X^\an$ as a topological space.
+	For more structure, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
+\end{construction}
+
+\begin{example}\label{eg:unit-disk-in-the-affine-line-berkovich-space}
+	Let $X = \BerSpec \kk\{T\}$.
+
+	We list some types of points in the spectrum \(\scrM(A)\).
+
+	For each \(a \in \kkk\) with \(|a| \leq r\), we have the \emph{type I} point \(x_a\) corresponding to the evaluation at \(a\), i.e., \(|f|_{x_a} \coloneqq |f(a)|\) for each \(f \in A\).
+
+	For each closed disk \(E = E(a,s) \coloneqq \{b \in \kkk : |b - a| \leq s\}\) with center \(a \in \kkk\) and radius \(s \leq r\), we have the point \(x_E = x_{a,s}\) corresponding to the multiplicative semi-norm defined by
+	\[ |f|_{x_E} = |f|_{x_{a,s}} \coloneqq \sup_{b \in E(a,s)} |f(b)| \]
+	for each \(f \in A\).
+	If \(s \in |\kkk^\times|\), then the point \(x_E\) is called a \emph{type II} point; otherwise, it is called a \emph{type III} point.
+
+	Let \(E_n = E(a_n,s_n)\) be a sequence of closed disks in \(\kkk\) such that \(E_{n+1} \subsetneq E_n\) and \(\bigcap_n E_n = \emptyset\).
+	Then we have the point \(x_{\{E_n\}} = x_{\{a_n,s_n\}}\) corresponding to the multiplicative semi-norm defined by
+	\[ |f|_{x_{\{E_n\}}} = |f|_{x_{\{a_n,s_n\}}} \coloneqq \inf_n |f|_{x_{E_n}} \]
+	for each \(f \in A\).
+	Such a point is called a \emph{type IV} point.
+
+	Now we describe the structure of \(X = \scrM(\kkk\{T\})\) in more details.
+	For each \(a \in \kkk\) with \(|a| \leq 1\), there is a line segment \(L_{\xi,x_a}=\{x_{a,r}| r \in [0,1]\}\) in \(X\) connecting the Gauss point \(x_{0,1}\) and the type I point \(x_a\).
+	Two such line segments \(L_{\xi,x_a}\) and \(L_{\xi,x_b}\) will meet at the point \(x_{a,s}=x_{b,s}\) where \(s = |a - b|\).
+
+	On such a line segment \(L_{\xi,x_a}\), if \(s \in |\kkk^\times|\), then the point \(x_{a,s}\) is of type II; otherwise, it is of type III.
+	One can think of the type II points like rational points and the type III points like irrational points on the line segment.
+
+	On a type II point \(x_{a,s}\), there are infinitely many line segments \(L_{x_{a,s},x_b}\) connecting \(x_{a,s}\) and type I points \(x_b\) with \(|b - a| < s\).
+	It looks like a tree with infinitely many branches rooted at \(x_{a,s}\).
+	The branch is indexed by the quotient set \(E(a,s)/B(a,s) \cong \calk_\kkk\).
+	On a type III point \(x_{a,s}\), there are no line segments branching out.
+	In a slogan, the spectrum \(\scrM(\kkk\{T\})\) looks like a fractal tree with infinitely many branches.
+	In the tree, \(|\kkk^\times|\) controls the placement of roots of branches, while \(\calk_\kkk\) controls the number of branches at each root.
+
+	Consider a sequence of disks \(E_n = E(a_n,s_n)\) such that \(E_{n+1} \subset E_n\).
+	It corresponds to a piecewise linear path \(L_{x_{a_1,s_1}, x_{a_2,s_2}} \cup L_{x_{a_2,s_2}, x_{a_3,s_3}} \cup \cdots\) in the tree.
+	Topologically, it is homeomorphic to \([0,1)\).
+	If the intersection \(\bigcap_n E_n\) is nonempty, then it corresponds to a type I,II, or III point fitting into the place of \(1\) in the path.
+	It is compact and everything is fine.
+	However, if the intersection \(\bigcap_n E_n\) is empty, then it will look like \([0,1)\) with a missing point \(1\) locally if we only consider the points of type I, II, and III.
+	The type IV point \(x_{\{E_n\}}\) is exactly the missing point \(1\) in the path, which makes the path compact.
+
+\end{example}
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+		% Gauss point 
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt, label=above:{Gauss point \(x_{0,1}\) (type II)}] (gauss) at (0,0) {};
+
+		% branches rooted at Gauss point
+		\foreach \angle/\radius in {-150/2, -140/1.556, -130/1.305, -120/1.155, -90/4.0, -60/1.155, -50/1.305, -40/1.556, -30/8} {
+				\draw[cyan!50!blue] (gauss) -- (\angle:\radius);
+			}
+		% -150/2, -140/1.556, -130/1.305, -120/1.155, -110/1.064, -100/1.015, -90/4.0, -80/1.015, -70/1.064, -60/1.155, -50/1.305, -40/1.556, -30/8
+
+		% type I points
+		\foreach \x in {-3,-2.5,-2,-1.5,-1,-0.5,0.5,1,1.5,2,2.5,3} {
+				\node[circle, fill=Blue!70, inner sep=1.2pt] (typeI\x) at (\x,-4) {};
+				% \draw[cyan] (gauss) -- (typeI\x);
+			}
+		\node[circle, fill=Blue!70, inner sep=1.2pt, label=below:{Type I points}] (typeI) at (0,-4) {};
+		\node at (5,-4) {\textcolor{Blue!70}{\(\cdots\)}};
+		\node[circle, fill=Blue!70, inner sep=1.2pt] (typeIright) at (6.928,-4) {};
+
+
+		% branches along the main trunk
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk0) at (0,-0.5) {};
+		\foreach \angle/\radius in {-130/0.4568, -120/0.40425, -110/0.3724, -100/0.3553, -80/0.3553, -70/0.3724, -60/0.40425, -50/0.4568} {
+				\draw[cyan!50!blue] (trunk0) -- ([yshift=-0.5cm]\angle:\radius);
+			}
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk1) at (0,-1) {};
+		\foreach \angle/\radius in {-140/0.6613, -130/0.55446, -120/0.4739, -110/0.4522, -100/0.4314, -80/0.4314, -70/0.4522, -60/0.4739, -50/0.55446, -40/0.6613} {
+				\draw[cyan!50!blue] (trunk1) -- ([yshift=-1cm]\angle:\radius);
+			}
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk2) at (0,-2) {};
+		\foreach \angle/\radius in {-140/0.934, -130/0.783, -120/0.693, -110/0.6384, -100/0.609, -80/0.609, -70/0.6384, -60/0.693, -50/0.783, -40/0.934} {
+				\draw[cyan!50!blue] (trunk2) -- ([yshift=-2cm]\angle:\radius);
+			}
+
+		% branches along the line segment connecting Gauss point and type I point right
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk01) at (0.866,-0.5) {};
+		\foreach \angle/\radius in {-70/0.4568, -60/0.40425, -50/0.3724, -40/0.3553, -20/0.3553, -10/0.3724, 0/0.40425, 10/0.4568} {
+				\draw[cyan!50!blue] (trunk01) -- ([yshift=-0.5cm, xshift=0.866cm]\angle:\radius);
+			}
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk11) at (1.732,-1) {};
+		\foreach \angle/\radius in {-80/0.6613, -70/0.55446, -60/0.4739, -50/0.4522, -40/0.4314, -20/0.4314, -10/0.4522, 0/0.4739, 10/0.55446, 20/0.6613} {
+				\draw[cyan!50!blue] (trunk11) -- ([yshift=-1cm, xshift=1.732cm]\angle:\radius);
+			}
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (trunk21) at (3.464,-2) {};
+		\foreach \angle/\radius in {-80/0.934, -70/0.783, -60/0.693, -50/0.6384, -40/0.609, -20/0.609, -10/0.6384, 0/0.693, 10/0.783, 20/0.934} {
+				\draw[cyan!50!blue] (trunk21) -- ([yshift=-2cm, xshift=3.464cm]\angle:\radius);
+			}
+
+		% type II point
+		\node (labelII) at (2,-2.5) {Type II points};
+		\draw[->] (labelII) -- (trunk21);
+		\draw[->] (labelII) -- (trunk2);
+		\draw[->] (labelII) -- (trunk11);
+
+		% type III point
+		\node (labelIII) at (5,-1) {Type III points};
+		\node[circle, fill=cyan!50!blue, inner sep=0.8pt] (III1) at (2.598,-1.5) {};
+		\node[circle, fill=cyan!50!blue, inner sep=0.8pt] (III2) at (5.196,-3) {};
+		\draw[->] (labelIII) -- (III1);
+		\draw[->] (labelIII) -- (III2);
+
+
+		% type IV point on the left
+		\node[circle, fill=SkyBlue!70, inner sep=1.2pt] (IV1) at (-1.732,-1) {};
+		\foreach \angle/\radius in {-200/0.6613, -190/0.55446, -180/0.4739, -170/0.4522, -160/0.4314, -150/0.425, -140/0.4314, -130/0.4522, -120/0.4739, -110/0.55446, -100/0.8} {
+				\draw[cyan!50!blue] (IV1) -- ([yshift=-1cm, xshift=-1.732cm]\angle:\radius);
+			}
+		\node[circle, fill=SkyBlue!70, inner sep=0.8pt] (IV2) at (-1.871,-1.788) {};
+		\node[circle, fill=SkyBlue!70, inner sep=0.5pt] (IV3) at (-2.38,-1.99) {};
+		\node (IV4) at (-2.58,-2.203) {};
+		\node[circle, fill=Green!70, inner sep=1.2pt,label=below:{type IV point}] (IV) at (-2.65,-2.35) {};
+		\draw[cyan!50!blue] (IV2) -- (IV3);
+		\draw[cyan!70!blue, line width=0.8pt, line cap=round, dash pattern=on 0pt off 1.4pt] (IV3) -- (IV);
+
+
+	\end{tikzpicture}
+	\caption{The Berkovich spectrum \(\scrM(\kkk\{T\})\)}
+	\label{fig:berkovich_disc}
+\end{figure}
+
+\begin{example}\label{eg:berkovich-projective-line}
+
+	\Yang{}
+
+\end{example}
+
+There are some useful construction and properties related to the Berkovich analytification.
+
+\begin{construction}\label{constr:related-construction-in-berkovich-space}
+	Let us recall some construction; see \cite[Section 9.1.1]{Yuan-Guo-2025-FirstCourseArakelov}.
+	\begin{itemize}
+		\item \emph{Completed residue field.} Let $X/\kk$ be a variety and $(x,\rho) \in X^\an$.
+		      The \emph{completed residue field} at $x$ is defined as the completion of $\rkk(x)$ with respect to $\rho$, denoted by $\scrH(x)$.
+		      It is an extension of $\kk$ as complete valuation fields.
+		\item \emph{Classical points.} Recall that for a finite extension $\bfl/\kk$ with $\kk$ completed valuation field, there exists a unique absolute valuation $\rho_{\bfl/\kk}$ on $\bfl$ extending the one on $\kk$.
+		      Then we have a map
+		      \[ \fraki: X(\overline{\kk}) \to X^\an, \qquad x \mapsto (x,\rho_{\rkk(x)/\kk}). \]
+		      It factor as $X(\overline{\kk}) \to X(\overline{\kk})/G_\kk = \{\text{cloesd points in } |X|\} \injmap X^\an$.
+		\item \emph{Reduction map.} Let $X/\kk$ be a projective variety with a projective integral model $\calX/\calO_\kk$.
+		      For every $x = (x,\rho) \in X^\an$, by the valuation criterion, we have the diagram
+		      \[
+			      \begin{tikzcd}
+				      \Spec \scrH(x) & \Spec \rkk(x) & \calX \\
+				      \Spec \calO_{\scrH(x)} = \{\scrH(x), \calk_{\scrH(x)}\} & & \Spec \calO_\kk = \{\kk,\calk\}.
+				      \arrow[from=1-1, to=1-2]
+				      \arrow[from=1-2, to=1-3, "x"]
+				      \arrow[from=1-1, to=2-1]
+				      \arrow[from=1-3, to=2-3]
+				      \arrow[from=2-1, to=2-3]
+				      \arrow[from=2-1, to=1-3, gray, "\exists! \tilde{x}"]
+			      \end{tikzcd}
+		      \]
+		      Set the reduction map as
+		      \[ \frakr_\calX: X^\an \to \calX_\calk, \qquad x \mapsto \tilde{x}(\calk_{\scrH(x)}). \]
+		      This reduction map $\frakr_\calX$ extends the reduction map of classical points in \cref{prop:spreading-out-for-berkovich} along $\fraki$.
+	\end{itemize}
+\end{construction}
+
+\begin{proposition}\label{prop:properties-of-berkovich-analytification}
+	Let $X,Y$ be varieties over $\kk$ with $\kk$ complete and non-archimedean.
+	\begin{enumerate}
+		\item A morphism $g:X \to Y$ induces a continuous (indeed analytic) $g^\an:X^\an \to Y^\an$.
+		\item The analytification $X^\an$ is compact (resp. connected) iff $X$ is proper over $\kk$ (resp. connected).
+		\item Let $\kkk$ be the completion of $\overline{\kk}$, we have $X^\an \cong X_\kkk^\an/G_\kk$ as topological spaces.
+	\end{enumerate}
+	\Yang{ref}
+\end{proposition}
+
+\begin{example}\label{eg:complete-residue-field-of-all-four-types-points-in-berkovich-projective-line}
+
+	The completed residue fields of the four types of points in the spectrum \(\scrM(\kk\{r^{-1}T\})\) are described as follows:
+	\begin{itemize}
+		\item type I point \(x_a\): \(\scrH(x_a) \cong \kkk\);
+		\item type II point \(x_{a,s}\): \(\scrH(x_{a,s}) \cong \widehat{\Frac}(\kkk\{S\})\) with \(S = (T - a)/s\);
+		\item type III point \(x_{a,s}\): \(\scrH(x_{a,s}) \cong \bfL_{s}(\kkk) = \{f = \sum_{n\in \bbZ} a_n S^n : \lim_{|n| \to \infty} |a_n| s^n = 0\}\);
+		\item type IV point \(x_{\{a_n,s_n\}}\): \(\scrH(x_{\{a_n,s_n\}})\) is an immediate extension of \(\kkk\).
+	\end{itemize}
+	In particular, for a type II point \(x_{a,s}\), \(\calk_{\scrH(x_{a,s})} \cong \calk_\kkk(S)\) and \(|\scrH(x_{a,s})^\times| = |\kkk^\times|\);
+	for a type III point \(x_{a,s}\), \(\calk_{\scrH(x_{a,s})} \cong \calk_\kkk\) and \(|\scrH(x_{a,s})^\times| = |\kkk^\times| \cdot s^\bbZ\).
+
+	\Yang{}
+\end{example}
+
+\begin{example}\label{eg:reduction-map-of-pd}
+	Consider the standard model $\calX = \bbP^1_{\calO_\kk}$ of $X = \bbP^1_{\kk}$.
+	Let us describe the reduction map $\frakr: X^\an \to \calX_\calk = \bbP^1_{\calk}$.
+	For simple, we assume that $\kk$ is algebraically closed.
+
+	The point of type I, i.e. classical points are easy.
+	For $x = [x_0:x_1] \in X(\kk)$, we may assume it has form $x_i \in \kk^\circ = \calO_\kk$ and $\max_{1} \{|x_0|,|x_1|\} = 1$.
+	Then its reduction is
+	\[ \frakr(x) = [\tilde{x_0}: \tilde{x_1}] \in \bbP^1_{\calk}(\calk). \]
+	To consider the general points, we first consider the case $d = 1$.
+	Then $X^{\an}$ has four type points.
+	For a point of type II
+
+	\Yang{}
+
+	The reduction ring is
+	\[ \widetilde{A} = \begin{cases}
+			\calk_\kkk[T], & \text{if } r \in |\kkk^\times|;    \\
+			\calk_\kkk,    & \text{if } r \notin |\kkk^\times|.
+		\end{cases} \]
+	If \(r \notin |\kkk^\times|\), then the reduction map \(\Red: \scrM(A) \to \Spec(\widetilde{A}) = \Spec(\calk_\kkk)\) is trivial, i.e., every point in \(\scrM(A)\) is mapped to the zero ideal of \(\calk_\kkk\).
+	Hence we only consider the case when \(r \in |\kkk^\times|\).
+	Without loss of generality, we may assume that \(r = 1\).
+
+	For each type I point \(x_a\) with \(a \in \kkk\) and \(|a| \leq 1\), the induced homomorphism \(\widetilde{A} = \calk_\kkk[T] \to \calk_{\scrH(x_a)} = \calk_\kkk\) is given by \(T \mapsto a \mod \kkk^{\circ \circ}\).
+	Thus the reduction map \(\Red: \scrM(A) \to \Spec(\widetilde{A}) = \Spec(\calk_\kkk[T])\) sends the type I point \(x_a\) to the maximal ideal \((T - \tilde{a})\).
+	For a type II or type III point \(x_{a,s}\) with \(a \in \kkk\) and \(s \leq 1\), the homomorphism \(A^\circ \to \scrH(x_{a,s})^\circ\)
+
+
+	\Yang{}
+
+\end{example}
+
+
 
