@@ -7,7 +7,10 @@ submodule.
 
 ## Select notes for GitHub Pages
 
-Edit [`notes.json`](notes.json). It follows the sibling `aaa-dynamics`
+Run `./write-notes-json` to pick a chapter and section by number and add the
+section to [`notes.json`](notes.json). Press Enter at the title prompt to accept
+the suggested title. You can also edit the file directly, for example to add
+a whole chapter or change an existing entry. It follows the sibling `aaa-dynamics`
 manifest's document fields and build settings. Here, a flat `notes` array
 describes independent entry points across all folders:
 

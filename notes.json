@@ -47,6 +47,28 @@
         "published": 0,
         "finished": 0
       }
+    },
+    {
+      "id": "metrized-line-bundles",
+      "title": "Metrized Line Bundles",
+      "tex": "chapters/dynamics-on-projective-spaces/metrized-line-bundles/metrized-line-bundles.tex",
+      "url": "pdf/chapters/dynamics-on-projective-spaces/metrized-line-bundles/metrized-line-bundles.pdf",
+      "compile": true,
+      "status": {
+        "published": 0,
+        "finished": 0
+      }
+    },
+    {
+      "id": "heights-and-arakelov-geometry",
+      "title": "Heights And Arakelov Geometry",
+      "tex": "chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.tex",
+      "url": "pdf/chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.pdf",
+      "compile": false,
+      "status": {
+        "published": 0,
+        "finished": 0
+      }
     }
   ]
 }

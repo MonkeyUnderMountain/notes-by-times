@@ -791,6 +791,100 @@ Using model metrics, we can define the positivity of non-archimedean continuous 
 
 
 
+
+\subsection{Adelic line bundles}\label{subsec:adelic-line-bundles}
+
+On this subsection, fix a number field $K$.
+
+\begin{definition}\label{def:adelic-line-bundle-projective-case}
+	Let $X$ be a projective variety over $K$.
+	An \emph{adelic metric} on $X$ is a collection
+
+	An \emph{adelic line bundle} on $X$ is a pair
+	\[ \bar L = (L,(\|\cdot\|_v)_{v \in M_K}) \]
+	with continuous $v$-adic metrics, such that there is an nonempty open subset $U \subset \Spec \calO_K$ and an integral model $(\calX,\calM,m)/U$ of $(X,L)$ such that for all $v \in U$, $\|\cdot\|_v = \|\cdot\|_{(\calX|_{\calO_v},\calM|_{\calO_v},m)}$ is the model metric induced by the pullback of $(\calX,\calL)$.
+	Their isometry classes form $\aPic(X)$ under the local operators.
+
+	If we can take $U = \Spec \calO_K$ and $\|\cdot\|_v$ being $\cinf$ for $v \in M_K^\infty$, then we say that $\overline{L} \eqqcolon \overline{\calL} = (\calX,\calM,m; (\|\cdot\|_v)_{v \in M_K^\infty})$ is a \emph{$\cinf$--model metrized line bundle}.
+\end{definition}
+
+A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
+
+\begin{example}\label{eg:adelic-line-bundle-on-pd}
+	Let $X = \bbP^d$ and ..
+	\Yang{}
+\end{example}
+
+\begin{example}\label{eg:adelic-line-bundle-on-points}
+	Let $X = \Spec E$ with $E/K$ finite extension.
+
+	An $\cinf$--model metrized line bundle on $X$ is given by \Yang{}
+
+	An adelic line bundle on $X$... \Yang{}
+
+	\Yang{}
+\end{example}
+
+\begin{construction}\label{constr:topology-on-the-adelic-metrics-on-a-line-bundle}
+	Let $X/K$ be a projective variety and $L$ a line bundle on $X$.
+	In the adelic case, all adelic metric on $L$ also consists of a topological space.
+	First note that any two adelic metric on $L$ only differen on finitely many place: pullback them to the same model $\calX/U$, since $\calL_1|_X \cong \calL_2|_X$, after thrinking $U$, we have $\calL_1|_U \cong \calL_1|_U$.
+
+	Fix a metric $\|\cdot\|$ on $L$.
+	For any nonempty open subset $U \subset \Spec \calO_K$,
+	\[ E_U \coloneqq \left\{ \|\cdot\|' \text{ adelic metric on } L  \;\middle|\; \|\cdot\|'_v = \|\cdot\|_v, \forall v \in U \right\}. \]
+	The space $E_U$ is a complete metric space (in fact a banach space with $\|\cdot\|$ as origin) with distance
+	\[  \dist_U(\|\cdot\|',\|\cdot\|'') \coloneqq \sum_{v \in M_K \setminus U}\max_{x \in X^\an_v} \left| \log \frac{\|s(x)\|_v'}{\|s(x)\|_v''} \right|. \]
+	For every $V \subset U$, we have continuous inclusion $E_U \subset E_V$.
+	Hence we have the inductive limit of sets:
+	\[ \{\text{ adelic metrics on } L\} = \dirlim_{U \subset \Spec \calO_K} E_U \]
+	On the set of adelic metrics on $L$, we equip it with the inductive limit topology.
+	That is, $\|\cdot\|_n \to \|\cdot\|_0$ iff there exists $U$ such that $\|\cdot\|_n \in E_U$ for all $n$ and $\|\cdot\|_n \to \|\cdot\|_0$ in $E_U$.
+	Easily see that the topology is independent of choice of $\|\cdot\|$.
+\end{construction}
+
+\begin{definition}\label{def:positivity-of-adelic-line-bundles}
+	An adelic line bundle is \emph{semipositive}, or \emph{relatively nef}, if all its local metrics are semipositive.
+	It is \emph{nef} if it is semipositive and $h_{\bar L}(x) \geq 0$ for every $x \in X(\bar K)$.
+	It is \emph{integrable} if $\bar L \cong \bar A \otimes \bar B^\vee$ for two nef adelic $\bbQ$-line bundles $\bar A,\bar B$.
+	We denote the group of integrable adelic line bundles by $\aPic(X)_{\mathrm{int}}$.
+\end{definition}
+
+\begin{example}\label{eg:standard-metric-on-pd-are-nef}
+	Let $X = \bbP^d$
+
+
+	\Yang{}
+\end{example}
+
+Tensor products, positive rational powers, and pullbacks preserve semipositivity and nefness.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \subsection{Appendix: Berkovich spaces}\label{subsec:berkovich-space}
 
 The main references are \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
