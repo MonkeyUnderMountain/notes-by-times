@@ -26,7 +26,7 @@ That is, we have
 \[ M_\bbQ = \left\{ |\cdot|_p \;\middle|\; p = \infty \text{ or a prime number } \right\} \cong \mSpec \bbZ \cup \{ |\cdot |_\infty \}, \]
 and
 \[ \sum_{v \in M_{\bbQ}} - \log |a|_v = - \log \left( \prod_{v \in M_{\bbQ}} |a|_v \right) = 0, \qquad \forall a \neq 0 \in \bbQ. \]
-For the notation, see \cref{not:valuation-fields-places-and-berkovich}.
+For the notation, see below.
 Hence, we also expect there to be a ``degree'' of ``line bundles'' on $M_\bbQ$ and an intersection theory in ``higher dimensions''.
 The archimedean place $|\cdot|_\infty$ cannot be described in the framework of schemes.
 These observations lead us to consider metrics and, eventually, Arakelov geometry.
@@ -43,6 +43,110 @@ These observations lead us to consider metrics and, eventually, Arakelov geometr
 	Or we can also take it to be $\log |\cdot|_\infty$.
 	This can be viewed as evidence that $|\cdot|_\infty$ is an analogue of $\infty \in \bbP^1(\kkk)$.
 \end{remark}
+
+We fix some notation that will be frequently used.
+
+\begin{notation}[Valuations and place]\label{not:valuation-fields-and-places}
+	A \emph{valued field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
+	$|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
+	Completeness always refers to the metric $|a-b|$.
+	The absolute value is \emph{non-archimedean} if $|a + b| \leq \max\{|a|,|b|\}$.
+	Two nontrivial absolute values define the same \emph{place} if they define the same topology on $\kk$.
+	We use $M_\kk$ to denote the set of nontrivial places on $\kk$ and $M_{\KK/\kk}$ for the set of places on $\KK$ that are trivial on $\kk$.
+	For a nontrivially valued non-archimedean field, put
+	\[ \calO_\kk = \kk^\circ \coloneqq \{a \in \kk : |a| \leq 1\}, \quad \frakm_\kk = \kk^{\circ\circ} \coloneqq \{a \in \kk : |a| < 1\}, \quad \calk_\kk = \widetilde{\kk} \coloneqq \kk^\circ/\kk^{\circ\circ}. \]
+	Then $\kk^\circ$ is a valuation ring with fraction field $\kk$, unique maximal ideal $\frakm_\kk$, and residue field $\calk_\kk$.
+\end{notation}
+
+\begin{notation}[Places on number fields]\label{not:place-on-number-fields}
+	Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
+	Write $K_v$ for the completion at $v$ and $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
+
+	For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
+	Set $\epsilon_v \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
+	Thus $\epsilon_v = 1/[K:\bbQ]$ at a real place and $\epsilon_v = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
+	For any extension $L/K$ of number fields,
+	\[ \sum_{v | w} \epsilon_v \log |a|_v = \frac{1}{[L:K]} \cdot \epsilon_w \log |\Nm_{L/K}(a)|_w, \qquad \forall a \in L^*, w \in M_K. \]
+	In particular, if $a \in K^*$, then
+	\[ \sum_{v | w} \epsilon_v \log |a|_v = \epsilon_w \log |a|_w. \]
+	And we have the product formula
+	\[ \sum_{v \in M_K} \epsilon_v \log |a|_v = 0, \qquad \forall a \in K^*. \]
+
+	If $X$ is a variety over $K$, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
+	Also write $X(\bbC_v)$ be the set of points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
+	In particular, \textbf{$X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$}, here the base change is for a fixed embedding $K \to \bbC_v$.
+\end{notation}
+
+\begin{notation}[Integral models]\label{not:integral-model-over-global-or-na-local-field}
+	Let $\kk$ be a non-archimedean complete field of characteristic zero with nontrivial valuation or a number field, $\calO_\kk$ its ring of integers, $X$ a (geometrically) integral projective variety over $\kk$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
+	Note that \cref{prop:torsion-free-implies-flatness} is validate for $\calO_\kk$.
+
+	An \emph{integral model} of $X$ over $\calO_\kk$ is a projective, flat, separated $\calO_\kk$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
+	In this section, we only consider the projective case.
+	In the projective case, $X$ always has an integral model by taking the closure of $X \subset \bbP^N_\kk \subset \bbP^N_{\calO_\kk}$.
+	If $\calX,\calX'$ are two integral models of $X/\kk$ over $\calO_\kk$,
+	then by taking the closure of $X \to X \times X \to \calX \times_{\calO_\kk} \calX'$,
+	we can get a common model $\calX''$ of $X/\kk$ over $\calO_\kk$ with $\calO_\kk$-morphisms $\calX'' \to \calX$, $\calX'' \to \calX'$ inducing the identity on \(X\).
+
+	For extra structures, such as a line bundle $L$ on $X$ or a morphism $f: X \to Y$,
+	an integral model means a line bundle $\calL$ on an integral model $\calX$ with an isomorphism $\calL|_{\calX_\kk} \cong L$, or a morphism $\calf: \calX \to \calY$ such that $\calf_\kk = f$ under the isomorphisms $\calX_\kk \cong X, \calY_\kk \cong Y$.
+\end{notation}
+
+The following is useful for finding an integral model.
+Note that in the valuation ring case, we do not require that $R$ to be noetherian.
+\begin{proposition}[{\cite[\href{https://stacks.math.columbia.edu/tag/0539}{Tag 0539}]{Stacksprojectauthors-2026-StacksProject}}]\label{prop:torsion-free-implies-flatness}
+	Let $R$ be a valuation ring or a Dedekind domain and $M$ an integral $R$-module.
+	Then $M$ is flat over $R$ iff $M$ is torsion free.
+	In particular, for any integral scheme $\calX$ over $R$, if $\calX \to R$ is dominant, then it is flat.
+\end{proposition}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -811,7 +915,11 @@ On this subsection, fix a number field $K$.
 A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
 
 \begin{example}\label{eg:adelic-line-bundle-on-pd}
-	Let $X = \bbP^d$ and ..
+	Let $X = \bbP^d_\bbQ$ and $L = \calO(1)$.
+	Since on every $p \in M_\bbQ^f$, the standard metric
+	\[ \|T_k(x)\|_{\max } = \frac{|x_k|_p}{\max_{i} |x_i|_p} \]
+	is induced by the model $\bbP^d_\bbZ$.
+	For any (Galois invariant) $\cinf$-metric $\|\cdot\|$ on $\bbP^d(\bbC)$, we can get a $\cinf$--metrics on $L$.
 	\Yang{}
 \end{example}
 
@@ -839,8 +947,10 @@ A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
 	Hence we have the inductive limit of sets:
 	\[ \{\text{ adelic metrics on } L\} = \dirlim_{U \subset \Spec \calO_K} E_U \]
 	On the set of adelic metrics on $L$, we equip it with the inductive limit topology.
-	That is, $\|\cdot\|_n \to \|\cdot\|_0$ iff there exists $U$ such that $\|\cdot\|_n \in E_U$ for all $n$ and $\|\cdot\|_n \to \|\cdot\|_0$ in $E_U$.
+	That is, $\|\cdot\|_n \to \|\cdot\|_0$ iff $\|\cdot\|_{n,v} \to \|\cdot\|_{0,v}$ for all $v \in M_K$ and there exists $U$ and $N$ such that $\|\cdot\|_{n,v} = \|\cdot\|_{0,v}$ for all $n \geq N$ and $v \in U$.
 	Easily see that the topology is independent of choice of $\|\cdot\|$.
+
+	\Yang{}
 \end{construction}
 
 \begin{definition}\label{def:positivity-of-adelic-line-bundles}
@@ -888,99 +998,6 @@ Tensor products, positive rational powers, and pullbacks preserve semipositivity
 \subsection{Appendix: Berkovich spaces}\label{subsec:berkovich-space}
 
 The main references are \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
-
-\begin{notation}\label{not:valuation-fields-places-and-berkovich}
-	We fix some notation that will be frequently used.
-	\begin{itemize}
-		\item A \emph{valued field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
-		      $|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
-		      Completeness always refers to the metric $|a-b|$.
-		      The absolute value is non-archimedean if $|a + b| \leq \max\{|a|,|b|\}$.
-		      Two nontrivial absolute values define the same \emph{place} if they define the same topology on $\kk$.
-		      We use $M_\kk$ to denote the set of places on $\kk$ and $M_{\KK/\kk}$ for the set of places on $\KK$ that are trivial on $\kk$.
-		      For a nontrivially valued non-archimedean field, put
-		      \[ \calO_\kk = \kk^\circ \coloneqq \{a \in \kk : |a| \leq 1\}, \quad \frakm_\kk = \kk^{\circ\circ} \coloneqq \{a \in \kk : |a| < 1\}, \quad \calk_\kk = \widetilde{\kk} \coloneqq \kk^\circ/\kk^{\circ\circ}. \]
-		      Then $\kk^\circ$ is a valuation ring with fraction field $\kk$, unique maximal ideal $\frakm_\kk$, and residue field $\calk_\kk$.
-		      % \item We use $M_\kk$ to denote the set of places on $\kk$ and $M_{\KK/\kk}$ for the set of place on $\KK$ which is trivial on $\kk$.
-		      % Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
-		      %       Write $K_v$ for the completion at $v$.
-		      %       For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
-		      %       Set $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
-		      %       Thus $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 1/[K:\bbQ]$ at a real place and $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
-		      %       Then we have 
-		      %       \[ \sum{v | p} \epsilon_v \log |a|_v = \log |a|_p, \qquad \sum_{v \in M_K}\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v}\log|a|_v = 0 \quad (a \in K^*). \]
-		      %       Write $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
-		      % % \item Unless otherwise stated, $X$ is a geometrically integral projective variety over $K$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
-		      % %       If $\kk = K$ is a number field, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
-		      % %       Also write $X(\bbC_v)$ be the points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
-		      % %       In particular, $X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$, here the base change is for a fixed embedding $K \to \bbC_v$.
-		      % %       \Yang{}.
-		\item Let $X$ be a projective variety over a non-archimedean complete field $\kk$ with nontrivial valuation.
-		      An \emph{integral model} of $X$ over $\calO_\kk$ is a projective, flat, separated $\calO_\kk$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
-		      In this section, we only consider the projective case.
-		      For extra structures, such as a line bundle $L$ on $X$ or a morphism $f: X \to Y$,
-		      an integral model means a line bundle $\calL$ on an integral model $\calX$ with an isomorphism $\calL|_{\calX_\kk} \cong L$, or a morphism $\calf: \calX \to \calY$ such that $\calf_\kk = f$ under the isomorphisms $\calX_\kk \cong X, \calY_\kk \cong Y$.
-	\end{itemize}
-\end{notation}
-
-In the projective case, $X$ always has an integral model by taking the closure of $X \subset \bbP^N_\kk \subset \bbP^N_{\calO_\kk}$.
-If $\calX,\calX'$ are two integral models of $X/\kk$ over $\calO_\kk$,
-then by taking the closure of $X \to X \times X \to \calX \times_{\calO_\kk} \calX'$,
-we can get a common model $\calX''$ of $X/\kk$ over $\calO_\kk$ with $\calO_\kk$-morphisms $\calX'' \to \calX$, $\calX'' \to \calX'$ inducing the identity on \(X\).
-
-% \begin{proposition}\label{prop:spreading-out-for-valuation-fields}
-% 	Let $X/\kk$ be a projective variety and
-% 	$\latexdeletedmath{\calL}\,\latexaddedmath{L}$ \latexdeleted{is a line bundle} \latexgrammar{a line bundle} on $X$.
-% 	\latexmath{Set $R = \calO_\kk$.}
-% 	\begin{enumerate}
-% 		\item $\latexdeletedmath{(X,\calL)}\,\latexaddedmath{(X,L)}$
-% 		      \latexdeleted{always have integral models} \latexgrammar{admits an integral model} over $\calO_\kk$.
-% 		      \latexdeleted{If $L$ is ample (resp. nef, big, effective), we can choose $\calL$ also.}
-% 		      \begin{latexmathchange}
-% 			      If \(L\) is ample, some positive tensor power of \(L\) admits a relatively very ample model.
-% 			      If \(L\) is semiample, some positive tensor power admits a model generated by global sections, hence relatively nef.
-% 			      If \(L\) has a nonzero global section, every model \(\calL\) of \(L\) has one.
-% 			      If \(L\) is big and \(d = \dim X\), then on every such model the dimensions
-% 			      \(h^0(\calX_{\calk_\kk}, \calL_{\calk_\kk}^{\otimes n})\) grow at least on the order of \(n^d\) for large \(n\).
-% 			      This last assertion concerns the special fiber as a whole.
-% 		      \end{latexmathchange}
-% 		\item Let $\calX,\calX'$ be two integral \latexdeleted{model} \latexgrammar{models} of $X/\kk$ over $R$.
-% 		      \latexdeleted{then there exist a common dominant model}
-% 		      \latexgrammar{There is a common model} $\calX''$ of $X/\kk$ over $R$ with $R$-morphisms
-% 		      $\calX'' \to \calX$, $\calX'' \to \calX'$ \latexmath{inducing the identity on \(X\)}.
-% 	\end{enumerate}
-% \end{proposition}
-% \begin{proof}
-% 	\latexmath{For (a), choose a very ample line bundle \(A\) on \(X\).}
-% 	\begin{latexmathchange}
-% 		For \(m\) sufficiently large, \(L \otimes A^{\otimes m}\) is very ample.
-% 		The two very ample bundles give a closed immersion of \(X\) into a product of projective spaces over \(\kk\).
-% 		Take its schematic closure \(\calX\) in the corresponding product over \(R\).
-% 		On affine charts the coordinate rings of the closure inject into those of its generic fiber, so they are torsion-free over \(R\).
-% 		They are therefore flat over \(R\), and finite type flat algebras over \(R\) are finitely presented
-% 		\cite[Tags \href{https://stacks.math.columbia.edu/tag/0539}{0539} and \href{https://stacks.math.columbia.edu/tag/053E}{053E}]{Stacksprojectauthors-2026-StacksProject}.
-% 		The restriction of \(\scrO(-m,1)\) to \(\calX\) extends \(L\).
-
-% 		For \(L\) ample, take the closure of the embedding given by a very ample power of \(L\) and restrict \(\scrO(1)\).
-% 		For \(L\) semiample, take the closure of the graph of the morphism given by a globally generated power of \(L\) in \(\calX \times_R \bbP^N_R\), and pull back \(\scrO(1)\) from the second factor.
-% 		See \cite[Proposition~4.11]{Gubler-Martin-2019-ZhangSemipositiveMetrics} for ample models dominating a prescribed model.
-% 		For a merely nef \(L\), a relatively nef model of a power would give a continuous semipositive metric.
-% 		The general existence of such a metric for nef \(L\) is discussed after Definition~2.22 in \cite{Boucksom-Gubler-Martin-2021-MetrizedNefLineBundles}.
-
-% 		A nonzero section of \(L\) extends to \(\calL\) after clearing denominators, since global sections commute with localization.
-% 		For bigness, upper semicontinuity gives
-% 		\[ h^0(\calX_{\calk_\kk}, \calL_{\calk_\kk}^{\otimes n}) \geq h^0(X,L^{\otimes n}). \]
-% 		Flatness and projectivity give the same dimension on the two fibers by constancy of the Hilbert polynomial.
-% 		See \cite[Tags \href{https://stacks.math.columbia.edu/tag/0BDN}{0BDN} and \href{https://stacks.math.columbia.edu/tag/0B9T}{0B9T}]{Stacksprojectauthors-2026-StacksProject}.
-
-% 		For (b), take the schematic closure of the diagonal \(X \hookrightarrow X \times_\kk X\) in \(\calX \times_R \calX'\).
-% 		This closure is projective and flat by the same argument. Its two projections induce the identity on the generic fiber.
-% 		See also \cite[Remark~2.12]{Boucksom-Gubler-Martin-2021-MetrizedNefLineBundles}.
-% 	\end{latexmathchange}
-
-% 	For spreading out and generic flatness, see \cite[Tags \href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM}, \href{https://stacks.math.columbia.edu/tag/051S}{051S}]{Stacksprojectauthors-2026-StacksProject}.
-% 	For the valuation-ring argument and proper extension of points, see Tags \href{https://stacks.math.columbia.edu/tag/0539}{0539} and \href{https://stacks.math.columbia.edu/tag/0BX4}{0BX4} of the same reference.
-% \end{proof}
 
 In this subsection, fix a non-archimedean complete valued field $\kk$ with nontrivial absolute value $|\cdot|$, ring of integers $\calO_\kk$ and residue field $\calk$.
 Recall the Berkovich analytification.

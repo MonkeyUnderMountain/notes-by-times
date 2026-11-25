@@ -1,86 +1,86 @@
 % !TeX root = heights-and-arakelov-geometry.tex
-\section{Heights and Arakelov geometry}
+\section{Arithmetic intersection and heights}
 
-The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov}.
+% The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov}.
 
-We also refer to \cite[Appendices~A.5--A.6 and \S 5.4]{Yuan-Zhang-2026-AdelicLineBundles} and \cite[Chapter~3]{Chambert-Loir-2012-ArakelovGeometryHeights}.
+% We also refer to \cite[Appendices~A.5--A.6 and \S 5.4]{Yuan-Zhang-2026-AdelicLineBundles} and \cite[Chapter~3]{Chambert-Loir-2012-ArakelovGeometryHeights}.
 
-We will use the language of Berkovich space, for reference, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
+% We will use the language of Berkovich space, for reference, see \cite{Berkovich-2012-SpectralTheoryAnalytic,Ducros-Favre-Nicaise-2015-BerkovichSpacesApplications}.
 
-\begin{notation}\label{not:berkovich-space-and-a-geometry}
-	We fix some notations that will be frequently used in this section.
-	\begin{itemize}
-		\item A \emph{valuation field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
-		      $|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
-		      Completeness always refers to the metric $|a-b|$.
-		      It is non-archimedean if $|a + b| \leq \max\{|a|,|b|\}$.
-		      Two nontrivial absolute values define the same \emph{place} if they define the same topology on $\kk$.
-		      For a non-archimedean valuation field, put
-		      \[ \calO_\kk = \kk^\circ \coloneqq \{a \in \kk : |a| \leq 1\}, \quad \frakm_\kk = \kk^{\circ\circ} \coloneqq \{a \in \kk : |a| < 1\}, \quad \calk_\kk = \widetilde{\kk} \coloneqq \kk^\circ/\kk^{\circ\circ}. \]
-		      Then $\kk^\circ$ is a valuation ring with fraction field $\kk$, unique maximal ideal $\frakm_\kk$, and residue field $\calk_\kk$.
-		\item Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
-		      Write $K_v$ for the completion at $v$.
-		      For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
-		      Set $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
-		      Thus $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 1/[K:\bbQ]$ at a real place and $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
-		      Then we have the product formula
-		      \[ \sum_{v \in M_K}\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v}\log|a|_v = 0 \quad (a \in K^*). \]
-		      Write $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
-		\item Unless otherwise stated, $X$ is a geometrically integral projective variety over $K$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
-		      If $\kk = K$ is a number field, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
-		      Also write $X(\bbC_v)$ be the points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
-		      In particular, $X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$, here the base change is for a fixed embedding $K \to \bbC_v$.
-		      \Yang{}.
+% \begin{notation}\label{not:berkovich-space-and-a-geometry}
+% 	We fix some notations that will be frequently used in this section.
+% 	\begin{itemize}
+% 		\item A \emph{valuation field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
+% 		      $|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
+% 		      Completeness always refers to the metric $|a-b|$.
+% 		      It is non-archimedean if $|a + b| \leq \max\{|a|,|b|\}$.
+% 		      Two nontrivial absolute values define the same \emph{place} if they define the same topology on $\kk$.
+% 		      For a non-archimedean valuation field, put
+% 		      \[ \calO_\kk = \kk^\circ \coloneqq \{a \in \kk : |a| \leq 1\}, \quad \frakm_\kk = \kk^{\circ\circ} \coloneqq \{a \in \kk : |a| < 1\}, \quad \calk_\kk = \widetilde{\kk} \coloneqq \kk^\circ/\kk^{\circ\circ}. \]
+% 		      Then $\kk^\circ$ is a valuation ring with fraction field $\kk$, unique maximal ideal $\frakm_\kk$, and residue field $\calk_\kk$.
+% 		\item Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
+% 		      Write $K_v$ for the completion at $v$.
+% 		      For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
+% 		      Set $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
+% 		      Thus $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 1/[K:\bbQ]$ at a real place and $\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v} = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
+% 		      Then we have the product formula
+% 		      \[ \sum_{v \in M_K}\latexdeletedmath{n_v}\latexaddedmath{\epsilon_v}\log|a|_v = 0 \quad (a \in K^*). \]
+% 		      Write $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
+% 		\item Unless otherwise stated, $X$ is a geometrically integral projective variety over $K$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
+% 		      If $\kk = K$ is a number field, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
+% 		      Also write $X(\bbC_v)$ be the points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
+% 		      In particular, $X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$, here the base change is for a fixed embedding $K \to \bbC_v$.
+% 		      \Yang{}.
 
-		\item Let $\kk$ be a field and $R$ be a ring such that $\Frac R = \kk$.
-		      Let $X$ be a projective variety over $\kk$.
-		      An \emph{integral model} of $X$ over $R$ is a projective, flat, separated $R$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
-		      On this section, we only consider the projective case.
-		      % If $X/\kk$ is proper (resp. projective), we require that $\calX/R$ is also proper (resp. projective).
-		      \Yang{}
-	\end{itemize}
-	\Yang{}
-\end{notation}
+% 		\item Let $\kk$ be a field and $R$ be a ring such that $\Frac R = \kk$.
+% 		      Let $X$ be a projective variety over $\kk$.
+% 		      An \emph{integral model} of $X$ over $R$ is a projective, flat, separated $R$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
+% 		      On this section, we only consider the projective case.
+% 		      % If $X/\kk$ is proper (resp. projective), we require that $\calX/R$ is also proper (resp. projective).
+% 		      \Yang{}
+% 	\end{itemize}
+% 	\Yang{}
+% \end{notation}
 
-\begin{proposition}\label{prop:spreading-out-for-berkovich}
-	Let $R$ be a domain with fraction field $\kk$, and let $X/\kk$ be a projective variety.
-	\begin{enumerate}
-		\item There exists $U \subset \Spec R$ non-empty such that $X$ has an integral model over $U$.
-		\item If $R = \kk^\circ$ with $\kk$ a non-archimedean valuation field, we can take $U = \Spec R$.
-		\item Let $\calX,\calX'$ be two integral model of $X/\kk$ over $R$, then there exist a common dominant model $\calX''$ of $X/\kk$ over $R$ with $R$-morphisms $\calX'' \to \calX$, $\calX'' \to \calX'$.
-	\end{enumerate}
-	\Yang{}
-\end{proposition}
-\begin{proof}
+% \begin{proposition}\label{prop:spreading-out-for-berkovich}
+% 	Let $R$ be a domain with fraction field $\kk$, and let $X/\kk$ be a projective variety.
+% 	\begin{enumerate}
+% 		\item There exists $U \subset \Spec R$ non-empty such that $X$ has an integral model over $U$.
+% 		\item If $R = \kk^\circ$ with $\kk$ a non-archimedean valuation field, we can take $U = \Spec R$.
+% 		\item Let $\calX,\calX'$ be two integral model of $X/\kk$ over $R$, then there exist a common dominant model $\calX''$ of $X/\kk$ over $R$ with $R$-morphisms $\calX'' \to \calX$, $\calX'' \to \calX'$.
+% 	\end{enumerate}
+% 	\Yang{}
+% \end{proposition}
+% \begin{proof}
 
-	\Yang{}
-	For spreading out and generic flatness, see \cite[Tags \href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM}, \href{https://stacks.math.columbia.edu/tag/051S}{051S}]{Stacksprojectauthors-2026-StacksProject}.
-	For the valuation-ring argument and proper extension of points, see Tags \href{https://stacks.math.columbia.edu/tag/0539}{0539} and \href{https://stacks.math.columbia.edu/tag/0BX4}{0BX4} of the same reference.
-	\Yang{}
-	% \begin{latexmathchange}
-	% Finite presentation allows the equations and gluing data of $X$ to descend to $R[1/s]$.
-	% After enlarging $s$, properness or a chosen projective embedding also descends.
-	% Generic freeness on a finite affine covering then makes this model flat after a further localization.
-	% This explains why the assertion over a general domain is a statement over an open part of its spectrum.
+% 	\Yang{}
+% 	For spreading out and generic flatness, see \cite[Tags \href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM}, \href{https://stacks.math.columbia.edu/tag/051S}{051S}]{Stacksprojectauthors-2026-StacksProject}.
+% 	For the valuation-ring argument and proper extension of points, see Tags \href{https://stacks.math.columbia.edu/tag/0539}{0539} and \href{https://stacks.math.columbia.edu/tag/0BX4}{0BX4} of the same reference.
+% 	\Yang{}
+% 	% \begin{latexmathchange}
+% 	% Finite presentation allows the equations and gluing data of $X$ to descend to $R[1/s]$.
+% 	% After enlarging $s$, properness or a chosen projective embedding also descends.
+% 	% Generic freeness on a finite affine covering then makes this model flat after a further localization.
+% 	% This explains why the assertion over a general domain is a statement over an open part of its spectrum.
 
-	% Now let $R = \kk^\circ$.
-	% If the valuation is trivial, take $\calX = X$.
-	% Otherwise choose $a$ with $0 < |a| < 1$.
-	% For every $b \in \kk$, one has $a^n b \in R$ for sufficiently large $n$, so $\kk = R[1/a]$.
-	% Consequently $X$, viewed as an $R$-scheme, is already a flat model of finite presentation, though its special fiber is empty.
-	% If $X$ is proper over $\kk$, apply Nagata compactification over $R$ and take the schematic closure of $X$ in the compactification.
-	% Its generic fiber is $X$, because a proper open subscheme of the separated generic fiber is also closed there.
-	% The closure is integral, hence torsion free over $R$, hence flat by Tag \href{https://stacks.math.columbia.edu/tag/0539}{0539}.
-	% For a projective $X$, use instead its schematic closure in $\bbP^N_R$.
-	% Nagata compactification is \cite[Tag \href{https://stacks.math.columbia.edu/tag/0F41}{0F41}]{Stacksprojectauthors-2026-StacksProject}.
+% 	% Now let $R = \kk^\circ$.
+% 	% If the valuation is trivial, take $\calX = X$.
+% 	% Otherwise choose $a$ with $0 < |a| < 1$.
+% 	% For every $b \in \kk$, one has $a^n b \in R$ for sufficiently large $n$, so $\kk = R[1/a]$.
+% 	% Consequently $X$, viewed as an $R$-scheme, is already a flat model of finite presentation, though its special fiber is empty.
+% 	% If $X$ is proper over $\kk$, apply Nagata compactification over $R$ and take the schematic closure of $X$ in the compactification.
+% 	% Its generic fiber is $X$, because a proper open subscheme of the separated generic fiber is also closed there.
+% 	% The closure is integral, hence torsion free over $R$, hence flat by Tag \href{https://stacks.math.columbia.edu/tag/0539}{0539}.
+% 	% For a projective $X$, use instead its schematic closure in $\bbP^N_R$.
+% 	% Nagata compactification is \cite[Tag \href{https://stacks.math.columbia.edu/tag/0F41}{0F41}]{Stacksprojectauthors-2026-StacksProject}.
 
-	% Finally, for $x \in X^\an$, properness extends $\Spec\scrH(x) \to X$ uniquely to $\Spec\scrH(x)^\circ \to \calX$.
-	% The image of the closed point lies in $\calX_\calk$ and defines $\frakr_\calX(x)$.
-	% For $x \in X(\overline{\kk})$, completeness gives the unique extension of the absolute value to its finite field of definition.
-	% The same valuative criterion gives its reduction.
-	% The target is the underlying special-fiber space; its points need not be $\calk$-rational.
-	% \end{latexmathchange}
-\end{proof}
+% 	% Finally, for $x \in X^\an$, properness extends $\Spec\scrH(x) \to X$ uniquely to $\Spec\scrH(x)^\circ \to \calX$.
+% 	% The image of the closed point lies in $\calX_\calk$ and defines $\frakr_\calX(x)$.
+% 	% For $x \in X(\overline{\kk})$, completeness gives the unique extension of the absolute value to its finite field of definition.
+% 	% The same valuative criterion gives its reduction.
+% 	% The target is the underlying special-fiber space; its points need not be $\calk$-rational.
+% 	% \end{latexmathchange}
+% \end{proof}
 
 
 
@@ -107,12 +107,12 @@ We will use the language of Berkovich space, for reference, see \cite{Berkovich-
 	We begin from hermitian line bundles.
 	Let $\overline{\calL}_0,\cdots,\overline{\calL}_d$ be hermitian lines on an integral model $\calX/\calO_K$.
 	Choose a nonzero rational section $l_d$ of $\overline{\calL}_d$ and write $\divisor l_d = \sum a_i \calZ_i + \sum b_i V_j$ with $\calZ_i,V_j$ prime divisors on $\calX$ and $\calZ_i$ (resp. $V_j$) is horizontal (resp. vertical) over $\Spec \calO_K$.
-	Set $p(V_j)$ be the characteristic of $V_j$, i.e., the image of $V_j$ under $\calX \to \Spec \bbZ$ is $(p)$.
+	Set $p_j$ be the characteristic of $V_j$, i.e., the image of $V_j$ under $\calX \to \Spec \bbZ$ is $(p_j)$.
 	we inductively define
 	\begin{align*}
 		  & \overline{\calL}_0 \cdots \overline{\calL}_d                                                                                                                    \\
 		= & \sum_i a_i \cdot \overline{\calL}_0|_{\calZ_i} \cdots \overline{\calL}_{d-1}|_{\calZ_i} \\ 
-			& + \sum_j b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log p(V_j) \\
+			& + \sum_j b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log p_j \\
 		  & - \varepsilon_v \sum_{v \in M_K^\infty} \int_{\calX(\bbC_v)} \log \|l_d\|_v \cdot c_1(\overline{\calL}_0)\cdots c_1(\overline{\calL}_{d-1}).
 	\end{align*}
 	The first item is defined inductively.
@@ -120,9 +120,6 @@ We will use the language of Berkovich space, for reference, see \cite{Berkovich-
 	The last item compute the contribution of archimedean places.
 	Here $\calX(\bbC_v)$ means the points $\Spec \bbC \to \calX \to \Spec \calO_K$ such that $K \to \bbC$ coincides with $v:K \to \bbC$.
 	Note that by our convention, if $v$ is a complex place, $\calX(\bbC_v)$ are two copies of the geometric generic fiber of $\calX$, and hence the integration counting twice.
-	\begin{latexmathchange}
-		For $X = \Spec E$, this unnormalized degree is $[E:\bbQ]h_{\bar L}(x)$. Normalized heights divide by the absolute field degree.
-	\end{latexmathchange}
 	\Yang{}
 
 	The intersection pairing is multilinear and symmetric \Yang{ref}.
@@ -368,8 +365,9 @@ See \cite[Appendix~A.5.5]{Yuan-Zhang-2026-AdelicLineBundles}; that appendix uses
 \end{theorem}
 
 
+Now we turn to the dynamics.
 
-On this subsection, let us turn to the dynamics.
+% On this subsection, let us turn to the dynamics.
 
 \begin{lemma}\label{lem:existence-of-canonical-adelic-line-bundle}
 	Let $X/K$ be a projective variety and $f: X \to X$ a $q$-polarized endomorphism.
