@@ -46,7 +46,7 @@ These observations lead us to consider metrics and, eventually, Arakelov geometr
 
 We fix some notation that will be frequently used.
 
-\begin{notation}[Valuations and place]\label{not:valuation-fields-and-places}
+\begin{notation}[Valuations and places]\label{not:valuation-fields-and-places}
 	A \emph{valued field} $(\kk,|\cdot|)$ is a field with a (multiplicative) absolute value:
 	$|a| = 0$ if and only if $a = 0$, $|ab| = |a||b|$, and $|a+b| \leq |a|+|b|$.
 	Completeness always refers to the metric $|a-b|$.
@@ -73,14 +73,15 @@ We fix some notation that will be frequently used.
 	\[ \sum_{v \in M_K} \epsilon_v \log |a|_v = 0, \qquad \forall a \in K^*. \]
 
 	If $X$ is a variety over $K$, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
-	Also write $X(\bbC_v)$ be the set of points $\Spec \bbC_v \to X \to \Spec K$ such that the induced $K \to \bbC_v$ are extension of valuation fields ($K$ has valuation $v$).
-	In particular, \textbf{$X(\bbC_v)$ is disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$}, here the base change is for a fixed embedding $K \to \bbC_v$.
-	And we set $X(\bbC_v)^\an$ be the disjoint of $[K_v:\bbQ_p]$ copies of $X_{\bar{v}}^\an$.
+	Also let $X(\bbC_v)$ be the set of points $\Spec \bbC_v \to X \to \Spec K$ such that the induced map $K \to \bbC_v$ is an extension of valued fields ($K$ has valuation $v$).
+	In particular, \textbf{$X(\bbC_v)$ is a disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$}, here the base change is for a fixed embedding $K \to \bbC_v$.
+	And we set $X(\bbC_v)^\an$ to be the disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bar{v}}^\an$.
+	Strictly, $X(\bbC_v) = \bigsqcup_{\sigma} X_{\sigma}(\bbC_v)$ over the $[K_v:\bbQ_p]$ isometric embeddings $\sigma \colon K \hookrightarrow \bbC_v$ inducing $v$; each $X_{\sigma}(\bbC_v)$ is identified with $X_{\bbC_v}(\bbC_v)$ via $\Aut_{\mathrm{cont}}(\bbC_v/\bbQ_p)$.
 \end{notation}
 
 \begin{notation}[Integral models]\label{not:integral-model-over-global-or-na-local-field}
-	Let $\kk$ be a non-archimedean complete field of characteristic zero with nontrivial valuation or a number field, $\calO_\kk$ its ring of integers, $X$ a (geometrically) integral projective variety over $\kk$, $d = \dim X \geq 1$, and $L$ is a line bundle on $X$.
-	Note that \cref{prop:torsion-free-implies-flatness} is validate for $\calO_\kk$.
+	Let $\kk$ be a non-archimedean complete field of characteristic zero with nontrivial valuation or a number field, $\calO_\kk$ its ring of integers, $X$ a (geometrically) integral projective variety over $\kk$, $d = \dim X \geq 1$, and $L$ a line bundle on $X$.
+	Note that \cref{prop:torsion-free-implies-flatness} is valid for $\calO_\kk$.
 
 	An \emph{integral model} of $X$ over $\calO_\kk$ is a projective, flat, separated $\calO_\kk$-scheme $\calX$ of finite type, together with a specified isomorphism $\calX_\kk \cong X$.
 	In this section, we only consider the projective case.
@@ -94,11 +95,11 @@ We fix some notation that will be frequently used.
 \end{notation}
 
 The following is useful for finding an integral model.
-Note that in the valuation ring case, we do not require that $R$ to be noetherian.
+Note that in the valuation ring case, we do not require $R$ to be noetherian.
 \begin{proposition}[{\cite[\href{https://stacks.math.columbia.edu/tag/0539}{Tag 0539}]{Stacksprojectauthors-2026-StacksProject}}]\label{prop:torsion-free-implies-flatness}
-	Let $R$ be a valuation ring or a Dedekind domain and $M$ an integral $R$-module.
+	Let $R$ be a valuation ring or a Dedekind domain and $M$ an $R$-module.
 	Then $M$ is flat over $R$ iff $M$ is torsion free.
-	In particular, for any integral scheme $\calX$ over $R$, if $\calX \to R$ is dominant, then it is flat.
+	In particular, for any integral scheme $\calX$ over $R$, if $\calX \to \Spec R$ is dominant, then it is flat.
 \end{proposition}
 
 
@@ -222,7 +223,7 @@ In this note, we will focus on the case of Hermitian line bundles.
 	\[ \left<E_i,F\right> = \left< z_i \cdot X_0 - X_i, X_0 + \sum_{j = 1}^d \overline{z_{j}} X_{j} \right> = z_i - z_i = 0, \quad \forall i = 1,\cdots, d. \]
 
 	And we have $\left<F,F\right> = 1 + \sum |z_i|^2$.
-	Since $F|_x \neq 0 \in \scrO^{ \oplus d+1}|_x$ for every $x \in U$, we have $\scrO(1)|_U \cong (\scrO \cdot F)|_U$.
+	Since $F|_x \neq 0 \in \scrO^{ \oplus d+1}|_x$ for every $x \in U$, we have $\scrO(1)|_U \cong (\cinf \cdot F)|_U$ as $\cinf$-line bundles.
 
 	In the basis $F,E_1,\cdots,E_d$, we have
 	\[ X_0 = \frac{1}{1+\sum_{j = 1}^d|z_j|^2} F + \sum_{i = 1}^d \frac{\overline{z_i}}{1+\sum_{j = 1}^d|z_j|^2} E_i = \frac{|X_0|^2}{|X_0|^2+\cdots+|X_d|^2} F + \sum f_i E_i. \]
@@ -275,20 +276,21 @@ In this note, we will focus on the case of Hermitian line bundles.
 	Here $s$ is any local frame at $x$.
 \end{corollary}
 
-Under this structure, we can consider the \emph{canonical metric} with respect to a polarized dynamics.
+Under this structure, we can consider the \emph{canonical metric} with respect to polarized dynamics.
 \begin{construction}\label{constr:canonical-metric-on-archimean-place}
 	Let $X$ be a projective variety over $\bbC$ and $L$ a line bundle on $X$.
 	Let $f: X \to X$ be a surjective endomorphism with a polarization $\alpha: f^*L \cong L^{\otimes q}$ with $q > 1$.
 	Then there is a canonical metric $\|\cdot\|_{\text{can}}$ on $L$ such that $f^*\overline{L} \cong \overline{L}^{\otimes q}$.
 
-	Let $M$ be the space of metrics on $L$.
-	For any $\|\cdot\| \in M$, we denote the metric on $L^{\otimes q}$ with the same notation $\|\cdot\|$.
-	Consider the map
-	\[ \varphi: M \to M, \qquad \varphi(\|\cdot\|)(s) \coloneqq \|\alpha(f^*s)\|^{1/q}. \]
-	We have
-	\[ \dist(\varphi(\|\cdot\|_1),\varphi(\|\cdot\|_2)) = \max_{x \in X^\an} \left| \log \frac{\|\alpha(f^*s)(x)\|_1^{1/q}}{\|\alpha(f^*s)(x)\|_2^{1/q}} \right| = \frac{1}{q} \max_{x \in X^\an} \left| \log \frac{\|\alpha(f^*s)(x)\|_1}{\|\alpha(f^*s)(x)\|_2} \right| = \frac{1}{q} \dist(\|\cdot\|_1, \|\cdot\|_2). \]
+	Let $M$ be the space of continuous metrics on $L$.
+	For any $\|\cdot\| \in M$, write $f^*\|\cdot\|$ for the pullback metric on $f^*L$.
+	Using $\alpha^{-1} \colon L^{\otimes q} \xrightarrow{\sim} f^*L$, define
+	\[ \varphi \colon M \to M, \qquad \varphi(\|\cdot\|)(s)(x) \coloneqq \|\alpha^{-1}(s^{\otimes q})(x)\|_{f^*\|\cdot\|}^{1/q}. \]
+	Writing $\|\cdot\|_1 = e^{-u}\|\cdot\|_2$ with $u \in \scrC^0(X^\an,\bbR)$, we have $f^*\|\cdot\|_1 = e^{-u \circ f} f^*\|\cdot\|_2$, and hence (using surjectivity of $f$)
+	\[ \dist(\varphi(\|\cdot\|_1),\varphi(\|\cdot\|_2)) = \max_{x \in X^\an} \left| \log \frac{\|\alpha^{-1}(s^{\otimes q})(x)\|_{f^*\|\cdot\|_1}^{1/q}}{\|\alpha^{-1}(s^{\otimes q})(x)\|_{f^*\|\cdot\|_2}^{1/q}} \right| = \frac{1}{q} \max_{x \in X^\an} |u(f(x))| = \frac{1}{q} \dist(\|\cdot\|_1, \|\cdot\|_2). \]
 	Hence $\varphi$ is a contraction map.
 	By the Banach fixed point theorem, $\varphi$ has a unique fixed point $\|\cdot\|_{\text{can}}$.
+	Note that $\|\cdot\|_{\mathrm{can}}$ depends on the chosen isomorphism $\alpha$ (rescaling $\alpha$ by $\lambda \in \bbC^*$ scales $\|\cdot\|_{\mathrm{can}}$ by $|\lambda|^{-1/(q-1)}$).
 \end{construction}
 
 \begin{example}\label{eg:the-canonical-metric-of-power-map-on-infinity-place}
@@ -300,7 +302,7 @@ Under this structure, we can consider the \emph{canonical metric} with respect t
 	\[ \| T_i \|_0 = \| T_i \|_{\FS} = \frac{|x_i|}{\sqrt{|x_0|^2+\cdots+|x_d|^2}}. \]
 	We have
 	\[ \|T_i\|_n = \varphi^n(\|\cdot\|_0)(T_i) = \|(f^n)^*T_i\|_0^{1/q^n} = \left(\frac{|x_i^{q^n}|}{\sqrt{|x_0^{q^n}|^2+\cdots+|x_d^{q^n}|^2}}\right)^{1/q^n} = \frac{|x_i|}{\|(x_0,\cdots,x_d)\|_{2q^n}}. \]
-	As $n \to \infty$, the $2q^n$-norm uniformly converge to the maximal norm.
+	As $n \to \infty$, the $2q^n$-norm uniformly converges to the maximal norm.
 	Hence
 	\[ \|T_i\|_{\text{can}} = \lim_{n \to \infty} \|T_i\|_n = \frac{|x_i|}{\max\{|x_0|,\cdots,|x_d|\}} = \|T_i\|_{\max }. \]
 \end{example}
@@ -333,6 +335,7 @@ Under the correspondence between meromorphic sections of a line bundle and Carti
 	Given two Green divisors $(D_1,g_1)$ and $(D_2,g_2)$, we define
 	\[ (D_1,g_1) + (D_2,g_2) \coloneqq (D_1 + D_2,g_1 + g_2), \quad
 		-(D_1,g_1) \coloneqq (-D_1,-g_1). \]
+	Here $g_1 + g_2$ denotes its unique continuous extension to $X \setminus \Supp(D_1 + D_2)$.
 	The continuous Green divisors form an abelian group $\aCaDiv(X)$ under these operations.
 	Write $\aCaCl(X) \coloneqq \aCaDiv(X)/\adiv(\scrM_X^*(X))$.
 \end{definition}
@@ -354,7 +357,7 @@ Under the correspondence between meromorphic sections of a line bundle and Carti
 
 Finally, we compare the Green divisors, metrized line bundles and forms as in the classical case.
 
-\begin{construction}[Corresponding between green functions and metrics]\label{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}
+\begin{construction}[Correspondence between Green functions and metrics]\label{constr:map-from-divisor-to-line-bundle-and-metric-to-forms}
 	Let $(D = \{(U_i,f_i)\},g)$ be a continuous Green divisor on $X$.
 	On $U_i$, $\varphi_i \coloneqq g + \log|f_i|$ is a continuous function.
 	Here $\varphi_i$ denotes its continuous extension to $U_i$.
@@ -379,7 +382,7 @@ Finally, we compare the Green divisors, metrized line bundles and forms as in th
 	On $U_i$, we have $g_s + \log |f_i| = \log |f_i| - \log |f_i| - \log \|e_i\| = -\log \|e_i\|$, which is continuous (or $\cinf$).
 \end{construction}
 
-\begin{construction}[The chern curvature]\label{constr:curvature-form-of-line-bundle}
+\begin{construction}[The Chern curvature]\label{constr:curvature-form-of-line-bundle}
 	Let $X$ be a complex manifold and let $(\scrL, \|\cdot\|)$ be a continuously metrized line bundle.
 	Let $\{U_i,\scrL|_{U_i} \cong \scrO_{U_i}\cdot e_i\}$ be a trivialization of $\scrL$.
 	On the overlap, we have $e_i = h_{ij} e_j$ and $h_{ij} = h_{ji}^{-1} \in \scrO_{X}^*(U_i \cap U_j)$.
@@ -461,6 +464,7 @@ Using the curvature form, we can discuss the positivity of metrics.
 \begin{definition}\label{def:positivity-of-metrics}
 	Let $X$ be a complex manifold, $L$ a line bundle on $X$, and $\|\cdot\|$ a $\cinf$ metric on $L$.
 	We say that $\|\cdot\|$ is \emph{(semi)positive} if $c_1(L,\|\cdot\|)$ is (semi)positive.
+	When $X$ is projective, a continuous metric on $L$ is called \emph{semipositive} if it is a uniform limit of semipositive $\cinf$ metrics on $L$ (in particular, its curvature current satisfies $c_1(L,\|\cdot\|) \geq 0$).
 \end{definition}
 
 By a \emph{singular Hermitian metric $h$ on $L$}, we mean that the weight $\varphi = -\log\|e\|_h$ in any holomorphic frame $e$ is finite almost everywhere and locally integrable.
@@ -525,7 +529,7 @@ By a \emph{singular Hermitian metric $h$ on $L$}, we mean that the weight $\varp
 
 
 
-\subsection{Adic and model metrics in the NA settings}\label{subsec:adic-metric-and-model-metric}
+\subsection{Adic and model metrics in the NA setting}\label{subsec:adic-metric-and-model-metric}
 
 The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov,Yuan-Zhang-2026-AdelicLineBundles}.
 
@@ -565,13 +569,13 @@ As in the archimedean case, we have the following lemma.
 
 \begin{remark}\label{rmk:canonical-metric-on-non-archimean-place}
 	As in the archimedean case, the polarized dynamics induce a canonical metric.
-	Let $X$ be a projective variety over $\bbC$ and $L$ a line bundle on $X$.
+	Let $X$ be a projective variety over $\kk$ and $L$ a line bundle on $X$.
 	Let $f: X \to X$ be a surjective endomorphism with a polarization $\alpha: f^*L \cong L^{\otimes q}$ with $q > 1$.
 	Then there is a canonical metric $\|\cdot\|_{\text{can}}$ on $L$ such that $f^*\overline{L} \cong \overline{L}^{\otimes q}$.
 \end{remark}
 
 \begin{example}\label{eg:standard-metrics-on-projective-space}
-	Let \(x \in\) $\bbP^d$ have homogeneous coordinates $[x_0:\cdots:x_d]$ and let $L = \calO(1)$.
+	Let $x \in \bbP^d(\kk)$ have homogeneous coordinates $[x_0:\cdots:x_d]$ and let $L = \calO(1)$.
 	The following rule gives a continuous metric on $L$:
 	\[ \|T_k(x)\| \coloneqq \frac{|x_k|}{\max_{0 \leq i \leq d}|x_i|}, \qquad T_k \in H^0(\bbP^d,L). \]
 	This is called the \emph{standard metric} on $\calO(1)$.
@@ -586,12 +590,12 @@ More generally, a collection of smooth local frames $\{(U_i, e_i)\}$ with transi
 Conversely, given a smooth Hermitian metric, divide each local smooth frame by its norm. The resulting unit frames have transition functions
 \[ \bigl( f_{ij}: U_{ij} \to S^1 = \{|z|=1\} \subset \bbC^* \bigr) \in \cinf_{X,S^1}(U_{ij}). \]
 
-On the non-archimedean place, we have no good $\cinf$-functions.
-However, the elements of norm $1$ has some very good structure, namely, we can consider $(\kk^\circ)^*$, the multiplicative group of the ring of integers.
+At a non-archimedean place, we have no good $\cinf$-functions.
+However, the elements of norm $1$ have some very good structure, namely, we can consider $(\kk^\circ)^*$, the multiplicative group of the ring of integers.
 Hence, the question becomes, what is a suitable function class (?).
 \[ \bigl( f_{ij}: U_{ij} \to (\kk^\circ)^* = \{|a|=1\} \subset \kk^*\bigr) \in (?). \]
 For a scheme $\calY/(\kk^\circ)$, there is a natural class of functions $\calY \to (\kk^\circ)^*$ given by $\calO_\calY^*$.
-Therefore, for the variety $X/\kk$, the natural way should be that taking an integral model $\calX/(\kk^\circ)$ and by $X \to \calX \to (\kk^\circ)^*$.
+Therefore, for the variety $X/\kk$, the natural way should be to take an integral model $\calX/(\kk^\circ)$ and consider $X \to \calX \to (\kk^\circ)^*$.
 In this way, such a metric should be given by an element in $H^1(\calX,\calO_\calX^*)$ with image $[L] \in H^1(X,\calO_X^*)$.
 
 \begin{construction}\label{constr:model-metric}
@@ -612,7 +616,7 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 	For any $f \in \calO_\calX(\calU)$ with $x \in \calU$, we have the diagram (without the gray arrow).
 	\[
 		\begin{tikzcd}
-			\Spec \kk \ar[r,"x"] \ar[d] & \calU \cap X \ar[r,"f_\kk"] & \bbA^1. \\
+			\Spec \kk \ar[r,"x"] \ar[d] & \calU \cap X \ar[r,"f_\kk"] & \bbA^1_{\calO_\kk}. \\
 			\Spec \calO_\kk \ar[r, gray, "{\{x,\frakr(x)\}}"] & \calU \ar[ru,"f"] &
 		\end{tikzcd}
 	\]
@@ -631,11 +635,11 @@ In this way, such a metric should be given by an element in $H^1(\calX,\calO_\ca
 	For later use, we also need a version with rational coefficients.
 	Given an integral model $(\calX,\calM)$ of $(X,L^{\otimes m})$ with \(m \geq 1\), the \emph{model metric (with rational coefficients)} of $(\calX,\calM, m)$ is defined as
 	\[ \|s\|_{(\calX,\calM,m)} \coloneqq \|s^{\otimes m}\|_{(\calX,\calM)}^{1/m}.\]
-	Note that $(\calX,\calM,m)$ and $(\calX,\calM^{\otimes k},km)$ gives the same model metric on $L$.
+	Note that $(\calX,\calM,m)$ and $(\calX,\calM^{\otimes k},km)$ give the same model metric on $L$.
 \end{construction}
 \begin{remark}\label{rmk:use-reduction-map-to-define-metric-frame}
 	The $V_i$ in the above construction are not Zariski open subsets in general.
-	But they are ``analytic opne subset''.
+	But they are ``analytic open subsets'' (indeed, affinoid domains in the Berkovich analytification).
 
 	For example, take $X = \bbP^1_\kk, \calX = \bbP^1_{\calO_\kk}$ with coordinates $[T_0:T_1]$ and $\calU_i = \{T_i \neq 0\}$.
 	On \(\kk\)-points, the reduction map is given by
@@ -881,7 +885,7 @@ This gives the following definition.
 \end{proof}
 
 \begin{remark}\label{rmk:tropical-semiring-and-model-function}
-	In general, the ordinary pointwise products need not be model functions.
+	In general, ordinary pointwise products need not be model functions.
 	Hence $\scrC^\rmM(X)$ does not inherit the ring structure of $\scrC(X^\an,\bbR)$.
 	However, the maximum allows us to consider another algebraic structure on $\scrC^\rmM(X)$, namely, a tropical structure.
 	Define tropical operations by
@@ -936,26 +940,26 @@ Using model metrics, we can define the positivity of non-archimedean continuous 
 
 \subsection{Adelic line bundles}\label{subsec:adelic-line-bundles}
 
-On this subsection, fix a number field $K$.
+In this subsection, fix a number field $K$.
 
 \begin{definition}\label{def:adelic-line-bundle-projective-case}
 	Let $X$ be a projective variety over $K$.
 	An \emph{adelic line bundle} on $X$ is a pair
 	\[ \bar L = (L,(\|\cdot\|_v)_{v \in M_K}) \]
-	with continuous $v$-adic metrics, such that there is an nonempty open subset $U \subset \Spec \calO_K$ and an integral model $(\calX,\calM,m)/U$ of $(X,L)$ such that for all $v \in U$, $\|\cdot\|_v = \|\cdot\|_{(\calX|_{\calO_v},\calM|_{\calO_v},m)}$ is the model metric induced by the pullback of $(\calX,\calL)$.
-	Their isometry classes form $\aPic(X)$ under the local operators.
+	with continuous $v$-adic metrics (conjugation-invariant at real places $v \in M_K^\infty$), such that there is a nonempty open subset $U \subset \Spec \calO_K$ and an integral model $(\calX,\calM,m)/U$ of $(X,L)$ such that for all $v \in U$, $\|\cdot\|_v = \|\cdot\|_{(\calX|_{\calO_v},\calM|_{\calO_v},m)}$ is the model metric induced by the pullback of $(\calX,\calM,m)$.
+	Their isometry classes form $\aPic(X)$ under the local operations.
 
-	If we can take $U = \Spec \calO_K$ (and $\|\cdot\|_v$ being $\cinf$ for $v \in M_K^\infty$), then we say that $\overline{L} \eqqcolon \overline{\calL} = (\calX,\calM,m; (\|\cdot\|_v)_{v \in M_K^\infty})$ is a \emph{model metrized line bundle} (resp. \emph{$\cinf$--model metrized line bundle}).
+	If we can take $U = \Spec \calO_K$ (resp. and $\|\cdot\|_v$ is $\cinf$ for $v \in M_K^\infty$), then we say that $\overline{L} \eqqcolon \overline{\calL} = (\calX,\calM,m; (\|\cdot\|_v)_{v \in M_K^\infty})$ is a \emph{model metrized line bundle} (resp. \emph{$\cinf$--model metrized line bundle}).
 \end{definition}
 
 \begin{lemma}[{{ref. \cite[Lemma 8.2.1]{Yuan-Guo-2025-FirstCourseArakelov}}}]\label{lem:model-iff-placewise-model}
 	Let $X$ be a projective variety over $K$, and let $\overline{L} = (L, (\|\cdot\|_v)_{v \in M_K})$ be an adelic line bundle on $X$.
-	Then $\overline{L}$ is a model metrized line bundle if and only if $\|\cdot\|_v$ is a model metric for every $v \in M_K^f$ and a $\cinf$-metric for every $v \in M_K^\infty$.
+	Then $\overline{L}$ is a $\cinf$--model metrized line bundle if and only if $\|\cdot\|_v$ is a model metric for every $v \in M_K^f$ and a $\cinf$-metric for every $v \in M_K^\infty$.
 \end{lemma}
 
 A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
 
-The requirements that almost all metrics are induced by the same family gives the following corollary immediately.
+The requirement that almost all metrics are induced by the same family gives the following proposition immediately.
 
 \begin{proposition}\label{prop:adelic-line-bundles-are-different-by-finite-many-places}
 	Let $X/K$ be a projective variety and $L$ a line bundle on $X$.
@@ -964,7 +968,7 @@ The requirements that almost all metrics are induced by the same family gives th
 \end{proposition}
 \begin{proof}
 	Suppose that on a nonempty open $U$, $\overline{L}_i$ is induced by $(\calX_i,\calL_i,m_i)/U$.
-	Take a common model $\calX \to \calX_i$ and $m = m_1m_2$, and rename the pullbacks of $\calL_1^{\otimes m_2}$ and $\calL_2^{\otimes m_1}$ to $\calL_1$ and $\calL_2$, we have $\overline{L}_i$ is induced by $(\calX,\calL_i,m)/U$ on $U$.
+	Take a common model $\calX \to \calX_i$ and $m = m_1m_2$, and rename the pullbacks of $\calL_1^{\otimes m_2}$ and $\calL_2^{\otimes m_1}$ to $\calL_1$ and $\calL_2$; then $\overline{L}_i$ is induced by $(\calX,\calL_i,m)/U$ on $U$.
 	Set $\calM = \calL_1 \otimes \calL_2^{\vee}$.
 	Then we have $\calM|_X \cong \calO_X$.
 	Hence, by spreading out, after shrinking $U$, we have $\calM|_{\calX_U} \cong \calO_{\calX_U}$.
@@ -989,18 +993,18 @@ The requirements that almost all metrics are induced by the same family gives th
 
 	At an arbitrary point $s_0 \in T$, if $h^1(\calX_{s_0}, \calO_{\calX_{s_0}}) = 0$ and $h^0(\calX_{s_0}, \calO_{\calX_{s_0}}) = 1$, then $T$ contains an open neighborhood of $s_0$.
 	Indeed, $H^1(\calX_{s_0}, \calL|_{\calX_{s_0}}) = H^1(\calX_{s_0}, \calO_{\calX_{s_0}}) = 0$, so by Cohomology and Base Change \cite[Chapter~III, Theorem~12.11]{Hartshorne-1977-AlgebraicGeometry} and Nakayama's lemma, $R^1\pi_* \calL$ vanishes near $s_0$.
-	In particular, $R^1\pi_* \calL$ is locally free near $s_0$ and hence by Cohomology and Base Change again, we have $\pi_*\calL$ is locally free.
+	In particular, $R^1\pi_* \calL$ is locally free near $s_0$ and hence by Cohomology and Base Change again, $\pi_*\calL$ is locally free.
 	% Now assume $H^0(\calX_{s_0}, \calO_{\calX_{s_0}}) = \rkk(s_0)$ (for instance, $\calX_{s_0}$ geometrically integral).
 	Note the locally free sheaf $\pi_* \calL$ has rank $\dim_{\rkk(s_0)} H^0(\calX_{s_0}, \calL|_{\calX_{s_0}}) = 1$ on an open neighborhood $V \ni s_0$, so $\pi_* \calL|_V$ is a line bundle.
-	The canonical adjunction map $\pi^* \pi_* \calL \to \calL$ on $\calX_V$ is isomorphism on $\calX_{s_0}$ hence isomorphism near $\calX_{s_0}$.
-	After thrinking $V$, we have $\calL|_{\pi^{-1}(V)} \cong \pi^*\pi_*\calL|_{\pi^{-1}(V)}$ and hence $\calL|_{\calX_s}$ is trivial on every $s \in V$.
+	The canonical adjunction map $\pi^* \pi_* \calL \to \calL$ on $\calX_V$ is an isomorphism on $\calX_{s_0}$ and hence an isomorphism near $\calX_{s_0}$.
+	After shrinking $V$, we have $\calL|_{\pi^{-1}(V)} \cong \pi^*\pi_*\calL|_{\pi^{-1}(V)}$ and hence $\calL|_{\calX_s}$ is trivial for every $s \in V$.
 
 	In particular, if all fibers are geometrically integral and satisfy $H^1(\calX_s, \calO_{\calX_s}) = 0$, then $T$ is both open and closed.
 \end{remark}
 
 \begin{example}\label{eg:adelic-line-bundle-on-pd}
 	Let $X = \bbP^d_\bbQ$ and $L = \calO(1)$.
-	On every $p \in M_\bbQ^f$, the standard metric
+	At every $p \in M_\bbQ^f$, the standard metric
 	\[ \|T_k(x)\|_{\max } = \frac{|x_k|_p}{\max_{i} |x_i|_p} \]
 	is induced by the model $(\bbP^d_\bbZ, \calO(1))$.
 	Pairing these with any (Galois invariant) $\cinf$-metric $\|\cdot\|$ on $\bbP^d(\bbC)$, we get a $\cinf$--model metrized line bundle on $L$.
@@ -1012,96 +1016,83 @@ The requirements that almost all metrics are induced by the same family gives th
 	for every $v \in M_\bbQ$ plays a special role.
 	At each finite place $v \in M_\bbQ^f$, it is the standard model metric induced by $(\bbP^d_\bbZ, \calO(1))$ (\cref{eg:standard-metric-are-model-metric}).
 	At the archimedean place $v = \infty$, it is the maximum-norm metric from \cref{eg:other-hermitian-metric-on-O1}, which is Galois invariant and continuous, but not $\cinf$ for $d \geq 1$.
-	Hence this family defines an adelic line bundle $\overline{\calO(1)}_{\mathrm{can}}$ that is not a $\cinf$--model metrized line bundle (though at $\infty$ it is the uniform limit of the smooth $L^p$-norm metrics as $p \to \infty$).
-	% It is called canonical because for every integer $m \geq 2$, the power endomorphism $f \colon \bbP^d_\bbQ \to \bbP^d_\bbQ$, $[x_0 : \cdots : x_d] \mapsto [x_0^m : \cdots : x_d^m]$, satisfies the isometry $f^* \overline{\calO(1)}_{\mathrm{can}} \cong \overline{\calO(1)}_{\mathrm{can}}^{\otimes m}$ at every place $v \in M_\bbQ$.
-	% \textcolor{purple}{\latexdeleted{To Ai: fill}}
-	% \begin{latexmathchange}
-	% 	for every $v \in M_\bbQ$ plays a special role.
-	% 	At each finite place $v \in M_\bbQ^f$, it is the standard model metric induced by $(\bbP^d_\bbZ, \calO(1))$ (\cref{eg:standard-metric-are-model-metric}).
-	% 	At the archimedean place $v = \infty$, it is the maximum-norm metric from \cref{eg:other-hermitian-metric-on-O1}, which is Galois invariant and continuous, but not $\cinf$ for $d \geq 1$.
-	% 	Hence this family defines an adelic line bundle $\overline{\calO(1)}_{\mathrm{can}}$ that is not a $\cinf$--model metrized line bundle (though at $\infty$ it is the uniform limit of the smooth $L^p$-norm metrics as $p \to \infty$).
-	% 	It is called canonical because for every integer $m \geq 2$, the power endomorphism $f \colon \bbP^d_\bbQ \to \bbP^d_\bbQ$, $[x_0 : \cdots : x_d] \mapsto [x_0^m : \cdots : x_d^m]$, satisfies the isometry $f^* \overline{\calO(1)}_{\mathrm{can}} \cong \overline{\calO(1)}_{\mathrm{can}}^{\otimes m}$ at every place $v \in M_\bbQ$.
-	% \end{latexmathchange}
+	Hence this family defines an adelic line bundle $\overline{\calO(1)}_{\mathrm{can}}$ that is not a $\cinf$--model metrized line bundle.
 \end{example}
 
 \begin{example}\label{eg:adelic-line-bundle-on-points}
-	Let $X = \Spec E$ with $E/K$ finite extension.
+	Let $X = \Spec E$ with $E/K$ a finite extension.
 	A line bundle $L$ on $X$ is a $1$-dimensional $E$-vector space, and for each $v \in M_K$ we have $X_{K_v} = \Spec(E \otimes_K K_v) \cong \bigsqcup_{w \mid v} \Spec E_w$, so $X_v^\an$ is the finite discrete set $\{w \in M_E : w \mid v\}$.
 
 	Fix a nonzero element $s \in L$.
-	After pass to the Stein factorization, every finite flat integral model of $X$ over $\Spec \calO_K$ is over $\Spec \calO_E$.
-	Fix a rank-$1$ projective $\calO_E$-module $\calL \subset L$, then we get the corresponding metrics:
+	After passing to the Stein factorization, every finite flat integral model $\calX$ of $X$ over $\Spec \calO_K$ is over $\Spec \calO_E$ (with the same induced model metrics).
+	Fix a rank-$1$ projective $\calO_E$-module $\calL \subset L$; then we get the corresponding metrics:
 	if $\calL \otimes_{\calO_E} \calO_{E_w} = \calO_{E_w} \cdot \varpi_w^{n_w} s$ for a uniformizer $\varpi_w$ of $\calO_{E_w}$, then $\|s\|_w = |\varpi_w|_w^{-n_w}$.
-	On the infinity place $w \in M_E^\infty$, given any Hermitian norms $\|\cdot\|_w$ on $L \otimes_E E_w$.
-	Hence an $\cinf$--model metric (with integral coefficients) on $L$ is given by norms $(\|\cdot\|_w)_{w \in M_E}$ on $L \otimes_E E_w$ such that, $\|s\|_w \in |E_w^\times|$ for every $w \in M_E^f$ and $\|s\|_w = 1$ for all but finitely many $w \in M_E^f$.
+	At each infinite place $w \in M_E^\infty$, choose any Hermitian norm $\|\cdot\|_w$ on $L \otimes_E E_w$.
+	Hence a $\cinf$--model metric (with integral coefficients) on $L$ is given by norms $(\|\cdot\|_w)_{w \in M_E}$ on $L \otimes_E E_w$ such that $\|s\|_w \in |E_w^\times|$ for every $w \in M_E^f$ and $\|s\|_w = 1$ for all but finitely many $w \in M_E^f$.
 
-	An adelic metric on $L$ is different with a references $\cinf$--model metric on finite many place, and hence is given by $\|\cdot\|_w$ on $L \otimes_E E_w$ for all $w \in M_E$ such that $\|s\|_w = 1$ for all but finitely many $w \in M_E^f$.
-	Replacing $s$ by other nonzero element gives the same adelic metric.
-	And such two element is different by an element $a \in E^\times$.
+	An adelic metric on $L$ differs from a reference $\cinf$--model metric at finitely many places, and hence is given by $\|\cdot\|_w$ on $L \otimes_E E_w$ for all $w \in M_E$ such that $\|s\|_w = 1$ for all but finitely many $w \in M_E^f$.
+	Replacing $s$ by another nonzero element gives the same adelic metric.
+	And any two such elements differ by an element $a \in E^\times$.
 	Hence we have
 	\[ \aPic(\Spec E) \cong \left( \bigoplus_{w \in M_E} \bbR \right) \big/ \left\{ (-\log |a|_w)_{w \in M_E} \;\middle|\; a \in E^\times \right\}. \]
 
 	Given $\overline{L} \in \aPic(\Spec E)$, we can define a desired degree
 	\[
 		\begin{aligned}
-			  & \adeg(\overline{L}) \coloneqq \adeg(\overline{L})_K \coloneqq \frac{1}{[E:K]} \sum_{w \in M_E} - [E_w:K_v] \log \|s\|_w \\
+			  & \adeg(\overline{L}) \coloneqq \adeg(\overline{L})_K \coloneqq \frac{1}{[E:K]} \sum_{w \in M_E} - [E_w:\bbQ_p] \log \|s\|_w \\
 			= & [K:\bbQ] \adeg(\overline{L})_\bbQ = [K:\bbQ]\sum_{w \in M_E} \epsilon_w (-\log \|s\|_w),
 		\end{aligned}
 		\qquad s \in L^\times.
 	\]
-	% \begin{align*}
-	% 	  & \adeg(\overline{L}) \coloneqq \adeg(\overline{L})_K \coloneqq \frac{1}{[E:K]} \sum_{w \in M_E} - [E_w:K_v] \log \|s\|_w \\
-	% 	= & [K:\bbQ]\sum_{w \in M_E} \epsilon_w (-\log \|s\|_w) =[K:\bbQ] \adeg(\overline{L})_\bbQ, \qquad s \in L^\times.
-	% \end{align*}
 	By the product formula in \cref{not:place-on-number-fields}, this degree is independent of the choice of nonzero $s \in L$ and defines a homomorphism $\aPic(\Spec E) \to \bbR$.
 \end{example}
 
 \begin{construction}\label{constr:topology-on-the-adelic-metrics-on-a-line-bundle}
 	Let $X/K$ be a projective variety and $L$ a line bundle on $X$.
-	In the adelic case, all adelic metric on $L$ also consists of a topological space.
+	In the adelic case, the adelic metrics on $L$ also form a topological space.
 	Fix a reference metric $\|\cdot\|$ on $L$.
 	For any nonempty open subset $U \subset \Spec \calO_K$, set
 	\[ E_U \coloneqq \left\{ \|\cdot\|' \text{ adelic metric on } L  \;\middle|\; \|\cdot\|'_v = \|\cdot\|_v, \forall v \in U \right\} \cong \bigoplus_{v \in M_K \setminus U} \scrC(X_v^\an, \bbR).  \]
-	The space $E_U$ is a complete metric space (in fact a banach space with $\|\cdot\|$ as origin) with distance
+	The space $E_U$ is a complete metric space (in fact a Banach space with $\|\cdot\|$ as origin) with distance
 	\[  \dist_U(\|\cdot\|',\|\cdot\|'') \coloneqq \sum_{v \in M_K \setminus U}\max_{x \in X^\an_v} \left| \log \frac{\|s(x)\|_v'}{\|s(x)\|_v''} \right|. \]
 	For every $V \subset U$, we have continuous inclusion $E_U \subset E_V$.
 	Hence we have the inductive limit of sets:
 	\[ \{\text{ adelic metrics on } L\} = \bigcup_{U} E_U = \dirlim_{U \subset \Spec \calO_K} E_U. \]
 	On the set of adelic metrics on $L$, we equip it with the inductive limit topology.
-	That is, $\|\cdot\|_n \to \|\cdot\|_0$ iff $\|\cdot\|_{n,v} \to \|\cdot\|_{0,v}$ for all $v \in M_K$ and there exists $U$ and $N$ such that $\|\cdot\|_{n,v} = \|\cdot\|_{0,v}$ for all $n \geq N$ and $v \in U$.
-	Easily see that the topology is independent of choice of $\|\cdot\|$.
+	In particular, a sequence $\|\cdot\|_n \to \|\cdot\|_0$ iff $\|\cdot\|_{n,v} \to \|\cdot\|_{0,v}$ for all $v \in M_K$ and there exist $U$ and $N$ such that $\|\cdot\|_{n,v} = \|\cdot\|_{0,v}$ for all $n \geq N$ and $v \in U$.
+	One easily sees that the topology is independent of the choice of $\|\cdot\|$.
 \end{construction}
 
 \begin{remark}\label{rmk:inductive-limit-topology-on-adelic-topo-and-finite-nonzero-coordinate-space}
 	One can use the following toy model to understand the topology in \cref{constr:topology-on-the-adelic-metrics-on-a-line-bundle}.
 	Let
-	\[ \bbR^{(\bbN)} = \bigoplus_{n \in \bbN} \bbR = \left\{ (x_n)_{n \in \bbN} \;\middle|\; x_n = 0 \text{ except finitely many } n \right\}. \]
+	\[ \bbR^{(\bbN)} = \bigoplus_{n \in \bbN} \bbR = \left\{ (x_n)_{n \in \bbN} \;\middle|\; x_n = 0 \text{ except for finitely many } n \right\}. \]
 	Then
 	\[ \bbR^{(\bbN)} = \bigcup_{n} \bbR^n = \dirlim_n \bbR^n. \]
-	If we equip $\bbR^{(\bbN)}$ with the inductive limit topology, then all covergence on $\bbR^{(\bbN)}$ must happen on a fixed $\bbR^k$.
-	For example, the sequence $\frac{1}{k}e_k$ has no limit, where $e_k$ is the element has entry $1$ on the $k$-th place and $0$ otherwhere.
+	If we equip $\bbR^{(\bbN)}$ with the inductive limit topology, then all convergence in $\bbR^{(\bbN)}$ must happen in a fixed $\bbR^k$.
+	For example, the sequence $\frac{1}{k}e_k$ has no limit, where $e_k$ is the element that has entry $1$ in the $k$-th place and $0$ elsewhere.
 	And the sequence $\frac{1}{k}e_1$ has limit $0$.
 \end{remark}
 
 \begin{example}\label{eg:any-metric-converge-to-canonical-adelic-metric-by-polarized-dynamics}
 	Let $X$ be a projective variety over $K$ and $L$ a line bundle on $X$.
 	Let $f: X \to X$ be a surjective endomorphism with a polarization $\alpha: f^*L \cong L^{\otimes q}$ with $q > 1$.
-	Then for any adelic metric $\|\cdot\|$ on $L$, set $f^*\|s\| \coloneqq \|f^*s\|^{1/q}$ be the adelic metric on $L$, we have
-	\[ (f^n)^*\|\cdot\| \to \|\cdot\|_{\text{can}}. \]
-	Here the $\|\cdot\|_{\text{can}}$ is given by the canonical metric on every place; see \cref{constr:canonical-metric-on-archimean-place} and \cref{rmk:canonical-metric-on-non-archimean-place}.
+	Then for any adelic metric $\|\cdot\|$ on $L$, defining $\varphi(\|\cdot\|)(s) \coloneqq \|\alpha^{-1}(s^{\otimes q})\|_{f^*\|\cdot\|}^{1/q}$ as in \cref{constr:canonical-metric-on-archimean-place}, we have
+	\[ \varphi^n(\|\cdot\|) \to \|\cdot\|_{\text{can}}. \]
+	Here $\|\cdot\|_{\text{can}}$ is given by the canonical metric at every place; see \cref{constr:canonical-metric-on-archimean-place} and \cref{rmk:canonical-metric-on-non-archimean-place}.
 
-	Since $f$ and $\alpha$ is defined over $K$, by spreading out, there exists $U \subset \Spec \calO_K$ and model $(\calX,\calL,m)$ over $U$ such that $f$ and $\alpha$ extend to $\calX$.
+	Since $f$ and $\alpha$ are defined over $K$, by spreading out, there exist a nonempty open $U \subset \Spec \calO_K$ and a model $(\calX,\calL,m)$ over $U$ such that $f$ and $\alpha^{\otimes m}$ extend to an endomorphism and an isomorphism on $\calX$.
 	In particular, for every $v \in U$, we have
-	\[ \|\cdot\|_{\text{can},v} \cong \|\cdot\|_{(\calX,\calL,m)}. \]
+	\[ \|\cdot\|_{\text{can},v} = \|\cdot\|_{(\calX|_{\calO_v},\calL|_{\calO_v},m)}. \]
 	This shows that $\|\cdot\|_{\text{can}}$ is adelic.
-	For any $\|\cdot\|$, by \cref{prop:adelic-line-bundles-are-different-by-finite-many-places}, after shrinking $U$, we may assume $\|\cdot\|_v = \|\cdot\|_{(\calX,\calL,m)}$ for all $v$.
-	Hence on $U$, we have $(f^n)^*\|\cdot\|_v = \|\cdot\|_{\text{can},v}$ for all $n$.
-	Then the convergence follows from placewise convergeence.
+	For any $\|\cdot\|$, by \cref{prop:adelic-line-bundles-are-different-by-finite-many-places}, after shrinking $U$, we may assume $\|\cdot\|_v = \|\cdot\|_{(\calX|_{\calO_v},\calL|_{\calO_v},m)}$ for all $v \in U$.
+	Hence on $U$, we have $\varphi^n(\|\cdot\|)_v = \|\cdot\|_{\text{can},v}$ for all $n$.
+	Then the convergence follows from placewise convergence.
 \end{example}
 
 \begin{definition}\label{def:positivity-of-adelic-line-bundles}
 	An adelic line bundle is \emph{semipositive}, or \emph{relatively nef}, if all its local metrics are semipositive.
-	It is \emph{integrable} if $\bar L \cong \bar A \otimes \bar B^\vee$ for two semipositive adelic $\bbQ$-line bundles $\bar A,\bar B$.
+	It is \emph{integrable} if $\bar L \cong \bar A \otimes \bar B^\vee$ for two semipositive adelic line bundles $\bar A,\bar B$.
 	We denote the group of integrable adelic line bundles by $\aPic(X)_{\mathrm{int}}$.
 \end{definition}
 
@@ -1306,7 +1297,7 @@ By the proposition, from now on, we may assume that $\kk = \kkk$ is algebraicall
 		\node[circle, fill=SkyBlue!70, inner sep=0.8pt] (IV2) at (-1.871,-1.788) {};
 		\node[circle, fill=SkyBlue!70, inner sep=0.5pt] (IV3) at (-2.38,-1.99) {};
 		\node (IV4) at (-2.58,-2.203) {};
-		\node[circle, fill=Green!70, inner sep=1.2pt,label=below:{type IV point}] (IV) at (-2.65,-2.35) {};
+		\node[circle, fill=Green!70, inner sep=1.2pt,label=below:{Type IV point}] (IV) at (-2.65,-2.35) {};
 		\draw[cyan!50!blue] (IV2) -- (IV3);
 		\draw[cyan!70!blue, line width=0.8pt, line cap=round, dash pattern=on 0pt off 1.4pt] (IV3) -- (IV);
 
@@ -1388,7 +1379,7 @@ There are some useful constructions and properties related to the Berkovich anal
 		\item type I point \(x_a\): \(\scrH(x_a) \cong \kkk\);
 		\item type II point \(x_{a,r}\):
 		      \(\scrH(x_{a,r}) \cong \widehat{\Frac}(\kkk\{S\})\) with
-		      \(S = (T - a)/r\).
+		      \(S = (T - a)/r\); %to agents: here the \(S = (T - a)/r\) is formal symbol and hence don't need to change r to an element in \kkk.
 		\item type III point \(x_{a,r}\):
 		      \[ \scrH(x_{a,r}) \cong \bfL_r(\kkk) = \left\{ f = \sum_{n \in \bbZ} a_n S^n : \lim_{|n| \to \infty} |a_n| r^n = 0 \right\} \]
 		      with \(S = T-a\) and \(\|f\|_r = \max_{n \in \bbZ} |a_n|r^n\);
