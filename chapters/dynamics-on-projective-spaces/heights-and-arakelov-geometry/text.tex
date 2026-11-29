@@ -117,7 +117,7 @@ Let us list some basic properties of the intersection number of adelic line bund
 		\item The intersection of nef line bundles are nonnegative \Yang{}
 		\item For a finite extension $E/K$, put $X_E = X\times_K E$ and let $Z_E$ be the flat pullback of $Z$.
 		      Then
-		      \[ (\bar L_{0,E}\cdots\bar L_{r,E}\cdot Z_E)_E = \latexaddedmath{[E:K]}(\bar L_0\cdots\bar L_r\cdot Z)_K. \]
+		      \[ (\bar L_{0,E}\cdots\bar L_{r,E}\cdot Z_E)_E = [E:K](\bar L_0\cdots\bar L_r\cdot Z)_K. \]
 		\item For a morphism $g:Y \to X$ of projective $K$-varieties and $W \in Z_r(Y)$,
 		      \[ (g^*\bar L_0\cdots g^*\bar L_r\cdot W) = (\bar L_0\cdots\bar L_r\cdot g_*W). \]
 	\end{enumerate}
@@ -157,14 +157,39 @@ As classic case, we can define the volume of adelic line bunle.
 	The \emph{arithmetic volume} is
 	\[ \widehat{\vol}(\bar L) \coloneqq \limsup_{m \to \infty}\frac{\widehat h^0(X,m\bar L)}{m^{d+1}/(d+1)!}. \]
 	The bundle is \emph{arithmetically big} if $\widehat{\vol}(\bar L) > 0$.
-	\Yang{}
 \end{definition}
+
+\begin{remark}\label{rmk:on-the-condition-sup-leq-1}
+	Recall that the \Yang{}
+	...
+\end{remark}
 
 \Yang{}
 
 \begin{proposition}\label{prop:basic-properties-of-arithmetic-volume}
-
-\textcolor{purple}{\latexdeleted{To Ai: add arithmetic--geometric compare of volumes, nonnegative of intersections, and other basic propertis of a-volume}}
+		Let $X/K$ be a projective variety of dimension $d$ and $\overline{L}$ an adelic line bundle on $X$.
+		\begin{enumerate}[nosep]
+			\item The set $\widehat{H}^0(X, \overline{L})$ is a finite set containing the zero section (rather than a $K$-vector space).
+			\item \emph{Existence of the limit, homogeneity, and base change.}
+			      The $\limsup$ in \cref{def:arithmetic-volume-of-adelic-line-bundle} is a limit in $[0, \infty)$.
+			      For every integer $k \geq 1$, $\widehat{\vol}(k\overline{L}) = k^{d+1} \widehat{\vol}(\overline{L})$, which extends $\widehat{\vol}$ to adelic $\bbQ$-line bundles.
+			      For a finite extension $E/K$, $\widehat{\vol}(\overline{L}_E) = [E : K] \widehat{\vol}(\overline{L})$.
+			\item \emph{Monotonicity and continuity in metrics.}
+			      If $\|\cdot\|'_v \leq \|\cdot\|_v$ for all $v \in M_K$, then $\widehat{\vol}(\overline{L}') \geq \widehat{\vol}(\overline{L})$.
+			      More generally, if $\overline{L}' = (L, (\|\cdot\|'_v))$ satisfies $\|\cdot\|'_v = e^{-\varphi_v} \|\cdot\|_v$ (with $\varphi_v = 0$ for almost all $v$), then
+			      \[ \left| \widehat{\vol}(\overline{L}') - \widehat{\vol}(\overline{L}) \right| \leq (d+1) [K : \bbQ] \vol(L) \sum_{v \in M_K} \epsilon_v \sup_{X_v^\an} |\varphi_v|. \]
+			\item \emph{Arithmetic--geometric comparison of volumes.}
+			      Recall the geometric volume $\vol(L) \coloneqq \lim_{m \to \infty} \frac{h^0(X, mL)}{m^d / d!}$.
+			      Whereas $\vol(L)$ governs the order-$d$ growth of $\dim_K H^0(X, mL)$, $\widehat{\vol}(\overline{L})$ governs the order-$(d+1)$ growth of $\log \# \widehat{H}^0(X, m\overline{L})$, reflecting the arithmetic dimension over $\Spec \calO_K$.
+			      In particular, $\widehat{\vol}(\overline{L}) > 0 \implies \vol(L) > 0$ (arithmetically big implies geometrically big).
+			      The converse fails in general (e.g.\ $\overline{\calO(1)}_{\max}$ on $\bbP^d_K$ has $\vol(\calO(1)) = 1$ but $\widehat{\vol}(\overline{\calO(1)}_{\max}) = 0$),
+			      though any geometrically big $L$ becomes arithmetically big after scaling $\|\cdot\|_v$ at an infinite place by $e^{-c}$ for $c \gg 0$.
+			\item \emph{Nonnegativity of intersections with nef bundles.}
+			      If $\overline{L}$ is integrable and arithmetically big (more generally, if $\widehat{H}^0(X, m\overline{L}) \neq \{0\}$ for some $m \geq 1$, or $\overline{L}$ is arithmetically pseudo-effective) and $\overline{N}_1, \dots, \overline{N}_d$ are nef adelic line bundles on $X$, then
+			      \[ \overline{L} \cdot \overline{N}_1 \cdots \overline{N}_d \geq 0. \]
+			      Indeed, a nonzero $s \in \widehat{H}^0(X, m\overline{L})$ has effective divisor and $-\log \|s\|_v \geq 0$ everywhere, so every term in $(m\overline{L}) \cdot \overline{N}_1 \cdots \overline{N}_d$ is nonnegative.
+		\end{enumerate}
+		See \cite[\S\S 5.1--5.2]{Yuan-Zhang-2026-AdelicLineBundles}.
 	\begin{latexmathchange}
 		Let $X/K$ be a projective variety of dimension $d$ and $\overline{L}$ an adelic line bundle on $X$.
 		\begin{enumerate}[nosep]
@@ -253,10 +278,6 @@ As classic case, we can define the volume of adelic line bunle.
 
 We $Z = x$ is a closed point, the height coincide with the usual height.
 \Yang{}
-
-
-
-
 
 
 \begin{definition}\label{def:height-of-an-algebraic-point}
@@ -644,316 +665,6 @@ See \cite[Theorem~5.4.3]{Yuan-Zhang-2026-AdelicLineBundles}.
 
 
 
-
-
-
-
-
-
-
-
-
-
-% \subsection{Adelic line bundle and arithmetic intersection}\label{subsec:adelic-line-bundle-and-positivity}
-
-% On this subsection, fix a number field $K$.
-
-% \begin{definition}\label{def:adelic-line-bundle-projective-case}
-% 	Let $X$ be a projective variety over $K$.
-% 	An \emph{adelic metric} on $X$ is a collection
-
-% 	An \emph{adelic line bundle} on $X$ is a pair
-% 	\[ \bar L = (L,(\|\cdot\|_v)_{v \in M_K}) \]
-% 	with continuous $v$-adic metrics, such that there is an nonempty open subset $U \subset \Spec \calO_K$ and an integral model $(\calX,\calM,m)/U$ of $(X,L)$ such that for all $v \in U$, $\|\cdot\|_v = \|\cdot\|_{(\calX|_{\calO_v},\calM|_{\calO_v},m)}$ is the model metric induced by the pullback of $(\calX,\calL)$.
-% 	Their isometry classes form $\aPic(X)$ under the local operators.
-
-% 	If we can take $U = \Spec \calO_K$ and $\|\cdot\|_v$ being $\cinf$ for $v \in M_K^\infty$, then we say that $\overline{L} \eqqcolon \overline{\calL} = (\calX,\calM,m; (\|\cdot\|_v)_{v \in M_K^\infty})$ is a \emph{$\cinf$--model metric line bundle}.
-% \end{definition}
-% A morphism $g:Y \to X$ gives a pullback $g^*:\aPic(X) \to \aPic(Y)$.
-
-% \begin{construction}\label{constr:topology-on-the-adelic-metrics-on-a-line-bundle}
-% 	Let $X/K$ be a projective variety and $L$ a line bundle on $X$.
-% 	In the adelic case, all adelic metric on $L$ also consists of a topological space.
-% 	First note that any two adelic metric on $L$ only differen on finitely many place: pullback them to the same model $\calX/U$, since $\calL_1|_X \cong \calL_2|_X$, after thrinking $U$, we have $\calL_1|_U \cong \calL_1|_U$.
-
-% 	Fix a metric $\|\cdot\|$ on $L$.
-% 	For any nonempty open subset $U \subset \Spec \calO_K$,
-% 	\[ E_U \coloneqq \left\{ \|\cdot\|' \text{ adelic metric on } L  \;\middle|\; \|\cdot\|'_v = \|\cdot\|_v, \forall v \in U \right\}. \]
-% 	The space $E_U$ is a complete metric space (in fact a banach space with $\|\cdot\|$ as origin) with distance
-% 	\[  \dist_U(\|\cdot\|',\|\cdot\|'') \coloneqq \sum_{v \in M_K \setminus U}\max_{x \in X^\an_v} \left| \log \frac{\|s(x)\|_v'}{\|s(x)\|_v''} \right|. \]
-% 	For every $V \subset U$, we have continuous inclusion $E_U \subset E_V$.
-% 	Hence we have the inductive limit of sets:
-% 	\[ \{\text{ adelic metrics on } L\} = \dirlim_{U \subset \Spec \calO_K} E_U \]
-% 	On the set of adelic metrics on $L$, we equip it with the inductive limit topology.
-% 	That is, $\|\cdot\|_n \to \|\cdot\|_0$ iff there exists $U$ such that $\|\cdot\|_n \in E_U$ for all $n$ and $\|\cdot\|_n \to \|\cdot\|_0$ in $E_U$.
-% 	Easily see that the topology is independent of choice of $\|\cdot\|$.
-% \end{construction}
-
-
-
-% \Yang{}
-
-% View $M_K$ as a ``curve'', \Yang{}
-
-% \begin{definition}\label{def:positivity-of-adelic-line-bundles}
-% 	An adelic line bundle is \emph{semipositive}, or \emph{relatively nef}, if all its local metrics are semipositive.
-% 	It is \emph{nef} if it is semipositive and $h_{\bar L}(x) \geq 0$ for every $x \in X(\bar K)$.
-% 	It is \emph{integrable} if $\bar L \cong \bar A \otimes \bar B^\vee$ for two nef adelic $\bbQ$-line bundles $\bar A,\bar B$.
-% 	We denote the group of integrable adelic line bundles by $\aPic(X)_{\mathrm{int}}$.
-% 	\Yang{to add positive of metric in archimedean place}
-% \end{definition}
-
-% Tensor products, positive rational powers, and pullbacks preserve semipositivity and nefness.
-
-% \begin{construction}\label{constr:intersection-number-of-adelic-line-bundles}
-% 	Let $X$ be a projective variety over $K$.
-% 	We will try to construction the intersection number of $\cinf$--model adelic line bundles on $X$.
-
-% 	We begin from hermitian line bundles.
-% 	Let $\overline{\calL}_0,\cdots,\overline{\calL}_d$ be hermitian lines on an integral model $\calX/\calO_K$.
-% 	Choose a nonzero rational section $l_d$ of $\overline{\calL}_d$ and write $\divisor l_d = \sum a_i \calH_i + \sum b_i V_j$ with $\calH_i,V_j$ prime divisors on $\calX$ and $\calH_i$ (resp. $V_j$) is horizontal (resp. vertical) over $\Spec \calO_K$.
-% 	Set $p(V_j)$ be the characteristic of $V_j$, i.e., the image of $V_j$ under $\calX \to \Spec \bbZ$ is $(p)$.
-% 	we inductively define
-% 	\begin{align*}
-% 		  & \overline{\calL}_0 \cdots \overline{\calL}_d                                                                                                                    \\
-% 		= & \sum a_i \cdot \overline{\calL}_0|_{\calH_i} \cdots \overline{\calL}_{d-1}|_{\calH_i} + \sum b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log p(V_j) \\
-% 		  & - \sum_{v \in M_K^\infty} \latexaddedmath{[K_v:\bbR]}\int_{\calX(\bbC_v)} \log \|l_d\|_v \cdot c_1(\overline{\calL}_0)\cdots c_1(\overline{\calL}_{d-1}).
-% 	\end{align*}
-% 	The first item is defined inductively.
-% 	The second item is the classical intersection number (over the prime field $\bbF_p$) with weight $\log p$ by its characteristic.
-% 	The last item compute the contribution of archimedean places.
-% 	\begin{latexmathchange}
-% 		The sum is over places; $[K_v:\bbR] = 1$ or $2$ accounts for real embeddings or conjugate pairs.
-% 	\end{latexmathchange}
-% 	Here $\calX(\bbC_v)$ means the points $\Spec \bbC \to \calX \to \Spec \calO_K$ such that $K \to \bbC$ coincides with $v:K \to \bbC$.
-% 	\latexdeleted{When $\dim x = 0$, the first item disappear and the formula coincides with the height.}
-% 	\begin{latexmathchange}
-% 		For $X = \Spec E$, this unnormalized degree is $[E:\bbQ]h_{\bar L}(x)$. Normalized heights divide by the absolute field degree.
-% 	\end{latexmathchange}
-% 	\Yang{}
-
-% 	The intersection pairing is multilinear and symmetric \Yang{ref}.
-% 	To extend the definition to general adelic line bundle, we may expect some continuity.
-% 	However, this fails in general.
-% 	But it is continuous for semipositive ($\cinf$--model) adelic line bundles \Yang{ref}.
-% 	Hence we can define the intersection pairing for all integrable adelic line bundle by continuation and Linearity.
-
-% 	More generally, let $Z\subset X$ be a subvariety of dimension $r$, we can define
-% 	\[ \overline{L}_0 \cdots \overline{L}_r \cdot [Z] \coloneqq \overline{L}_0|_Z \cdots \overline{L}_r|_Z. \]
-% 	This extends to $Z_r(X)$ by linearity.
-% 	Final, we can define the height for a subvariety $Z$ with respect to $\overline{L}=(L,\|\cdot\|)$ by
-% 	\[ \latexdeletedmath{h_{\bar L}(Z) \coloneqq \frac{(\bar L)^{r+1}\cdot[Y]}{(r+1)(L)^r\cdot [Y]}.} \]
-% 	\begin{latexmathchange}
-% 		For $\deg_L(Z) = (L^r\cdot[Z]) > 0$, use the normalized height
-% 		\[ h_{\bar L}(Z) \coloneqq \frac{(\bar L)^{r+1}\cdot[Z]}{(r+1)[K:\bbQ]\deg_L(Z)}. \]
-% 		In dimension zero, $(\bar L\cdot[P]) = [K(P):\bbQ]h_{\bar L}(x)$ and $\deg_L(P) = [K(P):K]$, so this agrees with the point height.
-% 	\end{latexmathchange}
-% 	When $z$ is a point, this coincides with usual height.\Yang{}
-% \end{construction}
-
-% Let us list some basic properties of the intersection number of adelic line bundles.
-
-% \begin{proposition}\label{prop:fundamental-properties-of-arithmetic-intersection}
-% 	\latexdeleted{The}
-% 	\begin{latexmathchange}
-% 		Let $X/K$ be projective, $Z \in Z_r(X)$, and $\bar L_0,\ldots,\bar L_r$ integrable adelic $\bbQ$-line bundles.
-% 		All intersections below are unnormalized.
-% 	\end{latexmathchange}
-% 	\begin{enumerate}
-% 		\item The intersection pairing $\aPic(X)_{int}^{d+1} \to \bbR$ is multilinear and symmetric.
-% 		\item For a finite extension $E/K$, put $X_E = X\times_K E$ and let $Z_E$ be the flat pullback of $Z$.
-% 		      Then
-% 		      \[ (\bar L_{0,E}\cdots\bar L_{r,E}\cdot Z_E)_E = (\bar L_0\cdots\bar L_r\cdot Z)_K. \]
-% 		\item For a morphism $g:Y \to X$ of projective $K$-varieties and $W \in Z_r(Y)$,
-% 		      \[ (g^*\bar L_0\cdots g^*\bar L_r\cdot W) = (\bar L_0\cdots\bar L_r\cdot g_*W). \]
-% 		      See \cite[Proposition~4.1.2 and Lemma~4.6.1(3)]{Yuan-Zhang-2026-AdelicLineBundles}.
-% 		\item
-% 		      Let $\bar L_0'$ be integrable, with the same underlying bundle as $\bar L_0$ and the same metrics outside $v$.
-% 		      If $\|\cdot\|_v' = e^{-\varphi}\|\cdot\|_v$, then
-% 		      \begin{align*}
-% 			       & (\bar L_0'\bar L_1\cdots\bar L_r\cdot Z)-(\bar L_0\bar L_1\cdots\bar L_r\cdot Z)                    \\
-% 			       & \qquad = [K:\bbQ]\epsilon_v\int_{Z_{\bar v}^\an}\varphi\,c_1(\bar L_{1,v})\cdots c_1(\bar L_{r,v}).
-% 		      \end{align*}
-% 		      Here the metrics and $\varphi$ are pulled back to $\bbC_v$, and the integral is linear in $Z$.
-% 		      See \cite[\S 4.2.2, Theorem~4.6.2 and \S A.6.2]{Yuan-Zhang-2026-AdelicLineBundles}.
-% 	\end{enumerate}
-
-% 	\Yang{}
-% \end{proposition}
-
-% % \begin{theorem}\label{thm:}
-% % 	For integrable adelic $\bbQ$-line bundles, the arithmetic intersection has the following properties.
-% % 	\begin{enumerate}
-% % 		\item It is symmetric and multilinear in the line bundles and additive in the cycle.
-% % 		      It is continuous for uniform convergence of semipositive metrics with fixed underlying bundles and fixed metrics outside a finite set of places.
-% % 		\item If $g:Y \to X$ is a morphism of projective varieties and $W \subset Y$ is an integral $r$-dimensional subvariety, the projection formula is
-% % 		      \[ I_K(g^*\bar L_0,\ldots,g^*\bar L_r;W) = I_K(\bar L_0,\ldots,\bar L_r;g_*[W]). \]
-% % 		      Here $g_*[W] = [K(W):K(g(W))][g(W)]$ when $\dim g(W) = r$, and is zero otherwise.
-% % 		\item For a finite extension $E/K$, with base-changed cycles interpreted additively,
-% % 		      \[ I_E(\bar L_{0,E},\ldots,\bar L_{r,E};Z_E) = [E:K]I_K(\bar L_0,\ldots,\bar L_r;Z). \]
-% % 		      Thus normalized heights are unchanged by base extension.
-% % 		\item Let $r = \dim X = d$, and change only the metric of $\bar L_0$ at $v$ by $\|\cdot\|_v' = e^{-\varphi}\|\cdot\|_v$, with the changed bundle integrable.
-% % 		      Then
-% % 		      \[ I_K(\bar L_0',\bar L_1,\ldots,\bar L_d;X)-I_K(\bar L_0,\bar L_1,\ldots,\bar L_d;X) = [K:\bbQ]\epsilon_v\int_{X_{\bar v}^\an}\varphi\,c_1(\bar L_{1,v})\cdots c_1(\bar L_{d,v}). \]
-% % 		\item If all the bundles are nef, their intersection on an effective cycle is nonnegative.
-% % 	\end{enumerate}
-% % 	See \cite[\S\S 4.1--4.4 and Appendix~A.5.3]{Yuan-Zhang-2026-AdelicLineBundles}.
-% % 	\Yang{}
-% % \end{theorem}
-% % \begin{proof}
-% % 	\leavevmode\par
-% % 	\begin{latexmathchange}
-% % 		For model metrics these are the symmetry, multilinearity, projection formula, metric-change formula, and positivity of arithmetic intersection.
-% % 		When the other bundles are semipositive, the metric-change formula bounds a variation by the uniform norm of the metric change times the relevant geometric degree.
-% % 		It therefore gives continuity and permits passage to the defining limits of nef adelic bundles.
-% % 		Expanding differences of nef bundles gives the integrable case; base change follows either on models or from the local-degree formula for the metrized Deligne pairing.
-% % 	\end{latexmathchange}
-% % \end{proof}
-
-
-% As classic case, we can define the volume of adelic line bunle.
-
-% \begin{definition}\label{def:arithmetic-volume-of-adelic-line-bundle}
-% 	Let $X/K$ be projective of dimension $d$ and $\bar L$ an adelic line bundle.
-% 	The set of \emph{small sections} and its logarithmic cardinality are
-% 	\[ \widehat H^0(X,m\bar L) \coloneqq \{s \in H^0(X,L^{\otimes m}):\|s\|_{v,\sup} \leq 1\text{ for every }v\}, \qquad \widehat h^0(X,m\bar L) \coloneqq \log\#\widehat H^0(X,m\bar L). \]
-% 	The \emph{arithmetic volume} is
-% 	\[ \widehat{\vol}(\bar L) \coloneqq \limsup_{m \to \infty}\frac{\widehat h^0(X,m\bar L)}{m^{d+1}/(d+1)!}. \]
-% 	The bundle is \emph{arithmetically big} if $\widehat{\vol}(\bar L) > 0$.
-% 	\Yang{}
-% \end{definition}
-
-% \Yang{}
-
-% This is a finite set containing the zero section, rather than a $K$-vector space.
-
-% For $\bbQ$-line bundles, clear denominators and use homogeneity of degree $d+1$.
-% This is stronger than bigness of the underlying $L$, which concerns growth of $\dim_K H^0(X,mL)$ in degree $d$.
-% Our volume has no factor $1/[K:\bbQ]$.
-% For a nef $\bar L$, the arithmetic Hilbert--Samuel formula gives
-% \[ \widehat{\vol}(\bar L) = \latexdeletedmath{I_K(\bar L,\ldots,\bar L;X)}\latexaddedmath{(\bar L)^{d+1}\cdot[X]}. \]
-% See \cite[\S\S 5.1--5.2, especially Theorem~5.2.2]{Yuan-Zhang-2026-AdelicLineBundles}.
-
-% \Yang{}
-
-% \begin{theorem}\label{thm:arithmetic-hilbert-samuel-siu-inequality}
-% 	Let $X/K$ be projective of dimension $d$, \latexdeleted{and let}
-% 	\begin{enumerate}
-% 		\item (Arithmetic Hilbert--Samuel formula). If $\bar L$ is nef, then
-% 		      \[ \widehat h^0(X,m\bar L) = \frac{(\bar L)^{d+1}\cdot[X]}{(d+1)!}m^{d+1}+o(m^{d+1}), \]
-% 		      and hence $\widehat{\vol}(\bar L) = (\bar L)^{d+1}\cdot[X]$.
-% 		\item (Arithmetic Siu inequality). If $\bar L,\bar M$ are nef, then
-% 		      \[ \widehat{\vol}(\bar L-\bar M) \geq (\bar L)^{d+1}\cdot[X]-(d+1)(\bar L)^d\bar M\cdot[X]. \]
-% 		      In particular, a positive right-hand side implies that $\bar L-\bar M$ is arithmetically big.
-% 	\end{enumerate}
-% 	\Yang{}
-% \end{theorem}
-% \begin{proof}[References for proof]
-% 	\leavevmode\par
-% 	\Yang{}
-% 	\begin{latexmathchange}
-% 		These are \cite[Theorem~5.2.2(1)--(2)]{Yuan-Zhang-2026-AdelicLineBundles}, together with existence of the volume limit in Theorem~5.2.1.
-% 		For hermitian model bundles they are the arithmetic Hilbert--Samuel and arithmetic bigness theorems.
-% 		Nef approximation and continuity of volume and intersection give the adelic statements; see also \S 5.2 there.
-% 		The degree in that reference is the arithmetic dimension, hence our coefficient $d+1$.
-% 	\end{latexmathchange}
-% \end{proof}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-% \subsection{Canonical heights}\label{subsec:canonical-height}
-
-% On this subsection, let us turn to the dynamics.
-
-% \begin{lemma}\label{lem:existence-of-canonical-adelic-line-bundle}
-% 	Let $X/K$ be a projective variety and $f: X \to X$ a $q$-polarized endomorphism.
-% 	Fix a polarization $f^*L \cong L^{\otimes q}$.
-% 	Then there exists a unique nef adelic line bundle structure $\bar{L}$ on $L$ such that $f^*\bar{L} \cong \bar{L}^{\otimes q}$.
-% \end{lemma}
-% \begin{proof}
-% 	Choose any positive adelic metric $\bar L_0$ on $L$.
-% 	We can choose an open subset $U \subset \Spec \calO_K$ such that $f$ and the isomorphism $f^*L \cong L^{\otimes q}$ extend to $U$.
-% 	Define $\bar L_n \coloneqq q^{-n}(f^n)^*\bar L_0$ on $L$.
-% 	For $v \in U$, the equation follows by the isomorphism.
-% 	Hence we only need to check every $v \notin U$.
-
-% 	Fix $v \notin U$.
-% 	We have
-% 	\[ \|s(x)\|_n = \|s\circ f^n(x)\|_0^{1/q^n}, \qquad \sup_{x\in X^\an} \left| \log \frac{\|s(f(x))\|_0^{1/q}}{\|s(x)\|_0} \right| \leq C. \]
-% 	Here we view that $s\circ f^n = (f^n)^*s$ as a section of $L^{\otimes q^n}$ by the isomorphism $(f^n)^*L \cong L^{\otimes q^n}$.
-% 	And then
-% 	\[ \dist_v(\bar L_{n+1},\bar L_n) = \frac{1}{q^n} \sup_{y=f^n(x),x\in X^\an} \left| \log \frac{\|s(f(y))\|_0^{1/q}}{\|s(y)\|_0} \right| \leq \frac{C}{q^n}. \]
-% 	Hence $\{\bar L_{n}\}_n$ is a Cauchy sequence and hence converges.
-
-% 	By the definition of nef adelic metric, the results metric is nef.
-% 	Take limit on the equation $q \bar L_{n+1} \cong f^* \bar L_n$ (note that $f^*$ is continuous), we get $f^*\bar{L} \cong \bar{L}^{\otimes q}$.
-
-% 	For the uniqueness, choose any other metric $\bar L' = \|\cdots\|'$ on $L$ with $f^*\bar{L'} \cong \bar{L'}^{\otimes q}$.
-% 	Fix a place $v \in M_K$.
-% 	We have
-% 	\[ \dist_v(\bar L',\bar L_n) = \dist_v(q^{-n}(f^n)^*\bar L',\bar L_n) = \frac{1}{q^n} \sup_{y=f^n(x),x\in X^\an} \left| \log \frac{\|s(y)\|'}{\|s(y)\|_0} \right| \leq \frac{C}{q^n} \to 0. \]
-% 	Take limit we get $\bar L = \lim_{n \to \infty} \bar L_n = \bar L'$.
-% \end{proof}
-
-% \begin{definition}\label{def:canonical-height}
-% 	Let $X/K$ be a projective variety, $f: X \to X$ a $q$-polarized endomorphism with a $\bar L$ canonical adelic line bundle.
-% 	The \emph{canonical height} of $f$ is defined as the point height $\widehat h_{f,L} \coloneqq h_{\bar L_f}$.
-% \end{definition}
-
-% \begin{proposition}\label{prop:canonical-height-properties}
-% 	Let $f:X \to X$ be a $q$-polarized dynamics over $K$ with canonical adelic line bundle $\bar L_f$.
-% 	\begin{enumerate}
-% 		\item The canonical height is nonnegative, and $\forall x \in X(\overline{K})$,
-% 		      \[ \widehat h_{f,L}(x) = 0 \quad\Longleftrightarrow\quad x\text{ is preperiodic}. \]
-% 		\item For any Weil height $h_L$ associated to $L$, one has
-% 		      \[ \widehat h_{f,L}(x) = \lim_{n \to \infty}q^{-n}h_L(f^n(x)), \qquad \widehat h_{f,L} = h_L+O(1). \]
-% 		\item For $X = \bbP^d$, $L = \calO(1)$, and an infinite place $v$, $c_1(\bar L_{f,v}) = T_f$.
-% 	\end{enumerate}
-% \end{proposition}
-% \begin{proof}
-% 	The (a) is by the formula $\widehat h(f(x)) = q \widehat h(x)$ and the Northcott property.
-% 	Note that all $f^n(x)$ are defined over $\rkk(x)$.
-
-% 	Since $q^{-1}h_L(f(x)) - h_L(x)$ is bounded on $X(\overline{K})$, we have
-% 	\[ \left| \frac{h_L(f^{n+1}(x))}{q^{n+1}} - \frac{h_L(f^{n}(x))}{q^{n}} \right| \leq \frac{C}{q^n}. \]
-% 	Hence the sequence is pointwise Cauchy and then pointwise convergence.
-% 	By \Yang{}, $\widehat h$ is also a Weil height associated to $L$, hence they have bounded difference.
-
-% 	For (c), take $S = c_1(\bar L_{f,v})$.
-% 	It has locally continuous potential $-\log \|s\|_v$.
-% 	Hence by \Yang{}, $q^{-n}(f^n)^*S = S$ converges to $T_f$.
-% \end{proof}
 
 
 
