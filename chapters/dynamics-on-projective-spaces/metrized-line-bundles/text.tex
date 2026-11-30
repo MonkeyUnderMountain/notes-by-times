@@ -62,22 +62,50 @@ We fix some notation that will be frequently used.
 	Let $K$ be a number field, $M_K$ its set of places, and $M_K^f$, $M_K^\infty$ its subsets of finite and infinite places.
 	Write $K_v$ for the completion at $v$ and $\bbC_v$ for the completion of an algebraic closure of $K_v$; at an infinite place this means $\bbC$.
 
-	For $v \mid p$, normalize $|\cdot|_v$ to extend the usual absolute value on $\bbQ_p$, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
-	Set $\epsilon_v \coloneqq [K_v:\bbQ_p]/[K:\bbQ]$ for $v \mid p$ and $p \in M_\bbQ$.
+	For $v \mid p$, normalize $|\cdot|_v$ to \textbf{extend the usual absolute value on $\bbQ_p$}, with $|p|_p = p^{-1}$ at finite places and $\bbQ_\infty = \bbR$.
+	Set 
+	\[ \epsilon_v \coloneqq \frac{[K_v:\bbQ_p]}{[K:\bbQ]}, \qquad \forall v \in M_K, \  v \mid p, \ p \in M_\bbQ. \]
 	Thus $\epsilon_v = 1/[K:\bbQ]$ at a real place and $\epsilon_v = 2/[K:\bbQ]$ at a complex place, using the usual complex modulus.
+
+	If $X$ is a variety over $K$ and \latexgrammar{we} fix an isometric embedding $\sigma: K \to K_v \to \bbC_v$, write $X_{\latexdeletedmath{v,\sigma}\latexaddedmath{v}}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}\latexaddedmath{,\sigma}}^\an \coloneqq (X_{\bbC_v})^\an$.
+	\latexdeleted{we}\latexgrammar{We} will omit \latexdeleted{the} $\sigma$ if \latexdeleted{noneed to emphasis}\latexgrammar{there is no need to emphasize it}.
+	Also let $X(\bbC_v)$ be the set of points $\Spec \bbC_v \to X \to \Spec K$ such that the induced map $K \to \bbC_v$ is an extension of valued fields ($K$ has valuation $v$).
+	In particular, \textbf{$X(\bbC_v)$ is a disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$}, here the base change is for a fixed embedding $K \to \bbC_v$.
+	And we set $X(\bbC_v)^\an$ to be the disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bar{v}}^\an$.
+	Strictly, 
+	\[ X(\bbC_v) = \bigsqcup_{\sigma:K=(K,v) \to \bbC_v} X_{\sigma}(\bbC_v), \qquad X\latexdeletedmath{^\an(\bbC_v)}\latexaddedmath{(\bbC_v)^\an} = \bigsqcup_{\sigma:(K,v) \to \bbC_v} X_{\latexdeletedmath{v}\latexaddedmath{\bar{v}},\sigma}^\an. \]
+	Here $\sigma:K=(K,v) \to \bbC_v$ \latexdeleted{means}\latexgrammar{runs} over the $[K_v:\bbQ_p]$ isometric embeddings $\sigma \colon K \hookrightarrow \bbC_v$ inducing $v$; each $X_{\sigma}(\bbC_v)$ is identified with $X_{\bbC_v}(\bbC_v)$ via $\Aut_{\mathrm{cont}}(\bbC_v/\bbQ_p)$.
+	\begin{latexmathchange}
+		Under our absolute normalization over $\bbQ$, since $[K_v : \bbQ_p] = [K : \bbQ]\,\epsilon_v$, normalizing an integral over $X(\bbC_v)^\an$ by $\frac{1}{[K : \bbQ]}$ equals integrating over $X_{\bar{v}}^\an$ with weight $\epsilon_v$:
+		\[ \frac{1}{[K : \bbQ]} \int_{X(\bbC_v)^\an} = \epsilon_v \int_{X_{\bar{v}}^\an}. \]
+	\end{latexmathchange}
+	 \Yang{}
+\end{notation}
+
+\begin{proposition}\label{prop:local-formula-and-product-formula}
 	For any extension $L/K$ of number fields,
 	\[ \sum_{v | w} \epsilon_v \log |a|_v = \frac{1}{[L:K]} \cdot \epsilon_w \log |\Nm_{L/K}(a)|_w, \qquad \forall a \in L^*, w \in M_K. \]
 	In particular, if $a \in K^*$, then
 	\[ \sum_{v | w} \epsilon_v \log |a|_v = \epsilon_w \log |a|_w. \]
 	And we have the product formula
 	\[ \sum_{v \in M_K} \epsilon_v \log |a|_v = 0, \qquad \forall a \in K^*. \]
+	\Yang{}
+\end{proposition}
+\begin{proof}
+	\Yang{}
+\end{proof}
 
-	If $X$ is a variety over $K$, write $X_{v}^\an \coloneqq (X_{K_v})^\an$ for its Berkovich analytification and $X_{\bar{v}}^\an \coloneqq (X_{\bbC_v})^\an$.
-	Also let $X(\bbC_v)$ be the set of points $\Spec \bbC_v \to X \to \Spec K$ such that the induced map $K \to \bbC_v$ is an extension of valued fields ($K$ has valuation $v$).
-	In particular, \textbf{$X(\bbC_v)$ is a disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bbC_v}(\bbC_v)$}, here the base change is for a fixed embedding $K \to \bbC_v$.
-	And we set $X(\bbC_v)^\an$ to be the disjoint union of $[K_v:\bbQ_p]$ copies of $X_{\bar{v}}^\an$.
-	Strictly, $X(\bbC_v) = \bigsqcup_{\sigma} X_{\sigma}(\bbC_v)$ over the $[K_v:\bbQ_p]$ isometric embeddings $\sigma \colon K \hookrightarrow \bbC_v$ inducing $v$; each $X_{\sigma}(\bbC_v)$ is identified with $X_{\bbC_v}(\bbC_v)$ via $\Aut_{\mathrm{cont}}(\bbC_v/\bbQ_p)$.
-\end{notation}
+\begin{remark}\label{rmk:compare-with-notation-on-YG}
+	Note that we use the absolute notion, that is, everything is over $\bbQ$ and invariant under base field change.
+	\latexdeleted{Our normalization of norms and}
+	Our $\epsilon_v$ \latexgrammar{is} also different \latexdeleted{with}\latexgrammar{from} \cite{Yuan-Guo-2025-FirstCourseArakelov}.
+	\begin{latexmathchange}
+		In \cite{Yuan-Guo-2025-FirstCourseArakelov,Yuan-Zhang-2026-AdelicLineBundles}, global invariants (arithmetic degree, intersection numbers, and arithmetic volume) are defined over $\Spec \calO_K$ without dividing by $[K : \bbQ]$, so they multiply by $[E : K]$ under a finite base-field extension $E/K$, and the local weight at $v \mid p$ is $n_v = [K_v : \bbQ_p] = [K : \bbQ]\,\epsilon_v$.
+		In our notes, $|\cdot|_v$ extends the usual absolute value $|\cdot|_p$ on $\bbQ_p$, the local weight is $\epsilon_v = [K_v : \bbQ_p]/[K : \bbQ]$, and global invariants are normalized by $\frac{1}{[K : \bbQ]}$ so that they are independent of the base field $K$.
+	\end{latexmathchange}
+
+	\Yang{}
+\end{remark}
 
 \begin{notation}[Integral models]\label{not:integral-model-over-global-or-na-local-field}
 	Let $\kk$ be a non-archimedean complete field of characteristic zero with nontrivial valuation or a number field, $\calO_\kk$ its ring of integers, $X$ a (geometrically) integral projective variety over $\kk$, $d = \dim X \geq 1$, and $L$ a line bundle on $X$.
@@ -1039,12 +1067,15 @@ The requirement that almost all metrics are induced by the same family gives the
 	Given $\overline{L} \in \aPic(\Spec E)$, we can define a desired degree
 	\[
 		\begin{aligned}
-			  & \adeg(\overline{L}) \coloneqq \adeg(\overline{L})_K \coloneqq \frac{1}{[E:K]} \sum_{w \in M_E} - [E_w:\bbQ_p] \log \|s\|_w \\
-			= & [K:\bbQ] \adeg(\overline{L})_\bbQ = [K:\bbQ]\sum_{w \in M_E} \epsilon_w (-\log \|s\|_w),
+			  & \adeg(\overline{L}) \coloneqq \latexdeletedmath{\adeg(\overline{L})_K \coloneqq} \frac{1}{[E:\latexdeletedmath{K}\latexaddedmath{\bbQ}]} \sum_{w \in M_E} - [E_w:\bbQ_p] \log \|s\|_w \\
+			= & \latexdeletedmath{[K:\bbQ] \adeg(\overline{L})_\bbQ = [K:\bbQ]}\sum_{w \in M_E} \epsilon_w (-\log \|s\|_w),
 		\end{aligned}
 		\qquad s \in L^\times.
 	\]
-	By the product formula in \cref{not:place-on-number-fields}, this degree is independent of the choice of nonzero $s \in L$ and defines a homomorphism $\aPic(\Spec E) \to \bbR$.
+	By the product formula in \latexdeleted{\mbox{\cref{not:place-on-number-fields}}}\latexmath{\cref{prop:local-formula-and-product-formula}}, this degree is independent of the choice of nonzero $s \in L$ and defines a homomorphism $\aPic(\Spec E) \to \bbR$.
+	\begin{latexmathchange}
+		By \cref{prop:local-formula-and-product-formula}, $\adeg(\overline{L})$ is invariant under pulling back to any finite extension $F/E$.
+	\end{latexmathchange}
 \end{example}
 
 \begin{construction}\label{constr:topology-on-the-adelic-metrics-on-a-line-bundle}
