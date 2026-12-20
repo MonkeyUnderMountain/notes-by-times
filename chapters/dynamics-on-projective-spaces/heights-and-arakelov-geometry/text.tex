@@ -6,6 +6,97 @@ The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov,Yuan-Zhang-2026-
 In this section, $K$ is a number field unless otherwise specified.
 And our notion is normalized over $\bbQ$(absolute), i.e., all intersections, arithmetic volumes, and heights are invariant under finite base-field extensions $E/K$.
 
+Before the content, let us review the objects in algebraic geometry, complex geometry, NA geometry and Arakelov geometry (\Cref{tab:comparison-four-geometries}).
+
+\begin{sidewaystable}[p]
+	% Open just this float upright in the PDF produced by XeLaTeX.
+	\special{pdf: put @thispage <</Rotate 90>>}
+	\centering
+	\linespread{1.05}\small
+	\caption{Line bundles and metrics in four geometries.}
+	\label{tab:comparison-four-geometries}
+	\medskip
+	\renewcommand{\arraystretch}{1.1}
+	\renewcommand{\tabularxcolumn}[1]{m{#1}}
+	\setlength{\tabcolsep}{4pt}
+	\newcommand{\geometryhead}[1]{\textcolor{nfmCoverInk}{\textbf{#1}}}
+	\newcommand{\comparisonsep}{\textcolor{nfmCoverInk!30}{\vline}}
+	\newcommand{\comparisonrule}{%
+		\noalign{\vskip 5pt{\color{nfmCoverInk!30}\hrule height \arrayrulewidth}\vskip 5pt}}
+	\begin{tabularx}{\linewidth}{
+		>{\centering\arraybackslash\bfseries\leavevmode\color{nfmCoverInk}}m{0.135\linewidth}
+		!{\comparisonsep}>{\centering\arraybackslash}m{0.17\linewidth}
+		*{3}{!{\comparisonsep}>{\centering\arraybackslash}X}}
+		\toprule
+		Aspect & \geometryhead{Algebraic geometry} & \geometryhead{Complex geometry} & \geometryhead{Non-Archimedean geometry} & \geometryhead{Arakelov geometry} \\
+		\midrule
+		Object
+		 & A line bundle $L$ on $X$
+		 & $L$ with a continuous Hermitian metric\par $\overline{L} = (L, \|\cdot\|)$
+		 & $L$ with a continuous $v$-adic metric\par $\overline{L} = (L, \|\cdot\|)$
+		 & $L$ with an adelic metric\par $\overline{L} = (L, (\|\cdot\|_v)_{v \in M_K})$ \\
+		\comparisonrule
+		``Good'' metrics
+		 & ---
+		 & A smooth Hermitian metric\par $(L, \|\cdot\|)$
+		 & A model metric\par $\|\cdot\|_{(\calX, \calL, m)}$
+		 & A $\cinf$--model metric\par $(\calX, \calL, m; (\|\cdot\|_v)_{v \in M_K^\infty})$ \\
+		\comparisonrule
+		Space of metrics on a fixed~$L$
+		 & ---
+		 & \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+\arrayrulewidth\relax\centering\arraybackslash}X!{\comparisonsep}}{%
+			In both local settings, the continuous metrics on $L$ form a torsor under $\scrC(X^\an, \bbR)$.
+			This space is complete for the distance\par\smallskip
+			$\displaystyle \dist(\|\cdot\|_1, \|\cdot\|_2) = \max_{x \in X^\an} \left| \log \frac{\|s(x)\|_1}{\|s(x)\|_2} \right|$,\par\smallskip
+			where $s$ is any local frame at $x$.
+		}
+		 & Adelic metrics on $L$\par form a torsor under\par\smallskip
+		   $\displaystyle \bigoplus_{v \in M_K} \scrC(X_v^\an, \bbR)$\par\smallskip
+		   with the inductive limit topology. \\
+		\comparisonrule
+		Semipositivity
+		 & $L$ is nef, i.e., $\deg(L|_C) \geq 0$ for every curve $C \subset X$.
+		 & The metric is a uniform limit of smooth metrics satisfying\par $c_1(L, \|\cdot\|) \geq 0$ in $\scrA_{X,\bbR}^{1,1}(X)$.
+		 & The metric is a uniform limit of model metrics for which $\calL|_{\calX_\calk}$ is nef on the special fiber.
+		 & The metric is semipositive at every $v \in M_K$.
+		   Equivalently, it is a limit of semipositive $\cinf$--model~metrics.
+		   \par Nefness also requires\par $h_{\overline{L}}(x) \geq 0$ for all $x \in X(\overline{K})$. \\
+		\comparisonrule
+		Product formula
+		 & For a smooth projective curve $C/\kkk$ and $f \in \kkk(C)^\times$,\par\smallskip
+		   $\displaystyle \sum_{P \in |C|} \ord_P(f) = 0$.
+		 & ---
+		 & ---
+		 & For a number field $K$ and an element $a \in K^\times$,\par\smallskip
+		   $\displaystyle \sum_{v \in M_K} \epsilon_v \log |a|_v = 0$. \\
+		\comparisonrule
+		Intersection with a ``curve''
+		 & Degree on a curve $C$\par
+		   $\displaystyle \deg(L|_C) = \sum_{P \in |C|} \ord_P(s)$
+		 & Integration over $C(\bbC)$\par $\int_{C(\bbC)} c_1(\overline{L})$
+		 & Integration over $C^\an$\par $\deg(\calL|_{\calC_\calk}) = \int_{C^\an} c_1(\overline{L})$\par (Chambert--Loir measure)
+		 & Arithmetic degree on $x \in X(K)$\par 
+		   $\displaystyle \adeg(x^*\overline{L}) = - \sum_{v \in M_K} \epsilon_v \log |s|_v$. \\
+		\bottomrule
+	\end{tabularx}
+	\par\medskip
+	{\raggedright
+		\textcolor{nfmCoverInk}{\textbf{Convergence of adelic metrics.}}
+		A sequence converges to $\|\cdot\|$ if and only if its terms eventually agree with $\|\cdot\|$ on a fixed nonempty open set $U \subset \Spec \calO_K$
+		and converge uniformly to $\|\cdot\|_v$ at each place $v$ outside $U$.\par}
+\end{sidewaystable}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
