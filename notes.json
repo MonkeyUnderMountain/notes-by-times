@@ -61,7 +61,7 @@
     },
     {
       "id": "heights-and-arakelov-geometry",
-      "title": "Heights And Arakelov Geometry",
+      "title": "Heights And Arithmetic Intersection",
       "tex": "chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.tex",
       "url": "pdf/chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.pdf",
       "compile": true,
