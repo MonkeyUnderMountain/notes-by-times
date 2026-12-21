@@ -64,7 +64,7 @@
       "title": "Heights And Arakelov Geometry",
       "tex": "chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.tex",
       "url": "pdf/chapters/dynamics-on-projective-spaces/heights-and-arakelov-geometry/heights-and-arakelov-geometry.pdf",
-      "compile": false,
+      "compile": true,
       "status": {
         "published": 0,
         "finished": 0
