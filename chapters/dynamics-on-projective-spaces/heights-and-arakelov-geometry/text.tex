@@ -4,9 +4,10 @@
 
 The main references are \cite{Yuan-Guo-2025-FirstCourseArakelov,Yuan-Zhang-2026-AdelicLineBundles}.
 In this section, $K$ is a number field unless otherwise specified.
-And our notion is normalized over $\bbQ$(absolute), i.e., all intersections, arithmetic volumes, and heights are invariant under finite base-field extensions $E/K$.
+And our notion is normalized over $\bbQ$ (absolute), i.e., all intersections, arithmetic volumes, and heights are invariant under finite base-field extensions $E/K$.
+We use the notations in the previous section.
 
-Before the content, let us review the objects in algebraic geometry, complex geometry, NA geometry and Arakelov geometry (\Cref{tab:comparison-four-geometries}).
+Before we begin, let us review the objects in algebraic geometry, complex geometry, NA geometry and Arakelov geometry (\Cref{tab:comparison-four-geometries}).
 
 \begin{sidewaystable}[p]
 	% Open just this float upright in the PDF produced by XeLaTeX.
@@ -63,7 +64,7 @@ Before the content, let us review the objects in algebraic geometry, complex geo
 		   \par Nefness also requires\par $h_{\overline{L}}(x) \geq 0$ for all $x \in X(\overline{K})$. \\
 		\comparisonrule
 		Product formula
-		 & For a smooth projective curve $C/\kkk$ and $f \in \kkk(C)^\times$,\par\smallskip
+		 & For a smooth projective curve $C/\kkk$ with $\kkk = \overline{\kkk}$ and $f \in \kkk(C)^\times$,\par\smallskip
 		   $\displaystyle \sum_{P \in |C|} \ord_P(f) = 0$.
 		 & ---
 		 & ---
@@ -74,9 +75,9 @@ Before the content, let us review the objects in algebraic geometry, complex geo
 		 & Degree on a curve $C$\par
 		   $\displaystyle \deg(L|_C) = \sum_{P \in |C|} \ord_P(s)$
 		 & Integration over $C(\bbC)$\par $\int_{C(\bbC)} c_1(\overline{L})$
-		 & Integration over $C^\an$\par $\deg(\calL|_{\calC_\calk}) = \int_{C^\an} c_1(\overline{L})$\par (Chambert--Loir measure)
+		 & Integration over $C^\an$\par $\tfrac{1}{m}\deg(\calL|_{\calC_\calk}) = \int_{C^\an} c_1(\overline{L})$\par (Chambert--Loir measure)
 		 & Arithmetic degree on $x \in X(K)$\par 
-		   $\displaystyle \adeg(x^*\overline{L}) = - \sum_{v \in M_K} \epsilon_v \log |s|_v$. \\
+		   $\displaystyle \adeg(x^*\overline{L}) = - \sum_{v \in M_K} \epsilon_v \log \|s\|_v$. \\
 		\bottomrule
 	\end{tabularx}
 	\par\medskip
@@ -110,80 +111,80 @@ Before the content, let us review the objects in algebraic geometry, complex geo
 \subsection{Arithmetic intersection theory}\label{subsec:arithmetic-intersection-theory}
 
 \begin{construction}\label{constr:intersection-number-of-adelic-line-bundles}
-	Let $X$ be a projective variety over $K$.
-	We will try to construction the intersection number of $\cinf$--model adelic line bundles on $X$.
+	Let $X$ be a projective variety of dimension $d$ over $K$.
+	We will try to construct the intersection number of $\cinf$--model adelic line bundles on $X$.
 
-	We begin from hermitian line bundles.
-	Let $\overline{\calL}_0,\cdots,\overline{\calL}_d$ be hermitian lines on an integral model $\calX/\calO_K$.
-	Choose a nonzero rational section $l_d$ of $\overline{\calL}_d$ and write $\divisor l_d = \sum a_i \calZ_i + \sum b_{j} V_j$ with $\calZ_i,V_j$ prime divisors on $\calX$ and $\calZ_i$ (resp. $V_j$) is horizontal (resp. vertical) over $\Spec \calO_K$.
-	Set $v_j$ be the image of $V_j$ under $\calX \to \Spec \calO_K$ and $\kappa(v_j)$ the residue field of $\calO_K$ at $v_j$.
+	We begin with Hermitian line bundles.
+	Let $\overline{\calL}_0,\cdots,\overline{\calL}_d$ be Hermitian line bundles with $\cinf$-metrics on an integral model $\calX/\calO_K$.
+	Choose a nonzero rational section $l_d$ of $\overline{\calL}_d$ and write $\divisor l_d = \sum a_i \calZ_i + \sum b_{j} V_j$ where $\calZ_i,V_j$ are prime divisors on $\calX$ and $\calZ_i$ (resp. $V_j$) is horizontal (resp. vertical) over $\Spec \calO_K$.
+	Let $v_j$ be the image of $V_j$ under $\calX \to \Spec \calO_K$ and $\kappa(v_j)$ be the residue field of $\calO_K$ at $v_j$.
 	We inductively define
 	\begin{align*}
 		  & \overline{\calL}_0 \cdots \overline{\calL}_d                                                                                                                                  \\
 		= & \sum_i a_i \cdot \overline{\calL}_0|_{\calZ_i} \cdots \overline{\calL}_{d-1}|_{\calZ_i}                                          & \text{(horizontal part)}                   \\
-		  & + \frac{1}{[K:\bbQ]} \sum_{v \in M_K^f} \sum_{v_j = v} \left( \log \# \kappa(v) \right) \cdot \calL_0 \cdots \calL_{d-1} \cdot [b_jV_j]            & \text{(vertical part over finite place)}   \\
-		  & + \frac{1}{[K:\bbQ]} \sum_{v \in M_K^\infty} \int_{\calX(\bbC_v)} - \log \|l_d\|_v \cdot c_1(\overline{\calL}_0)\cdots c_1(\overline{\calL}_{d-1}). & \text{(vertical part over infinity place)}
+		  & + \frac{1}{[K:\bbQ]} \sum_{v \in M_K^f} \sum_{v_j = v} \left( \log \# \kappa(v) \right) \cdot \calL_0 \cdots \calL_{d-1} \cdot [b_jV_j]            & \text{(vertical part over finite places)}   \\
+		  & + \frac{1}{[K:\bbQ]} \sum_{v \in M_K^\infty} \int_{\calX(\bbC_v)} - \log \|l_d\|_v \cdot c_1(\overline{\calL}_0)\cdots c_1(\overline{\calL}_{d-1}). & \text{(vertical part over infinite places)}
 	\end{align*}
 	The first item is defined inductively.
 	The second item is the classical intersection number (over the field $\kappa(v_j)$) with weight $\frac{1}{[K:\bbQ]} \log \# \kappa(v_j)$.
-	The last item compute the contribution of archimedean places.
-	Here $\calX(\bbC_v)$ means the points $\Spec \bbC \to \calX \to \Spec \calO_K$ such that $K \to \bbC$ coincides with $v:K \to \bbC$.
-	Note that by our convention, if $v$ is a complex place, $\calX(\bbC_v)$ are two copies of the geometric generic fiber of $\calX$, and hence the integration counting twice.
-	Because we divide the vertical parts by $[K : \bbQ]$, the archimedean term can equivalently be written as $\sum_{v \in M_K^\infty} \epsilon_v \int_{X_{\bar{v}}(\bbC)} -\log \|l_d\|_v \cdot c_1(\overline{\calL}_0) \cdots c_1(\overline{\calL}_{d-1})$.
+	The last item computes the contribution of archimedean places.
+	Here $\calX(\bbC_v)$ means the points $\Spec \bbC \to \calX \to \Spec \calO_K$ such that $K \to \bbC$ induces the place $v$.
+	Note that by our convention, if $v$ is a complex place, $\calX(\bbC_v)$ consists of two copies of the complex points of the geometric generic fiber of $\calX$, and hence the integral is counted twice.
+	Because we divide the vertical parts by $[K : \bbQ]$, the archimedean term can equivalently be written as $\sum_{v \in M_K^\infty} \epsilon_v \int_{X_{\overline{v}}(\bbC)} -\log \|l_d\|_v \cdot c_1(\overline{\calL}_0) \cdots c_1(\overline{\calL}_{d-1})$.
 	This normalization makes $\overline{\calL}_0 \cdots \overline{\calL}_d$ invariant under finite base-field extensions $E/K$.
 
-	The intersection pairing does not depend on the choose of rational section $l_d$, and is multilinear and symmetric (\cite[Theorem 4.3.1]{Yuan-Guo-2025-FirstCourseArakelov}).
-	To extend the definition to general adelic line bundle, we may expect some continuity.
+	The intersection pairing does not depend on the choice of rational section $l_d$, and is multilinear and symmetric (\cite[Theorem 4.3.1]{Yuan-Guo-2025-FirstCourseArakelov}).
+	To extend the definition to general adelic line bundles, we may expect some continuity.
 	However, this fails in general.
-	But it is continuous for semipositive ($\cinf$--model) adelic line bundles and hence we can define the intersection pairing for all integrable adelic line bundle by continuation and linearity (\cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}).
+	But it is continuous for semipositive ($\cinf$--model) adelic line bundles and hence we can define the intersection pairing for all integrable adelic line bundles by continuity and linearity (\cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}).
 
-	More generally, let $Z\subset X$ be a subvariety of dimension $r$, we can define
+	More generally, let $Z\subset X$ be a subvariety of dimension $r$. We can define
 	\[ \overline{L}_0 \cdots \overline{L}_r \cdot [Z] \coloneqq \overline{L}_0|_Z \cdots \overline{L}_r|_Z. \]
 	This extends to $Z_r(X)$ by linearity.
-	Final, we can define the height for a subvariety $Z$ with respect to $\overline{L}=(L,\|\cdot\|)$ by
-	\[ h_{\bar L}(Z) \coloneqq \frac{(\bar L)^{r+1}\cdot[Z]}{ (r+1) (L)^r \cdot [Z] }. \]
+	Finally, we can define the height for a subvariety $Z$ with respect to $\overline{L}=(L,\|\cdot\|)$ if $\overline{L}$ is integrable and $L^r \cdot [Z] \ne 0$ by
+	\[ h_{\overline{L}}(Z) \coloneqq \frac{(\overline{L})^{r+1}\cdot[Z]}{ (r+1) (L)^r \cdot [Z] }. \]
 \end{construction}
 
 \begin{remark}\label{rmk:integral-interpretation-of-the-intersection-number-on-archimedean-place}
-	Use the Chambert-Loir measure, the item $\frac{1}{[K:\bbQ]} b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log \#\rkk(v_j)$ can also be interpreted as an integral
+	Using the Chambert-Loir measure, the sum of the terms $\frac{1}{[K:\bbQ]} b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log \#\rkk(v_j)$ with $v_j = v$ can also be interpreted as an integral
 	\begin{align*}
 		\frac{1}{[K:\bbQ]} \sum_{v_j = v} b_j \cdot \calL_0 \cdots \calL_{d-1} \cdot [V_j] \cdot \log \# \rkk(v_j)
 		 & =\frac{1}{[K:\bbQ]} \int_{X(\bbC_v)^\an} - \log \|l_d\|_v\ c_1(\overline{\calL}_0)\cdots c_1(\overline{\calL}_{d-1}) \\
-		 & = \epsilon_v \int_{X_{\bar{v}}^\an} -\log \|l_d\|_v\, c_1(\overline{\calL}_0) \cdots c_1(\overline{\calL}_{d-1}).
+		 & = \epsilon_v \int_{X_{\overline{v}}^\an} -\log \|l_d\|_v\, c_1(\overline{\calL}_0) \cdots c_1(\overline{\calL}_{d-1}).
 	\end{align*}
-	For Chambert-Loir measure, see \cite[Section 9.2]{Yuan-Guo-2025-FirstCourseArakelov}.
+	For the Chambert-Loir measure, see \cite[Section 9.2]{Yuan-Guo-2025-FirstCourseArakelov}.
 
-	Use this measure, we can interprete the arithmetic intersection as
+	Using this measure, we can interpret the arithmetic intersection as
 	\begin{equation}\label{eq:induction-formula-arithmetic-intersecion}
-		\overline{L}_0 \cdots \overline{L}_d =  \overline{L}_0 \cdots \overline{L}_{d-1}\cdot [\divisor l_d] - \sum_{v \in M_K} \epsilon_v \int_{X_{\bar{v}}^\an} \log \|l_d\|_v \, c_1(\overline{L}_{0,v}) \cdots c_1(\overline{L}_{d-1,v}).
+		\overline{L}_0 \cdots \overline{L}_d =  \overline{L}_0 \cdots \overline{L}_{d-1}\cdot [\divisor l_d] - \sum_{v \in M_K} \epsilon_v \int_{X_{\overline{v}}^\an} \log \|l_d\|_v \, c_1(\overline{L}_{0,v}) \cdots c_1(\overline{L}_{d-1,v}).
 	\end{equation}
 	Here $l_d$ is a nonzero rational section of $L_d$.
 \end{remark}
 
 \begin{example}\label{eg:arithmetic-intersection-of-o1-with-maximal-fs-metric}
-	Let $X = \bbP^d_\bbQ$ and $\overline{L} = \overline{L}_d = (O(1),\|\cdot\|_v)$ with $\|\cdot\|_v = \|\cdot\|_{\max, v}$ if $v$ finite place and $\|\cdot\|_\infty = \|\cdot\|_{\FS}$.
-	Denote by $I_d = \overline{L}^{d+1}$.
-	We compute $I_d$ inductively.
+	Let $X = \bbP^d_\bbQ$ and $\overline{L} = \overline{L}_d = (O(1),\|\cdot\|_v)$ with $\|\cdot\|_v = \|\cdot\|_{\max, v}$ if $v$ is a finite place and $\|\cdot\|_\infty = \|\cdot\|_{\FS}$.
+	Set $I_d = \overline{L}^{d+1}$.
+	We compute $I_d$ inductively, starting with $I_0 = 0$.
 
 	On the integral model $(\bbP^d_{\bbZ}, \calO(1))$ with $l_d = T_d$, the divisor $\divisor(T_d) = H_d \cong \bbP^{d-1}_{\bbZ}$ is purely horizontal (no vertical components), and $\overline{L}|_{H_d} = (\calO_{\bbP^{d-1}}(1), \|\cdot\|_v) = \overline{L}_{d-1}$.
 	Then
 	\[ I_d = I_{d-1} + \int_{\bbP^d(\bbC)} -\log \|T_d\|_{\FS}\, \omega_{\FS}^d. \]
-	Note that $\|T_d\|_{\FS} \leq 1$ and the inequality is strictly on a dense open subset, we have $ -\log \|T_d\|_{\FS} \geq 0$ and is strictly positive on a dense open subset.
+	Note that $\|T_d\|_{\FS} \leq 1$ and the inequality is strict on a dense open subset. Thus we have $ -\log \|T_d\|_{\FS} \geq 0$ and this function is strictly positive on a dense open subset.
 	Hence the integral is strictly positive and hence $I_d = \overline{L}^{d+1} > 0$ for every $d \geq 1$.
 	% By base-change invariance (\cref{prop:fundamental-properties-of-arithmetic-intersection}(c)), the same value $I_d$ holds over any number field $K$.
 \end{example}
 
 \begin{example}\label{eg:arithmetic-intersection-of-o1-with-maximal-metrics}
-	Let $X = \bbP^d_\bbQ$ and $\overline{L} = (O(1),\|\cdot\|_{\max})$, i.e., equipped with the maximal metric on every place.
+	Let $X = \bbP^d_\bbQ$ and $\overline{L} = (O(1),\|\cdot\|_{\max})$, i.e., equipped with the maximal metric at every place.
 	Then $(\overline{L})^{d+1} = 0$.
 	We can also compute the intersection number by induction.
 
 	On the integral model $(\bbP^d_{\bbZ}, \calO(1))$ with $l_d = T_d$, the divisor $\divisor(T_d) = H_d \cong \bbP^{d-1}_{\bbZ}$ is purely horizontal (no vertical components), and $\overline{L}|_{H_d} = (\calO_{\bbP^{d-1}}(1), \|\cdot\|_{\max})$.
-	At each $v = \infty$, the Monge--Amp\`ere measure $c_1(\overline{L}_v)^d$ is the normalized Haar measure on the unit polytorus $\bbT^d = \{|T_0| = \cdots = |T_d|\}$, where $\|T_d\|_{\max} \equiv 1$ and hence $-\log \|T_d\|_{\max} \equiv 0$.
+	At $v = \infty$, the Monge--Amp\`ere measure $c_1(\overline{L}_v)^d$ is the normalized Haar measure on the unit polytorus $\bbT^d = \{|T_0| = \cdots = |T_d|\}$, where $\|T_d\|_{\max} \equiv 1$ and hence $-\log \|T_d\|_{\max} \equiv 0$.
 	By induction on $d$, $(\overline{L})^{d+1}_{\bbP^d_{\bbQ}} = (\overline{L})^d_{\bbP^{d-1}_{\bbQ}} = \cdots = (\overline{L})^1_{\bbP^0_{\bbQ}} = 0$.
 
 	This fact can also be detected via dynamics.
-	Consider the power map $f \colon \bbP^d \to \bbP^d, [x_0 : \cdots : x_d] \mapsto [x_0^q : \cdots : x_d^q]$.
+	Consider the power map $f \colon \bbP^d \to \bbP^d, [x_0 : \cdots : x_d] \mapsto [x_0^q : \cdots : x_d^q]$ for an integer $q \geq 2$.
 	By \cref{eg:canonical-height-of-power-maps}, we have $f^*\overline{L} \cong q \overline{L}$.
 	Hence, by the projection formula \cref{prop:fundamental-properties-of-arithmetic-intersection}(d), we have
 	\[q^{d+1} (\overline{L})^{d+1} = (f^* \overline{L})^{d+1} = \deg(f) (\overline{L})^{d+1} = q^d (\overline{L})^{d+1}. \]
@@ -193,93 +194,93 @@ Before the content, let us review the objects in algebraic geometry, complex geo
 Let us list some basic properties of the intersection number of adelic line bundles.
 
 \begin{proposition}\label{prop:fundamental-properties-of-arithmetic-intersection}
-	Let $X/K$ be projective, $Z \in Z_r(X)$, and $\bar L_0,\ldots,\bar L_r$ integrable adelic $\bbQ$-line bundles.
+	Let $X/K$ be projective of dimension $d$, $Z \in Z_r(X)$, and $\overline{L}_0,\ldots,\overline{L}_r$ integrable adelic $\bbQ$-line bundles.
 	All intersections below are normalized over $\bbQ$ (absolute).
 	\begin{enumerate}
 		\item The intersection pairing $\aPic(X)_{\mathrm{int}}^{d+1} \to \bbR$ is multilinear and symmetric.
-		\item The intersection of nef line bundles are nonnegative.
+		\item The intersection of nef line bundles on an effective cycle is nonnegative.
 		\item For a finite extension $E/K$, put $X_E = X\times_K E$ and let $Z_E$ be the flat pullback of $Z$.
 		      Then
-		      \[ (\bar L_{0,E}\cdots\bar L_{r,E}\cdot Z_E)_E = (\bar L_0\cdots\bar L_r\cdot Z)_K. \]
+		      \[ (\overline{L}_{0,E}\cdots\overline{L}_{r,E}\cdot Z_E)_E = (\overline{L}_0\cdots\overline{L}_r\cdot Z)_K. \]
 		\item For a morphism $g:Y \to X$ of projective $K$-varieties and $W \in Z_r(Y)$,
-		      \[ (g^*\bar L_0\cdots g^*\bar L_r\cdot W) = (\bar L_0\cdots\bar L_r\cdot g_*W). \]
+		      \[ (g^*\overline{L}_0\cdots g^*\overline{L}_r\cdot W) = (\overline{L}_0\cdots\overline{L}_r\cdot g_*W). \]
 	\end{enumerate}
 \end{proposition}
 \begin{proof}[Reference]
-	For the multilinearity and symmetricity, see \cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}.
-	For the nonnegativity, take a $h$-ample adelic line bundle $\overline{A}$ on $X$ and perturb $\overline{L}_i$ by $\varepsilon \overline{A}$, by the arithmetic Nakai--Moishezon criterion (\cite[Theorem 8.6.8]{Yuan-Guo-2025-FirstCourseArakelov}), and take limit as $\varepsilon \to 0$.
-	For the base change invariant, by our definition.
+	For the multilinearity and symmetry, see \cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}.
+	For the nonnegativity, take an $h$-ample adelic line bundle $\overline{A}$ on $X$ and perturb $\overline{L}_i$ by $\varepsilon \overline{A}$. Apply the arithmetic Nakai--Moishezon criterion (\cite[Theorem 8.6.8]{Yuan-Guo-2025-FirstCourseArakelov}), and take the limit as $\varepsilon \to 0$.
+	For the base change invariance, use our definition.
 	For the projection formula, see \cite[Proposition 8.3.3]{Yuan-Guo-2025-FirstCourseArakelov}.
 \end{proof}
 
-The following lemma show that if we fix the underlying geometric line bundle, the intersection pairing is continuous.
+The following lemma shows that if we fix the underlying geometric line bundle, the intersection pairing is continuous in one metric at one place.
 
 \begin{lemma}\label{lem:variance-of-arithmetic-intersection-under-change-of-metrics}
-	Let $X/K$ be projective, $Z \in Z_r(X)$, and $\bar L_0,\ldots,\bar L_r$ integrable adelic $\bbQ$-line bundles.
-	Let $\bar L_0'$ be integrable, with the same underlying bundle as $\bar L_0$ and the same metrics outside $v$, and $\|\cdot\|_v' = e^{-\varphi}\|\cdot\|_v$.
+	Let $X/K$ be projective, $Z \in Z_r(X)$, and $\overline{L}_0,\ldots,\overline{L}_r$ integrable adelic $\bbQ$-line bundles.
+	Let $\overline{L}_0'$ be integrable, with the same underlying bundle as $\overline{L}_0$ and the same metrics outside $v$, and suppose that $\|\cdot\|_v' = e^{-\varphi}\|\cdot\|_v$.
 	Then
 	\begin{align*}
-		 & (\bar L_0'\bar L_1\cdots\bar L_r\cdot Z)-(\bar L_0\bar L_1\cdots\bar L_r\cdot Z) = \epsilon_v\int_{Z_{\bar v}^\an}\varphi\,c_1(\bar L_{1,v})\cdots c_1(\bar L_{r,v}).
+		 & (\overline{L}_0'\overline{L}_1\cdots\overline{L}_r\cdot Z)-(\overline{L}_0\overline{L}_1\cdots\overline{L}_r\cdot Z) = \epsilon_v\int_{Z_{\overline{v}}^\an}\varphi\,c_1(\overline{L}_{1,v})\cdots c_1(\overline{L}_{r,v}).
 	\end{align*}
 \end{lemma}
 \begin{proof}
-	Directly comes from \cref{eq:induction-formula-arithmetic-intersecion}.
+	This follows directly from \cref{eq:induction-formula-arithmetic-intersecion}.
 \end{proof}
 
 \begin{remark}\label{rmk:intersection-of-integrable-line-bundles-and-an-arbitrary-adelic-line-bundles}
-	By \cref{lem:variance-of-arithmetic-intersection-under-change-of-metrics}, we can extend the intersection number $\aPic(X)_{\mathrm{int}}^{d+1} \to \bbR$ to $\aPic(X)_{\mathrm{int}}^{d} \times \aPic(X) \to \bbR$ by change the metric placewise; see \cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}.
-	This can only allow one arbitrary adelic metric since for general adelic metric, $c_1(\bar L_v)$ may be not a measure.
+	By \cref{lem:variance-of-arithmetic-intersection-under-change-of-metrics}, we can extend the intersection number $\aPic(X)_{\mathrm{int}}^{d+1} \to \bbR$ to $\aPic(X)_{\mathrm{int}}^{d} \times \aPic(X) \to \bbR$ by changing the metric placewise; see \cite[Theorem 8.3.1]{Yuan-Guo-2025-FirstCourseArakelov}.
+	This can only allow one arbitrary adelic metric since for a general adelic metric, the mixed curvature product may not be a measure.
 \end{remark}
 
 
-As classic case, we can define the volume of adelic line bunle.
+As in the classical case, we can define the volume of an adelic line bundle.
 
 \begin{definition}\label{def:arithmetic-volume-of-adelic-line-bundle}
-	Let $X/K$ be projective of dimension $d$ and $\bar L$ an adelic line bundle.
+	Let $X/K$ be projective of dimension $d$ and $\overline{L}$ an adelic line bundle.
 	The set of \emph{small sections} and its (normalized) logarithmic cardinality are
-	\[ \widehat H^0(X,\bar L) \coloneqq \left\{ s \in H^0(X,L) \;\middle|\; \|s\| \coloneqq \max_{v \in M_K} \max_{x \in X^\an_{v}} \|s(x)\|_v \leq 1 \right\}, \qquad \widehat h^0(X,\bar L) \coloneqq \frac{1}{[K:\bbQ]} \log\#\widehat H^0(X,\bar L). \]
+	\[ \widehat H^0(X,\overline{L}) \coloneqq \left\{ s \in H^0(X,L) \;\middle|\; \|s\| \coloneqq \max_{v \in M_K} \max_{x \in X^\an_{v}} \|s(x)\|_v \leq 1 \right\}, \qquad \widehat h^0(X,\overline{L}) \coloneqq \frac{1}{[K:\bbQ]} \log\#\widehat H^0(X,\overline{L}). \]
 	The \emph{arithmetic volume} is
-	\[ \widehat{\vol}(\bar L) \coloneqq \limsup_{m \to \infty}\frac{\widehat h^0(X,m\bar L)}{m^{d+1}/(d+1)!}. \]
-	The bundle is \emph{arithmetically big} if $\widehat{\vol}(\bar L) > 0$.
+	\[ \widehat{\vol}(\overline{L}) \coloneqq \limsup_{m \to \infty}\frac{\widehat h^0(X,m\overline{L})}{m^{d+1}/(d+1)!}. \]
+	The bundle is \emph{arithmetically big} if $\widehat{\vol}(\overline{L}) > 0$.
 \end{definition}
 
 \begin{remark}\label{rmk:on-the-condition-sup-leq-1}
-	Let us explain the means of the condition $\|s\| \leq 1$.
-	One may view that $V = H^0(X,L)$ as a finite-dimensional $K$-vector space and $\|s\|_{v} \coloneqq \max_{x \in X^\an_{v}} \|s(x)\|_v$ defines a norm on the $K_v$-vector space $V \otimes_K K_v$.
-	For simplicity, we may assume that $K = \bbQ$ and the $V = \bbQ^n$ with the adelic norm $\|s\|_v \coloneqq \max_{i} |s_i|_v$ for all $v \in M_\bbQ$ with $s = (s_1,\cdots,s_n)^T$.
+	Let us explain the meaning of the condition $\|s\| \leq 1$.
+	One may view $V = H^0(X,L)$ as a finite-dimensional $K$-vector space, and $\|s\|_{v} \coloneqq \max_{x \in X^\an_{v}} \|s(x)\|_v$ defines a norm on the $K_v$-vector space $V \otimes_K K_v$.
+	For simplicity, we may assume that $K = \bbQ$ and $V = \bbQ^n$ with the adelic norm $\|s\|_v \coloneqq \max_{i} |s_i|_v$ for all $v \in M_\bbQ$ with $s = (s_1,\cdots,s_n)^T$.
 
 	Recall that for $a \in \bbQ$, $a \in \bbZ$ iff $|a|_p \leq 1$ for all $p \in M_\bbQ^f$.
-	Hence the condition $\|s\| \leq 1$ is equivalent to $s \in \Lambda \cap \overline{B(0,1)}$, where $\Lambda = \bbZ^n \subset \bbQ^n = V$ is a lattice and $\overline{B(0,1)}$ is the closed unit ball with respect to the norm on archimedean place.
+	Hence the condition $\|s\| \leq 1$ is equivalent to $s \in \Lambda \cap \overline{B(0,1)}$, where $\Lambda = \bbZ^n \subset \bbQ^n = V$ is a lattice and $\overline{B(0,1)}$ is the closed unit ball with respect to the norm at the archimedean place.
 	Then $\widehat H^0$ can be viewed as the set of \textbf{integral points inside the closed unit ball}.
-	And one can imagine that, in this standard case, the cardinality of such a set is growth like $3^n$.
-	Hence $\hat{h}^0 \sim \dim_K V$ in this case.
-	But the $\hat{h}^0$ also record the information of the metrics.
-	For example, if on the archimedean place, we take the standard $2$-norm on $V \otimes_\bbQ \bbR = \bbR^n$, then the cardinality of such a set is growth like $2n+1$.
-	And if we take $\|s\| = n\max_{0 \leq i \leq n} |s_i|$, then the cardinality is growth like $(2n+1)^n$.
+	And one can imagine that, in this standard case, the cardinality of such a set is $3^n$.
+	Hence $\hat{h}^0 = (\log 3) \dim_K V$ in this case.
+	But $\hat{h}^0$ also records the information about the metrics.
+	For example, if, at the archimedean place, we take the standard $2$-norm on $V \otimes_\bbQ \bbR = \bbR^n$, then the cardinality of such a set is $2n+1$.
+	And if we take $\|s\|_{\infty} = \tfrac{1}{n}\max_{1 \leq i \leq n} |s_i|$, then the cardinality is $(2n+1)^n$.
 \end{remark}
 
 \begin{example}\label{eg:arithmetic-volume-of-fs-model-metric-on-o1}
-	Let $X = \bbP^d_\bbQ$ and $\overline{L} = \overline{L}_d = (O(1),\|\cdot\|_v)$ with $\|\cdot\|_v = \|\cdot\|_{\max, v}$ if $v$ finite place and $\|\cdot\|_\infty = \|\cdot\|_{\FS}$.
-	Let us compute $\widehat H^0(X,\bar L)$.
+	Let $X = \bbP^d_\bbQ$ and $\overline{L} = \overline{L}_d = (O(1),\|\cdot\|_v)$ with $\|\cdot\|_v = \|\cdot\|_{\max, v}$ if $v$ is a finite place and $\|\cdot\|_\infty = \|\cdot\|_{\FS}$.
+	Let us compute $\widehat H^0(X,\overline{L})$.
 
 	Fix $s = \sum s_i T_i \neq 0 \in H^0(X,L) \cong \bbQ^{d+1}$ with $s_i \in \bbQ$.
 	For the archimedean place, we have 
-	\[ \| s \|_\infty \coloneqq \max_{x \in X(\bbC)} \|s(x)\|_{\FS} = \max_{(x_0,\cdots,x_d) \in \bbC^{d+1}} \frac{\left| \sum_{i=0}^d s_i x_i \right|_\infty }{ \left( \sum_{i=0}^d |x_i|_\infty^2 \right)^{1/2} } = \left( \sum_{i=0}^d |s_i|_\infty^2 \right)^{1/2}. \]
-	That is, the usually $2$-norm on $\bbC^{d+1}$.
+	\[ \| s \|_\infty \coloneqq \max_{x \in X(\bbC)} \|s(x)\|_{\FS} = \max_{(x_0,\cdots,x_d) \in \bbC^{d+1}\setminus\{0\}} \frac{\left| \sum_{i=0}^d s_i x_i \right|_\infty }{ \left( \sum_{i=0}^d |x_i|_\infty^2 \right)^{1/2} } = \left( \sum_{i=0}^d |s_i|_\infty^2 \right)^{1/2}. \]
+	That is, the usual $2$-norm on $\bbC^{d+1}$.
 	For a finite place $v$, we have 
-	\[ \| s \|_v \coloneqq \max_{x \in X^\an_{v}} \|s(x)\|_v = \max_{(x_0,\cdots,x_d) \in \bbC_v^{d+1}} \frac{\left| \sum_{i=0}^d s_i x_i \right|_v }{ \max_{0 \leq i \leq d} \left| x_i \right|_v} = \max_{0 \leq i \leq d} |s_i|_v. \]
-	The result norm on $\bbC_v^{d+1}$ is also the dual norm of the norm on dominentors.
-	However, on a nonarchmedean place, the dual norm of maximal norm is still the maximal norm by the ultra-metric properties.
-	Hence, if $s \in \widehat H^0(X,\bar L)$, all $s_i \in \bbZ$ and at most one $s_i \neq 0$.
-	For the $s_i \neq 0$, we have $s_i = \pm 1$.
+	\[ \| s \|_v \coloneqq \max_{x \in X^\an_{v}} \|s(x)\|_v = \max_{(x_0,\cdots,x_d) \in \bbC_v^{d+1}\setminus\{0\}} \frac{\left| \sum_{i=0}^d s_i x_i \right|_v }{ \max_{0 \leq i \leq d} \left| x_i \right|_v} = \max_{0 \leq i \leq d} |s_i|_v. \]
+	The resulting norm on $\bbC_v^{d+1}$ is also the dual norm of the norm in the denominator.
+	However, at a non-Archimedean place, the dual norm of the maximal norm is still the maximal norm by the ultrametric properties.
+	Hence, if $s \in \widehat H^0(X,\overline{L})$, all $s_i \in \bbZ$ and at most one $s_i \neq 0$.
+	If $s_i \neq 0$, we have $s_i = \pm 1$.
 	Then 
-	\[ \widehat H^0(X,\bar L) = \left\{ 0, \pm T_0, \cdots, \pm T_d \right\}, \qquad \hat{h}^0(X, \bar{L}) = \log (2d + 1). \]
+	\[ \widehat H^0(X,\overline{L}) = \left\{ 0, \pm T_0, \cdots, \pm T_d \right\}, \qquad \hat{h}^0(X, \overline{L}) = \log (2d + 3). \]
 \end{example}
 
 Let us list some basic properties of the arithmetic volume of adelic line bundles.
 
 \begin{proposition}\label{prop:basic-properties-of-arithmetic-volume}
-	Let $X/K$ be a projective variety of dimension $d$ and $\overline{L}$ an adelic line bundle on $X$ with underlying geometry bundle $L$.
+	Let $X/K$ be a projective variety of dimension $d$ and $\overline{L}$ an adelic line bundle on $X$ with underlying line bundle $L$.
 	\begin{enumerate}
 		\item The set $\widehat{H}^0(X, \overline{L})$ is a finite set containing the zero section.
 		\item If $\hat{h}^0(X,\overline{L}) > 0$, then for any nef adelic line bundles $\overline{N}_1, \dots, \overline{N}_d$ on $X$, we have 
@@ -295,38 +296,38 @@ Let us list some basic properties of the arithmetic volume of adelic line bundle
 \end{proposition}
 \begin{proof}[References]
 	For (a), see \cite[Section 8.5]{Yuan-Guo-2025-FirstCourseArakelov}.
-	For (b), the same as \cref{prop:fundamental-properties-of-arithmetic-intersection}.
-	For (c), see \cite[Theorem 8.5.9]{Yuan-Guo-2025-FirstCourseArakelov} or \cite[Section 5.2.1]{Yuan-Zhang-2026-AdelicLineBundles}.
-	This is first by Huayi Chen and later by Xinyi Yuan.
-	The (d)(e) follows from the definition.
+	For (b), argue as in \cref{prop:fundamental-properties-of-arithmetic-intersection}.
+	For (c), see \cite[Theorem 8.5.9]{Yuan-Guo-2025-FirstCourseArakelov} or \cite[Section 5.2.2]{Yuan-Zhang-2026-AdelicLineBundles}.
+	This was first proved for model metrics by Huayi Chen and later by Xinyi Yuan.
+	Parts (d) and (e) follow from the definition.
 \end{proof}
 
 \begin{theorem}\label{thm:arithmetic-hilbert-samuel-siu-inequality}
-	Let $X/K$ be projective of dimension $d$, $\bar{L},\bar{M}$ be integrable adelic line bundles on $X$.
+	Let $X/K$ be projective of dimension $d$, and let $\overline{L},\overline{M}$ be integrable adelic line bundles on $X$.
 	\begin{enumerate}
-		\item (Arithmetic Hilbert--Samuel formula). If $\bar L$ is nef, then
-		      \[ \widehat h^0(X,m\bar L) = \frac{(\bar L)^{d+1}}{(d+1)!}m^{d+1}+o(m^{d+1}), \]
-		      and hence $\widehat{\vol}(\bar L) = (\bar L)^{d+1}$.
-		\item (Arithmetic Siu inequality). If $\bar L,\bar M$ are nef, then
-		      \[ \widehat{\vol}(\bar L-\bar M) \geq (\bar L)^{d+1}-(d+1)(\bar L)^d\bar M. \]
-		      In particular, a positive right-hand side implies that $\bar L-\bar M$ is arithmetically big.
+		\item (Arithmetic Hilbert--Samuel formula). If $\overline{L}$ is nef, then
+		      \[ \widehat h^0(X,m\overline{L}) = \frac{(\overline{L})^{d+1}}{(d+1)!}m^{d+1}+o(m^{d+1}), \]
+		      and hence $\widehat{\vol}(\overline{L}) = (\overline{L})^{d+1}$.
+		\item (Arithmetic Siu inequality). If $\overline{L},\overline{M}$ are nef, then
+		      \[ \widehat{\vol}(\overline{L}-\overline{M}) \geq (\overline{L})^{d+1}-(d+1)(\overline{L})^d\overline{M}. \]
+		      In particular, a positive right-hand side implies that $\overline{L}-\overline{M}$ is arithmetically big.
 	\end{enumerate}
 \end{theorem}
 \begin{proof}[References for proof]
 	See \cite[Section 8.6.2]{Yuan-Guo-2025-FirstCourseArakelov}.
-	The arithmetic Hilbert--Samuel was first by Gillet--Soul\'e and Shou-Wu Zhang.
-	The arithmetic Siu's inequality was first by Xinyi Yuan.
+	The arithmetic Hilbert--Samuel formula in the ample case follows from work by Gillet--Soul\'e and Shou-Wu Zhang.
+	The arithmetic Siu inequality was first proved by Xinyi Yuan.
 \end{proof}
 
 \begin{remark}\label{rmk:other-form-of-siu-inequality}
-	Suppose that $\bar{L}$ is arithmetically big.
-	Set $\bar{M}' = \varepsilon \cdot \frac{(\bar L)^{d+1}}{(d+1)(\bar L)^d\bar M} \cdot \bar{M}$ with $1 > \varepsilon > 0$.
+	Suppose that $\overline{L},\overline{M}$ are nef and h-ample.
+	Set $\overline{M}' = \varepsilon \cdot \frac{(\overline{L})^{d+1}}{(d+1)(\overline{L})^d\overline{M}} \cdot \overline{M}$ with $1 > \varepsilon > 0$. Choose $\varepsilon$ so that the coefficient of $\overline{M}$ is rational.
 	Then
-	\[ (\bar L)^{d+1}-(d+1)(\bar L)^d\bar{M}' = (\bar L)^{d+1}- \varepsilon \cdot \frac{(\bar L)^{d+1}}{(d+1)(\bar L)^d\bar M} (d+1)(\bar L)^d\cdot \bar{M} = (1 - \varepsilon)(\bar L)^{d+1} > 0. \]
-	Hence $\bar{L} - \bar{M}'$ is big.
-	Pairing with arithmetically nef adelic line bundle $\bar{N}$, and take limit $\varepsilon \to 1$, we get
-	\[ (\bar{L})^{d+1} \cdot (\bar{M}\cdot \bar{N}^d) \leq (d+1)\cdot (\bar L^d \bar M)\cdot (\bar{L}\cdot\bar{N}^{d}). \]
-	The geometric form of this inequality has many generalization, see \cite{Jiang-Li-2023-AlgebraicReverseKhovanskii}.
+	\[ (\overline{L})^{d+1}-(d+1)(\overline{L})^d\overline{M}' = (\overline{L})^{d+1}- \varepsilon \cdot \frac{(\overline{L})^{d+1}}{(d+1)(\overline{L})^d\overline{M}} (d+1)(\overline{L})^d\cdot \overline{M} = (1 - \varepsilon)(\overline{L})^{d+1} > 0. \]
+	Hence $\overline{L} - \overline{M}'$ is big.
+	Pairing with the $d$-th power of an arithmetically nef adelic line bundle $\overline{N}$ and taking the limit as $\varepsilon \to 1$, we get
+	\[ (\overline{L})^{d+1} \cdot (\overline{M}\cdot \overline{N}^d) \leq (d+1)\cdot (\overline{L}^d \overline{M})\cdot (\overline{L}\cdot\overline{N}^{d}). \]
+	The geometric form of this inequality has many generalizations. See \cite{Jiang-Li-2023-AlgebraicReverseKhovanskii}.
 \end{remark}
 
 
@@ -360,33 +361,33 @@ Let us list some basic properties of the arithmetic volume of adelic line bundle
 
 \subsection{Heights}\label{subsec:height-theory}
 
-We $Z = x \in X(K)$ is a rational point, the height coincide with the usual height.
+When $Z = x \in X(K)$ is a rational point, the height coincides with the usual height.
 
 \begin{definition}\label{def:height-of-an-algebraic-point}
-	Let $\bar{L}$ be an adelic line bundle.
-	Let $x \in X(\bar K)$ and choose a finite extension $E/K$ with $x \in X(E)$.
+	Let $\overline{L}$ be an adelic line bundle on a projective $K$-variety $X$.
+	Let $x \in X(\overline{K})$ and choose a finite extension $E/K$ with $x \in X(E)$.
 	For a rational section $s$ of $L$ regular and nonzero at $x$, define
-	\[ h_{\bar L}(x) \coloneqq -\sum_{w \in M_E} \epsilon_w \log\|s(x)\|_w. \]
+	\[ h_{\overline{L}}(x) \coloneqq -\sum_{w \in M_E} \epsilon_w \log\|s(x)\|_w. \]
 \end{definition}
 
-% Note that we don't require that $\bar{L}$ is integrable.
+% Note that we don't require that $\overline{L}$ is integrable.
 
 % The metrics are pulled back from $K$.
 % On the sum, only finitely many summands are nonzero.
 % Replacing $s(x)$ by $a s(x)$ changes the sum by $-\sum_w \epsilon_w \log|a|_w = 0$.
 % The local degree formula shows that the value is also independent of $E$.
-% Thus this gives a well-defined real-valued height on $X(\bar K)$.
+% Thus this gives a well-defined real-valued height on $X(\overline{K})$.
 % \Yang{}
 
 \begin{example}\label{eg:standard-logarithmic-height}
 	Give $\scrO(1)$ on $\bbP^d$ the standard maximal metric at every place, and denote the result by $\overline{\scrO(1)}_{\max}$.
-	For $x = [x_0:\cdots:x_d] \in \bbP^d(K)$, assuming $x_i \neq 0$, then 
+	For $x = [x_0:\cdots:x_d] \in \bbP^d(K)$, assuming $x_i \neq 0$, we have
 	\begin{align*}
 		h_{\overline{\scrO(1)}_{\max}}(x) & = -\sum_{v \in M_K} \epsilon_v \log  \frac{|x_i|_v}{\max_k|x_k|_v} = - \sum_{v \in M_K} \epsilon_v \log |x_i|_v + \sum_{v \in M_K}\epsilon_v \log\max_k |x_k|_v \\ 
-		& = \sum_{v \in M_K} \varepsilon_v \log \max_k |x_k|_v.
+		& = \sum_{v \in M_K} \epsilon_v \log \max_k |x_k|_v.
 	\end{align*}
-	Here $\sum_{v \in M_K} \epsilon_v \log |x_i|_v = 0$ by product formula.
-	In particular, for $x = [x_0:\cdots:x_d] \in \bbP^d(\bbQ)$ with $\gcd(\{x_i\}) = 1$, we have
+	Here $\sum_{v \in M_K} \epsilon_v \log |x_i|_v = 0$ by the product formula.
+	In particular, for $x = [x_0:\cdots:x_d] \in \bbP^d(\bbQ)$ with integer coordinates and $\gcd(\{x_i\}) = 1$, we have
 	\[  h_{\overline{\scrO(1)}_{\max}}(x) = \log \max\{|x_0|,\cdots,|x_d|\}. \]
 	This is the standard Weil height on the projective space.
 \end{example}
@@ -394,78 +395,86 @@ We $Z = x \in X(K)$ is a rational point, the height coincide with the usual heig
 \begin{proposition}\label{prop:fundamental-properties-of-heights}
 	We have the following properties:
 	\begin{enumerate}
-		\item For adelic $\bbQ$-line bundles and $a,b \in \bbQ$,
-		      \[ h_{a\bar L+b\bar M}(x) = a h_{\bar L}(x)+b h_{\bar M}(x). \]
-		\item For $g:Y \to X$ and $y \in Y(\bar K)$,
-		      \[ h_{g^*\bar L}(y) = h_{\bar L}(g(y)). \]
-		\item Let $\overline{L}_1$,$\overline{L}_2$ be two adelic line bundle with the same underlying line bundle, then there exists $M > 0$ such that
+		\item For adelic $\bbQ$-line bundles $\overline{L}, \overline{M}$ and $a,b \in \bbQ$,
+		      \[ h_{a\overline{L}+b\overline{M}}(x) = a h_{\overline{L}}(x)+b h_{\overline{M}}(x). \]
+		\item For $g:Y \to X$ and $y \in Y(\overline{K})$,
+		      \[ h_{g^*\overline{L}}(y) = h_{\overline{L}}(g(y)). \]
+		\item Let $\overline{L}_1$,$\overline{L}_2$ be two adelic line bundles with the same underlying line bundle. Then there exists $M > 0$ such that
 		      \[ | h_{\overline{L}_1}(x) - h_{\overline{L}_2}(x) | \leq M,\qquad \forall x \in X(\overline{K}). \]
-		\item (Northcott properties) If $L$ is ample, then for every $D,B \in \bbR$,
-		      \[ \#\{x \in X(\bar K):[\rkk(x):\bbQ] \leq D,\ h_{\bar L}(x) \leq B\} < \infty. \]
+		\item (Northcott's property) If $L$ is ample, then for every $D,B \in \bbR$,
+		      \[ \#\{x \in X(\overline{K}):[\rkk(x):\bbQ] \leq D,\ h_{\overline{L}}(x) \leq B\} < \infty. \]
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	The (a)(b) by definition and \cref{prop:fundamental-properties-of-arithmetic-intersection}.
-	The (c) comes from \cref{prop:adelic-line-bundles-are-different-by-finite-many-places} and \cref{lem:variance-of-arithmetic-intersection-under-change-of-metrics}.
+	Parts (a) and (b) follow by definition and \cref{prop:fundamental-properties-of-arithmetic-intersection}.
+	Part (c) comes from \cref{prop:adelic-line-bundles-are-different-by-finite-many-places} and the argument of \cref{lem:variance-of-arithmetic-intersection-under-change-of-metrics}.
 
 	Now we prove (d). 
-	By (a)(b)(c), we only need to show the properties for $X = \bbP^d$ and $\overline{L} = \overline{\scrO(1)}_{\max}$.
-	For $x = [x_0:\cdots:x_d]  \in \bbP^d(\overline{K})$, we have $E = \rkk(x) = \bbQ(x_0,\cdots,x_d)$ and we may choose $x_i \in \calO_E$.
-	Since $[\rkk(x):\bbQ] \leq D$, there exists irreducible monic $f_i \in \bbZ[T]$ with $\deg f_i \leq D$ such that $f_i(x_i) = 0$.
-	We only need to show that such $f_i$ are finitely many.
-	Suppose that $f_i = T^k + a_1 T^{k-1} + \cdots + a_k$.
-	We have 
-	\[ |a_j| = \left| \sum_{t_1,\cdots,t_j} \pm\sigma_{t_1}(x_i)\cdots \sigma_{t_j}(x_i)  \right| \leq \sum_{t_1,\cdots,t_j} \left|\sigma_{t_1}(x_i)\cdots \sigma_{t_j}(x_i)\right| \leq j^D \cdot \underbrace{e^{BD} \cdots e^{BD}}_{j \text{ times }} \leq D^D e^{B D^2}.  \]
-	Hence the coefficients $a_j$ has only finitely many choose.
+	By (a)--(c), we only need to show (d) for $X = \bbP^d$ and $\overline{L} = \overline{\scrO(1)}_{\max}$.
+	For $x = [x_0:\cdots:x_d] \in \bbP^d(\overline{K})$, after normalizing one coordinate to $1$, we have $h([x_i:1]) \leq h(x) \leq B$.
+	Hence we only need to show the case $d = 1$.
+	We may assume that the point is $[x:1]$. Let $E$ be the Galois closure of $K(x)/\bbQ$.
+
+	Let $f = T^k + a_1 T^{k-1} + \cdots + a_k \in \bbQ[T]$ be the monic minimal polynomial of $x$ over $\bbQ$.
+	Since $[K(x):\bbQ] \leq D$, we have $k \leq D$ and only need to show that there are only finitely many choices for each $a_j$.
+	Let $\sigma_1(x),\ldots,\sigma_k(x)$ be the conjugates of $x$ in $E$.
+	We have $a_j = (-1)^j \sum_{t_1,\cdots,t_j} \sigma_{t_1}(x)\cdots \sigma_{t_j}(x)$ and hence
+	\begin{align*}
+		\max\{1,|a_j|_w\} \leq \sum_{t_1,\cdots,t_j} \max\{1,|\sigma_{t_1}(x)|_w\} \cdots \max\{1,|\sigma_{t_j}(x)|_w\} \leq 2^k \prod_{t=1}^k \max\{1,|\sigma_t(x)|_w\}, \qquad & \forall w \in M_E^\infty; \\ 
+		\max\{1,|a_j|_w\} \leq \max_{t_1,\cdots,t_j} \bigl\{ \max\{1,|\sigma_{t_1}(x)|_w\} \cdots \max\{1,|\sigma_{t_j}(x)|_w\} \bigr\} \leq \prod_{t=1}^k \max\{1,|\sigma_t(x)|_w\}, \qquad & \forall w \in M_E^f.
+	\end{align*}
+	Taking logarithms and summing over $w \in M_E$ with weights $\epsilon_w$, we get
+	\[ h(a_j) \leq k \log 2 + k h(x) \leq D(B + \log 2). \]
+	Since $a_j \in \bbQ$, such $a_j$ have only finitely many choices.
 \end{proof}
 
 \begin{remark}\label{rmk:weil-height-machine-by-adelic-line-bundles}
 	By \cref{eg:standard-logarithmic-height,prop:fundamental-properties-of-heights}, any $h_{\overline{L}}$ is a Weil height associated to $L$.
-	For Weil height machine, see \cite{Hindry-Silverman-2000-DiophantineGeometry}.
+	For the Weil height machine, see \cite{Hindry-Silverman-2000-DiophantineGeometry}.
 \end{remark}
 
-The heights of point can be controlled by heights of varieties.
-The first version of following is proposed by Shou-Wu Zhang.
+The heights of points can be controlled by heights of varieties.
+The first version of the following was proposed by Shou-Wu Zhang.
 
 \begin{definition}\label{def:successive-minima}
-	Let $\dim X = d$ and $\bar L$ be an adelic line bundle with $L$ ample.
+	Let $\dim X = d$ and let $\overline{L}$ be an adelic line bundle with $L$ ample.
 	For $1 \leq i \leq d+1$, define the \emph{successive minima} by
-	\[ e_i(\bar L) \coloneqq \sup_{\substack{Z \subset X_{\bar K}\text{ closed}\\\dim Z \leq d-i}}\ \inf_{x \in X(\bar K)\setminus Z(\bar K)} h_{\bar L}(x), \qquad 1 \leq i \leq d+1. \]
-	The $e_1$ is the \emph{essential minimum}, and $e_{d+1} = \inf_x h_{\bar L}(x)$ is the absolute minimum.
+	\[ e_i(\overline{L}) \coloneqq \sup_{\substack{Z \subset X_{\overline{K}}\text{ closed}\\\dim Z \leq d-i}}\ \inf_{x \in X(\overline{K})\setminus Z(\overline{K})} h_{\overline{L}}(x), \qquad 1 \leq i \leq d+1. \]
+	The number $e_1$ is the \emph{essential minimum}, and $e_{d+1} = \inf_x h_{\overline{L}}(x)$ is the absolute minimum.
 \end{definition}
 
 We have $e_1 \geq \cdots \geq e_{d+1}$.
-For every generic sequence $(x_m)$, one has $\liminf_m h_{\bar L}(x_m) \geq e_1(\bar L)$.
-Indeed, it eventually avoids each fixed proper closed $Z$ in the definition.
+For every generic sequence $(x_m)$, one has $\liminf_m h_{\overline{L}}(x_m) \geq e_1(\overline{L})$.
+Indeed, it eventually avoids each fixed proper closed subset $Z$ in the definition.
 
 \begin{theorem}[{{Fundamental inequality, cf. \cite[Theorem 8.6.1]{Yuan-Guo-2025-FirstCourseArakelov}}}]\label{thm:fundamental-inequality}
-	Let $X/K$ be projective of dimension $d$, let $L$ be ample, and let $\bar L$ be relative semipositive.
+	Let $X/K$ be projective of dimension $d$, let $L$ be ample, and let $\overline{L}$ be semipositive.
 	Zhang's theorem of successive minima states
-	\[ e_1(\bar L) \geq h_{\bar L}(X) \geq \frac{e_1(\bar L)+\cdots+e_{d+1}(\bar L)}{d+1}. \]
+	\[ e_1(\overline{L}) \geq h_{\overline{L}}(X) \geq \frac{e_1(\overline{L})+\cdots+e_{d+1}(\overline{L})}{d+1}. \]
 \end{theorem}
 
 
 Now we turn to the dynamics.
 
 \begin{definition}\label{def:canonical-height}
-	Let $X/K$ be a projective variety, $f: X \to X$ a $q$-polarized endomorphism with $\bar L$ a canonical adelic line bundle.
-	The \emph{canonical height} of $f$ is defined as the point height $\widehat h_{f,L} \coloneqq h_{\bar L_f}$.
+	Let $X/K$ be a projective variety, $f: X \to X$ a $q$-polarized endomorphism with $\overline{L}_{f}$ a canonical adelic line bundle.
+	The \emph{canonical height} of $f$ is defined as the point height $\widehat h_{f,L} \coloneqq h_{\overline{L}_f}$.
 \end{definition}
 
 \begin{proposition}\label{prop:canonical-height-properties}
-	Let $f:X \to X$ be a $q$-polarized dynamics over $K$ with canonical adelic line bundle $\bar L_f$.
+	Let $f:X \to X$ be a $q$-polarized endomorphism over $K$ with canonical adelic line bundle $\overline{L}_f$.
 	\begin{enumerate}
 		\item The canonical height is nonnegative, and $\forall x \in X(\overline{K})$,
 		      \[ \widehat h_{f,L}(x) = 0 \quad\Longleftrightarrow\quad x\text{ is preperiodic}. \]
-		\item For $X = \bbP^d$, $L = \calO(1)$, and an infinite place $v$, $c_1(\bar L_{f,v}) = T_f$.
+		\item For $X = \bbP^d$, $L = \calO(1)$, and an infinite place $v$, $c_1(\overline{L}_{f,v}) = T_f$.
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	The (a) is by the formula $\widehat h(f(x)) = q \widehat h(x)$ and the Northcott property.
-	Note that all $f^n(x)$ are defined over the same $\rkk(x)$.
+	Part (a) follows from the formula $\widehat h(f(x)) = q \widehat h(x)$ and the Northcott property.
+	Note that all $f^n(x)$ are defined over the same field $\rkk(x)$.
 
-	For (c), take $S = c_1(\bar L_{f,v})$.
-	It has locally continuous potential $-\log \|s\|_v$.
+	For (b), take $S = c_1(\overline{L}_{f,v})$.
+	It has locally a continuous potential $-\log \|s\|_v$ for a local frame $s$.
 	Hence by \cref{prop:basic-properties-of-green-currents}, $q^{-n}(f^n)^*S = S$ converges to $T_f$.
 \end{proof}
 
@@ -474,16 +483,16 @@ Now we turn to the dynamics.
 	Let $X = \bbP^d_\bbQ$, $L = \calO(1)$ and $f \colon \bbP^d_\bbQ \to \bbP^d_\bbQ$ be the $q$-th power map $[x_0 : \cdots : x_d] \mapsto [x_0^q : \cdots : x_d^q]$ with $q \geq 2$.
 	We have $f^* L \cong L^{\otimes q}$ via $\alpha: f^*T_i \mapsto T_i^q$.
 	
-	Equipping $L$ with the standard maximal metric $\overline{\calO(1)}_{\max}$, we have at every place $v \in M_K$:
+	Equipping $L$ with the standard maximal metric $\overline{\calO(1)}_{\max}$, we have at every place $v \in M_{\bbQ}$:
 	\[ \| (f^* T_i)(x) \|_{\max, v} = \frac{|x_i^q|_v}{\max_j |x_j^q|_v} = \left( \frac{|x_i|_v}{\max_j |x_j|_v} \right)^q = \| T_i(x) \|_{\max, v}^q, \]
 	so $f^* \overline{\calO(1)}_{\max} \cong \overline{\calO(1)}_{\max}^{\otimes q}$ is an isometry.
-	By uniqueness of the canonical adelic line bundle, $\overline{L}_f = \overline{\calO(1)}_{\max}$, and the canonical height coincides with the standard logarithmic height of \cref{eg:standard-logarithmic-height}:
+	By uniqueness of the canonical adelic line bundle, $\overline{L}_f = \overline{\calO(1)}_{\max}$, and the canonical height coincides with the standard logarithmic height of \cref{eg:standard-logarithmic-height} for $[a_0:\cdots:a_d] \in \bbP^d(E)$:
 	\[ \widehat{h}_{f, \calO(1)}([a_0 : \cdots : a_d]) = \sum_{w \in M_E} \epsilon_w \log \max_i |a_i|_w. \]
 	By \cref{prop:canonical-height-properties}(a), $\widehat{h}_{f, \calO(1)}(x) = 0$ if and only if $x$ is preperiodic for $f$, i.e., every nonzero coordinate ratio $a_i / a_j$ ($a_j \neq 0$) is a root of unity.
 	
-	In particular, when $d = 1$, $x \in \overline{\bbQ}^\times$ is a periodic point of $f$ iff $x$ is a root of unity.
-	And $\hat{h}(x) = 0$ iff $x \in \overline{\bbZ}$ and $|\sigma(x)|_\infty \leq 1$ for all embedding $\sigma: \bbQ(x) \to \bbC$.
-	This recovers the Kronecker's theorem.
+	In particular, when $d = 1$, $x \in \overline{\bbQ}^\times$ is a preperiodic point of $f$ iff $x$ is a root of unity.
+	And $\hat{h}(x) = 0$ iff $x \in \overline{\bbZ}$ and $|\sigma(x)|_\infty \leq 1$ for all embeddings $\sigma: \bbQ(x) \to \bbC$.
+	This recovers Kronecker's theorem.
 \end{example}
 
 
@@ -491,7 +500,7 @@ Now we turn to the dynamics.
 	Let $A$ be an abelian variety over $K$.
 	For $n \in \bbZ$, let $[n] \colon A \to A$ denote multiplication by $n$.
 	By the Theorem of the Cube, every line bundle $L \in \Pic(A)$ satisfies
-	\[ [n]^* L \cong L^{\otimes \frac{n^2 + n}{2}} \otimes ([-1]^* L)^{\otimes \frac{n^2 - n}{2}}. \]
+	\[ [n]^* L \cong L^{\otimes \frac{n^2 + n}{2}} \otimes ([-1]^* L)^{\otimes \frac{n^2 - n}{2}}. \] 
 
 	Suppose that $L$ is symmetric, that is, $[-1]^* L \cong L$.
 	Then $[n]^*L \cong L^{n^2}$.
@@ -500,15 +509,15 @@ Now we turn to the dynamics.
 	It satisfies $\widehat{h}_L(x + y) + \widehat{h}_L(x - y) = 2\widehat{h}_L(x) + 2\widehat{h}_L(y)$ and hence induces a bilinear form 
 	\[ A(\overline{K}) \times A(\overline{K}) \to \bbR, \qquad (x,y) \mapsto \left<x,y\right>_L \coloneqq \widehat{h}_L(x+y) - \widehat{h}_L(x) - \widehat{h}_L(y). \]
 	When $L$ is ample, $\widehat{h}_L \geq 0$, and by \cref{prop:canonical-height-properties}(a), $\widehat{h}_L(x) = 0$ if and only if $x \in A(\overline{K})_{\mathrm{tors}}$.
-	See \cite[Section 6.1.4]{Yuan-Zhang-2026-AdelicLineBundles}
+	See \cite[Section 6.1.4]{Yuan-Zhang-2026-AdelicLineBundles}.
 
-	Another case is $L$ is anti-symmetric, that is, $[-1]^* L \cong L^\vee$.
+	Another case is when $L$ is anti-symmetric, that is, $[-1]^* L \cong L^\vee$.
 	This is equivalent to $L \in \Pic^0(A)$.
-	Denote by $\mu: A \times A \to A$ the multiplication morphism.
+	Denote by $\mu: A \times A \to A$ the addition morphism.
 	We have $\mu^*L \cong \pr_1^*L \otimes \pr_2^*L$.
 	See \cite[Theorem 1.3.13]{Yuan-Guo-2025-FirstCourseArakelov}.
 	Take $f = [q]$ with $q \geq 2$.
-	Although $L$ is not ample, there is also a unique adelic metric on $L$ such that $f^*\overline{L} \cong \overline{L}^{\otimes q}$.
+	Although $L$ is not ample, there is also a unique adelic metric on $L$ such that the chosen isomorphism $f^*\overline{L} \cong \overline{L}^{\otimes q}$ is an isometry.
 	Indeed, this adelic structure satisfies $\mu^*\overline{L} \cong \pr_1^*\overline{L} \otimes \pr_2^*\overline{L}$.
 	Hence we have $h_{\overline{L}}(x+y) = h_{\overline{L}}(x) + h_{\overline{L}}(y)$.
 	See \cite[Theorem 1.4.4]{Yuan-Guo-2025-FirstCourseArakelov}.
@@ -571,27 +580,49 @@ Now we turn to the dynamics.
 \subsection{Arithmetic equidistribution}\label{subsec:arithmetic-equidistribution}
 
 Let $X/K$ be a projective variety of dimension $d$ over a number field.
-Recall that $(x_m) \subset X(\bar K)$ is \emph{generic} if
+Recall that $(x_m) \subset X(\overline{K})$ is \emph{generic} if
 \[ \#\{m:x_m \in Z\} < \infty \qquad\text{for every proper closed }Z \subsetneq X. \]
-For $v \in M_K$ and $x \in X(\bar K)$, put
-\[ \delta_{x,v} \coloneqq \frac{1}{[K(x):K]}\sum_{\substack{\sigma:\rkk(x)\hookrightarrow\bbC_v\\ \text{extending }K \to \bbC_v}}\delta_{\sigma(x)}. \]
-Here $\rkk(x)$ is the residue field, and we view $\sigma(x)$ as a point on $X^\an_{\overline{v}}$ via the map $X(\overline{K}) \to X^\an_{\overline{v}}$ on \cref{constr:related-construction-in-berkovich-space}.
-It can be viewed as the Dirac measure on the Galois orbit of $x$.
+\Needspace{5\baselineskip}
+For $v \in M_K$ and $x \in X(\overline{K})$, put $E = \rkk(x) = K(x)$.
+By base change, we have
+\[ \Spec E \times_{\Spec K} \Spec K_v \cong \bigsqcup_{w \mid v} \Spec E_w. \]
+Thus each $w \mid v$ determines a point $x_w \in X_v^\an$ as in \cref{eg:adelic-line-bundle-on-points}.
+We put
+\[ \delta_{x,v} \coloneqq \frac{1}{[E:K]} \sum_{w \mid v} [E_w:K_v]\,\delta_{x_w} = \frac{1}{\epsilon_v} \sum_{w \mid v} \epsilon_w\,\delta_{x_w}. \]
+This is a probability measure since $\sum_{w \mid v} [E_w:K_v] = [E:K]$.
+
+\begin{remark}\label{rmk:pullback-of-galois-orbit-measure}
+	Let $\pi_v \colon X_{\overline v}^\an \to X_v^\an$ be the quotient map.
+	The normalized pullback of $\delta_{x,v}$ is
+	\[ \delta_{x,\overline v} \coloneqq \pi_v^*\delta_{x,v} = \frac{1}{[K(x):K]}\sum_{\substack{\sigma:\rkk(x)\hookrightarrow\bbC_v\\ \text{extending }K \to \bbC_v}}\delta_{\sigma(x)}. \]
+	Here $\rkk(x)$ is the residue field, and we view $\sigma(x)$ as a point on $X^\an_{\overline{v}}$ via the map $X(\overline{K}) \to X^\an_{\overline{v}}$ in \cref{constr:related-construction-in-berkovich-space}.
+	The measure $\delta_{x,\overline v}$ can be viewed as the uniform probability measure on the Galois orbit of $x$.
+	The $[E_w:K_v]$ embeddings inducing $w$ give the points above $x_w$, which form a single $G_{K_v}$-orbit.
+	Thus the mass of $x_w$ is divided equally among these points, each receiving mass $1/[E:K]$.
+	In particular, $(\pi_v)_*\delta_{x,\overline v} = \delta_{x,v}$, and $\delta_{x,\overline v}$ is the unique $G_{K_v}$-invariant lift of $\delta_{x,v}$.
+
+	For a semipositive adelic line bundle $\overline{L}$, let $\overline{L}_{\overline v}$ be the base change of $\overline{L}_v$ to $\bbC_v$.
+	In this subsection, we write $c_1(\overline{L}_v)^d \coloneqq (\pi_v)_*c_1(\overline{L}_{\overline v})^d$.
+	Thus for every $\varphi \in \scrC(X_v^\an,\bbR)$,
+	\[ \int_{X_v^\an} \varphi\,c_1(\overline{L}_v)^d = \int_{X_{\overline v}^\an} (\varphi \circ \pi_v)\,c_1(\overline{L}_{\overline v})^d. \]
+\end{remark}
 
 \begin{theorem}\label{thm:equidistribution-of-small-points}
-	Let $X/K$ be a projective variety and $\bar L$ be a nef adelic line bundle with $L$ big.
-	Let $(x_m) \subset X(\bar K)$ be generic sequence such that $h_{\bar L}(x_m) \longrightarrow h_{\bar L}(X)$.
+	Let $X/K$ be a projective variety and let $\overline{L}$ be a nef adelic line bundle with $L$ big.
+	Let $(x_m) \subset X(\overline{K})$ be a generic sequence such that $h_{\overline{L}}(x_m) \longrightarrow h_{\overline{L}}(X)$.
 	Then for every place $v \in M_K$, we have
-	\[ \delta_{x_m,v} \longrightarrow \mu_{\bar L,v} \coloneqq \frac{c_1(L, \|\cdot\|_v)^d}{L^d} \]
+	\[ \delta_{x_m,v} \longrightarrow \mu_{\overline{L},v} \coloneqq \frac{c_1(\overline{L}_v)^d}{L^d} \]
 	weakly on $X_v^\an$.
 \end{theorem}
+By $G_{K_v}$-invariance, this is equivalent to weak convergence on $X_{\overline v}^\an$ before pushforward.
 \begin{proof}[Idea]
-	We only give a proof of the case that $L$ is ample, $v$ is archimedean, $c_1(L,\|\cdot\|_v)$ is (strictly) positive.
-	For general case, see \cite[Theorem 9.4.1]{Yuan-Guo-2025-FirstCourseArakelov}.
+	We only give a proof of the case where $L$ is ample, $v$ is archimedean, $\|\cdot\|_v$ is $\cinf$, and $c_1(L,\|\cdot\|_v)$ is (strictly) positive.
+	For the general case, see \cite[Theorem 9.4.1]{Yuan-Guo-2025-FirstCourseArakelov}.
 
-	We need to show that for all $\varphi \in \scrC(X_v^\an,\bbR)$, 
-	\[ \lim_{m \to \infty} \int \varphi \delta_{x_m,v} = \lim_{m \to \infty}\frac{1}{[\rkk(x_m):K]}\sum_{\sigma:\rkk(x_m)\hookrightarrow\bbC} \varphi(\sigma(x)) = \int_{X_v^\an} \varphi \frac{c_1(L,\|\cdot\|_v)^d}{L^d}. \]
-	Fix $\varphi$.
+	We need to show that for all $\varphi \in \scrC(X_v^\an,\bbR)$,
+	\[ \lim_{m \to \infty} \int \varphi \delta_{x_m,v} = \int_{X_v^\an} \varphi \frac{c_1(\overline{L}_v)^d}{L^d}. \]
+	Fix $\varphi$. 
+	Since $\cinf$-functions are dense in the uniform norm and both measures have mass one, we may assume that $\varphi$ is $\cinf$ (after pullback to $X_{\overline{v}}^\an$).
 	For all $t \in \bbR$, set $\overline{L}(t) \coloneqq (L, \{\|\cdot\|_w'\}_{w \in M_K})$, where 
 	\[ \|\cdot \|_w' = \begin{cases}
 		\| \cdot \|_w, & w \neq v; \\
@@ -599,30 +630,28 @@ It can be viewed as the Dirac measure on the Galois orbit of $x$.
 	\end{cases} \]
 	Since $c_1(L,\|\cdot\|_v)$ is (strictly) positive, $c_1(L,\|\cdot\|_v')$ is still positive for $0 < |t| \ll 1$.
 
-	By definition of height,
+	By the definition of the height,
 	\begin{equation}\label{eq:estimation-of-heights-fundamental-inequality}
 	\begin{aligned}
-		 h_{\overline{L}(t)}(x) & = - \sum_{w \in M_{\rkk(x)}} \epsilon_w \log \|s(x)\|_w' = - \sum_{w \not\mid v} \varepsilon_w \log \|s(x)\|_w - \sum_{w | v} \varepsilon_w \log \|s(x)\|_w'  \\ 
-			& = - \sum_{w \not\mid v} \epsilon_w \log \|s(x)\|_w - \sum_{\substack{\sigma:\rkk(x)\hookrightarrow\bbC_v\\ \text{extending }K \to \bbC_v}} \frac{\varepsilon_v}{[\rkk(x):K]} \left( \log \|s(\sigma(x))\|_v - t\varphi(\sigma(x))\right)  \\
-		 & = h_{\overline{L}}(x) + t \epsilon_v \int_{X_{\overline{v}}^\an} \varphi \delta_{x,v}.
+		h_{\overline{L}(t)}(x) = h_{\overline{L}}(x) + t \sum_{w \mid v} \epsilon_w \varphi(x_w) = h_{\overline{L}}(x) + t \epsilon_v \int_{X_v^\an} \varphi \delta_{x,v}.
 	\end{aligned}
 	\end{equation}
 	And by \cref{lem:variance-of-arithmetic-intersection-under-change-of-metrics}, for $0 < |t| \ll 1$,
 	\begin{equation}\label{eq:estimation-of-volume-fundamental-inequality}
-		\overline{L}(t)^{d+1} = \overline{L}^{d+1} + (d+1) t \epsilon_v \int_{X_{\overline{v}}^\an} \varphi c_1(L,\|\cdot\|_v)^d + O(t^2).
+		\overline{L}(t)^{d+1} = \overline{L}^{d+1} + (d+1) t \epsilon_v \int_{X_v^\an} \varphi c_1(\overline{L}_v)^d + O(t^2).
 	\end{equation}
-	Since $x_m$ is generic, by the fundamental inequality (\cref{thm:fundamental-inequality}) and \cref{eq:estimation-of-heights-fundamental-inequality}, and since $x_m$ is small
+	Since $x_m$ is generic, by the fundamental inequality (\cref{thm:fundamental-inequality}) and \cref{eq:estimation-of-heights-fundamental-inequality}, and since $x_m$ is small, we get
 	\begin{equation}\label{eq:estimation-by-fundamental-inequality-equidistribution}
-		\liminf_{m \to \infty} h_{\overline{L}(t)}(x_m) = h_{\overline{L}}(X) + \epsilon_v \liminf_{m} t \int_{X_{\overline{v}}^\an} \varphi \delta_{x_m,v} \geq h_{\overline{L}(t)}(X) = \frac{\overline{L}(t)^{d+1}}{(d+1)(L^d)}. 
+		\liminf_{m \to \infty} h_{\overline{L}(t)}(x_m) = h_{\overline{L}}(X) + \epsilon_v \liminf_{m} t \int_{X_v^\an} \varphi \delta_{x_m,v} \geq h_{\overline{L}(t)}(X) = \frac{\overline{L}(t)^{d+1}}{(d+1)(L^d)}.
 	\end{equation}
 	Combining \cref{eq:estimation-of-volume-fundamental-inequality,eq:estimation-by-fundamental-inequality-equidistribution}, we get 
-	\[ \liminf_{m} t \int_{X_{\overline{v}}^\an} \varphi \delta_{x_m,v} \geq t \int_{X_{\overline{v}}^\an} \varphi \mu_{\overline{L},v} + O(t^2). \]
-	Taking $t$ along $t \to 0^+$ and $t \to 0^-$ and divide by $t$, the limit yields the desired equality from two direction.
+	\[ \liminf_{m} t \int_{X_v^\an} \varphi \delta_{x_m,v} \geq t \int_{X_v^\an} \varphi \mu_{\overline{L},v} + O(t^2). \]
+	Letting $t \to 0^+$ and $t \to 0^-$ after dividing by $t$, we get the desired equality from two directions.
 \end{proof}
 
 \begin{example}\label{eg:preperiodic-points-has-small-heights}
 	Let $f \colon X \to X$ be a $q$-polarized endomorphism ($q \geq 2$) of a projective variety $X/K$ of dimension $d$, with ample polarization $f^* L \cong L^{\otimes q}$ and nef canonical adelic line bundle $\overline{L}_f$.
-	Since the periodic points are dense, we have $h_{\overline{L}}(X) \leq 0$ and hence $h_{\overline{L}}(X) = 0$.
+	Since the periodic points are dense, we have $h_{\overline{L}_{f}}(X) \leq 0$ and hence $h_{\overline{L}_{f}}(X) = 0$.
 	By \cref{prop:canonical-height-properties}(a), every preperiodic point $x \in \Preper(f) \subset X(\overline{K})$ satisfies $h_{\overline{L}_f}(x) = \widehat{h}_{f, L}(x) = 0 = h_{\overline{L}_f}(X)$.
 	Thus any sequence $(x_m)$ of preperiodic points of $f$ is a sequence of small points for $\overline{L}_f$.
 \end{example}
@@ -631,7 +660,7 @@ It can be viewed as the Dirac measure on the Galois orbit of $x$.
 	In the setting of \cref{eg:preperiodic-points-has-small-heights}, fix any point $x_0 \in X(\overline{K})$.
 	For every integer $n \geq 1$ and every iterated preimage $y \in f^{-n}(x_0) \subset X(\overline{K})$, we have $f^n(y) = x_0$, so $\widehat{h}_{f, L}(f(z)) = q \widehat{h}_{f, L}(z)$ gives
 	\[ h_{\overline{L}_f}(y) = \widehat{h}_{f, L}(y) = \frac{\widehat{h}_{f, L}(x_0)}{q^n}. \]
-	Since $q \geq 2$, we have $h_{\overline{L}_f}(y_m) \to 0 = h_{\overline{L}_f}(X)$.
+	Choose $y_m \in f^{-m}(x_0)$ for each $m \geq 1$. Since $q \geq 2$, we have $h_{\overline{L}_f}(y_m) \to 0 = h_{\overline{L}_f}(X)$.
 	Hence $\{y_m\}$ is a small sequence.
 \end{example}
 
@@ -646,7 +675,7 @@ It can be viewed as the Dirac measure on the Galois orbit of $x$.
 	\[ \delta_{x_m, v} \longrightarrow \mu_{f, v} \qquad \text{weakly on } X_v^\an. \]
 \end{corollary}
 \begin{proof}
-	By \cref{eg:preperiodic-points-has-small-heights} or \cref{eg:backforward-orbit-has-small-heights}, and \cref{thm:equidistribution-of-small-points}.
+	This follows from \cref{eg:preperiodic-points-has-small-heights} or \cref{eg:backforward-orbit-has-small-heights}, and \cref{thm:equidistribution-of-small-points}.
 \end{proof}
 
 
