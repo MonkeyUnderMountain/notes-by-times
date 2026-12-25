@@ -1,0 +1,508 @@
+% !TeX root = what-is-dao.tex
+\section{What is DAO}
+
+\latexdeleted{On}\latexgrammar{In} this section, we fix a field $\kk$, usually a number field or \latexdeleted{\mbox{\Yang{}}}
+\begin{latexmathchange}
+	$\bbC$ (or an algebraically closed field $\kkk$ of characteristic zero).
+\end{latexmathchange}
+The moduli space $D_{q \acts d}$ is the moduli
+\begin{latexmathchange}
+	space (specifically, the coarse moduli space $D_{q \acts d} = \End_{\bbP^d, q} / \PGL_{d+1}$) of degree-$q$ endomorphisms of $\bbP^d$, where $q \geq 2$ and $d \geq 1$;
+	see \cite{Silverman-2012-ModuliSpacesArithmetic,Levy-2011-SpaceMorphismsProjective}.
+	In this section we focus on dimension $d = 1$, that is, rational maps $f : \bbP^1 \to \bbP^1$ of degree $q \geq 2$ and their coarse moduli space $D_{q \acts 1}$.
+	Since $\dim \End_{\bbP^1, q} = 2q + 1$, $\dim \PGL_2 = 3$, and every $f \in \End_{\bbP^1, q}(\kkk)$ has finite automorphism group, $D_{q \acts 1}$ is an irreducible affine rational variety of dimension
+	\[ \dim D_{q \acts 1} = (2q + 1) - 3 = 2q - 2. \]
+	(In the literature, $D_{q \acts 1}$ is commonly denoted by $\calM_q$ or $\mathrm{M}_q$;
+	for $q = 2$, the first multiplier spectrum identifies $D_{2 \acts 1} \cong \bbA^2$.)
+	Inside $D_{q \acts 1}$, the conjugacy classes of polynomials of degree $q$ form a closed subvariety $\calP_q \cong \mathrm{Poly}_q / \Aut(\bbA^1)$ of dimension $q - 1$.
+
+	The goal of this section is to introduce the bifurcation current $T_{\mathrm{bif}}$ and bifurcation measure $\mu_{\mathrm{bif}}$, explain why post-critically finite (PCF) maps are dynamically and arithmetically special (via rigidity, heights, and equidistribution toward $\mu_{\mathrm{bif}}$), motivate the \emph{Dynamical Andr\'e--Oort (DAO) conjecture}, and state the theorems of Ji and Xie \cite{Ji-Xie-2023-DAOCurves,Ji-Xie-2026-ProofDAO}.
+	General references for this section are \cite{Silverman-2012-ModuliSpacesArithmetic,DeMarco-2016-BifurcationsIntersectionsHeights,DeMarco-2018-DynamicalModuliSpaces,DeMarco-2019-CRITICALORBITSARITHMETIC}, together with the foundational papers of Baker--DeMarco (\emph{Preperiodic points and unlikely intersections}, Duke Math.\ J.\ 159 (2011), 1--29; \emph{Special curves and postcritically finite polynomials}, Forum Math.\ Pi 1 (2013), e3) and the monograph of Favre--Gauthier (\emph{The Arithmetic of Polynomial Dynamical Pairs}, Annals of Mathematics Studies 214, Princeton Univ.\ Press, 2022).
+\end{latexmathchange}
+
+
+\subsection{Critical points and bifurcations}\label{subsec:critical-point-bifurcation}
+
+\begin{latexmathchange}
+	For a degree-$q$ endomorphism $f : \bbP^1 \to \bbP^1$ ($q \geq 2$) over $\kkk$, let
+	\[ \upoperatorname{Crit}(f) \coloneqq \{ c \in \bbP^1(\kkk) \mid e_f(c) > 1 \} \]
+	be its set of critical (ramification) points, where $e_f(c)$ denotes the ramification index of $f$ at $c$.
+	By the Riemann--Hurwitz formula,
+	\[ \sum_{c \in \upoperatorname{Crit}(f)} (e_f(c) - 1) = 2q - 2, \]
+	so $f$ has $2q - 2$ critical points counted with multiplicity---matching the dimension $\dim D_{q \acts 1} = 2q - 2$.
+	In complex and algebraic dynamics, the forward orbits of these critical points control the stability and bifurcations of families of rational maps.
+
+	Let $\Lambda$ be a connected complex manifold (for DAO, usually the smooth locus of an irreducible quasi-projective variety over $\bbC$ or $\overline{\bbQ}$), and let
+	\[ f : \bbP^1 \times \Lambda \longrightarrow \bbP^1 \times \Lambda, \qquad (z, t) \longmapsto (f_t(z), t) \]
+	be a holomorphic (or algebraic) family of degree-$q$ endomorphisms ($q \geq 2$), with projections $p_1 : \bbP^1 \times \Lambda \to \bbP^1$ and $p_2 : \bbP^1 \times \Lambda \to \Lambda$.
+	We say that $f$ is \emph{isotrivial} if the induced moduli morphism $\Lambda \to D_{q \acts 1}$ is constant.
+	For an algebraic family, after passing to a finite branched cover of $\Lambda$, we may assume that the $2q - 2$ critical points (counted with multiplicity) are given by regular sections $c_1, \dots, c_{2q-2} : \Lambda \to \bbP^1$;
+	we then call $(f; c_1, \dots, c_{2q-2})$ a \emph{critically marked family}.
+	Throughout, we keep the normalization $\omega_\FS = \frac{1}{2} \ddc \log(1 + |z|^2)$ of mass $1$ on $\bbP^1(\bbC)$ (so $\pi^* \omega_\FS = \ddc \log \|w\|$ for the projection $\pi : \bbC^2 \setminus \{0\} \to \bbP^1$ and the Euclidean norm $\|\cdot\|$ on $\bbC^2$).
+\end{latexmathchange}
+
+\needspace{6\baselineskip}
+\begin{proposition}[Relative Green current and homogeneous Green function]\label{prop:relative-green-current}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1 \times \Lambda \to \bbP^1 \times \Lambda$ be a holomorphic family of degree-$q$ endomorphisms ($q \geq 2$).
+		\begin{enumerate}
+			\item (\emph{Local homogeneous Green function.}) On any open subset $U \subset \Lambda$ over which $f$ lifts to a holomorphic family of non-degenerate degree-$q$ homogeneous polynomial maps $F_t : \bbC^2 \to \bbC^2$ ($F_t^{-1}(0) = \{0\}$), the sequence $G_n(z, t) \coloneqq q^{-n} \log \|F_t^n(z)\|$ converges locally uniformly on $(\bbC^2 \setminus \{0\}) \times U$ to a continuous plurisubharmonic function $G_F(z, t)$ satisfying
+			      \[ G_F(\lambda z, t) = G_F(z, t) + \log |\lambda| \quad (\lambda \in \bbC^*), \qquad G_F\bigl(F_t(z), t\bigr) = q\, G_F(z, t). \]
+			\item (\emph{Global relative Green current.}) The closed positive $(1,1)$-current $\ddc G_F$ is independent of the choice of lift $F_t$ and descends to a global closed positive $(1,1)$-current $T_f$ on $\bbP^1 \times \Lambda$ with continuous local potentials, given globally by the weak limit
+			      \[ T_f \coloneqq \lim_{n \to \infty} \frac{(f^n)^* p_1^* \omega_\FS}{q^n}. \]
+			\item (\emph{Invariance and fiber slicing.}) The current $T_f$ satisfies $f^* T_f = q T_f$, and for every $t_0 \in \Lambda$ its pullback along the fiber inclusion $\iota_{t_0} : \bbP^1 \injmap \bbP^1 \times \Lambda$, $x \mapsto (x, t_0)$, recovers the single-map Green current:
+			      \[ \iota_{t_0}^* T_f = T_{f_{t_0}} \qquad \bigl(\text{equivalently, } T_f \wedge [\bbP^1 \times \{t_0\}] = (\iota_{t_0})_* T_{f_{t_0}}\bigr). \]
+		\end{enumerate}
+		See \cite{DeMarco-2003-DynamicsRationalMaps,Dinh-Sibony-2010-DynamicsSeveralComplex,Berteloot-2013-BifurcationCurrentsHolomorphic}.
+	\end{latexmathchange}
+\end{proposition}
+\begin{proof}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		On $(\bbC^2 \setminus \{0\}) \times U$, define $u(z, t) \coloneqq q^{-1} \log \|F_t(z)\| - \log \|z\|$.
+		By degree-$q$ homogeneity of $F_t$, $u(\lambda z, t) = u(z, t)$ for all $\lambda \in \bbC^*$, so $u$ descends to a continuous function on $\bbP^1(\bbC) \times U$.
+		For every compact $K \subset U$, compactness of $\bbP^1(\bbC) \times K$ gives a constant $C_K > 0$ with $|u(z, t)| \leq C_K$ on $(\bbC^2 \setminus \{0\}) \times K$.
+		Since $F_t$ is non-degenerate, $F_t^j(z) \neq 0$ for all $z \neq 0$, and we have the telescoping identity
+		\[ G_n(z, t) - \log \|z\| = \sum_{j = 0}^{n - 1} \frac{1}{q^j} u\bigl(F_t^j(z), t\bigr). \]
+		The $j$-th summand is bounded by $C_K q^{-j}$ on $(\bbC^2 \setminus \{0\}) \times K$, so $G_n - \log \|\cdot\|$ converges uniformly on $(\bbC^2 \setminus \{0\}) \times K$ to a continuous $\bbC^*$-invariant function, descending to a continuous function $g_F$ on $\bbP^1 \times U$.
+		Because each $G_n(z, t) = \frac{1}{2q^n} \log \|F_t^n(z)\|^2$ is plurisubharmonic, the locally uniform limit $G_F = \log \|\cdot\| + \pi^* g_F$ is continuous and plurisubharmonic;
+		the scaling and invariance identities follow directly from the definition of $G_n$.
+
+		For (b), any other holomorphic lift over $U$ has the form $\widetilde{F}_t = \alpha(t) F_t$ with $\alpha \in \scrO^*(U)$, giving $G_{\widetilde{F}}(z, t) = G_F(z, t) + \frac{1}{q - 1} \log |\alpha(t)|$.
+		Since $\log |\alpha(t)|$ is pluriharmonic on $U$, $\ddc G_{\widetilde{F}} = \ddc G_F$.
+		As $\pi^*(p_1^* \omega_\FS + \ddc g_F) = \ddc G_F$, the local currents $p_1^* \omega_\FS + \ddc g_F$ glue to a global closed positive $(1,1)$-current $T_f$ on $\bbP^1 \times \Lambda$ with continuous local potentials, and $q^{-n}(f^n)^* p_1^* \omega_\FS = p_1^* \omega_\FS + \ddc g_n \to T_f$ weakly since $g_n \to g_F$ locally uniformly.
+
+		For (c), $f^* T_f = q T_f$ follows immediately from $G_F(F_t(z), t) = q G_F(z, t)$ (or the global limit).
+		Finally, since $T_f$ has continuous local potentials $g_F$, its pullback along $\iota_{t_0}$ is well-defined by restricting potentials:
+		$\iota_{t_0}^* T_f = \omega_\FS + \ddc\bigl(g_F(\cdot, t_0)\bigr) = T_{f_{t_0}}$, because $G_F(\cdot, t_0)$ is the homogeneous Green function of $f_{t_0}$.
+	\end{latexmathchange}
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Lyapunov exponent and bifurcation current; DeMarco \cite{DeMarco-2003-DynamicsRationalMaps}]\label{thm:demarco-lyapunov-and-bifurcation}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1 \times \Lambda \to \bbP^1 \times \Lambda$ be a holomorphic family of degree-$q$ rational maps ($q \geq 2$), and define its \emph{Lyapunov exponent} function by
+		\[ L(t) \coloneqq L(f_t) = \int_{\bbP^1} \log \|\upd f_t\|_\FS \, \upd\mu_{f_t}. \]
+		\begin{enumerate}
+			\item (\emph{Conjugacy invariance.}) For any $\phi \in \PGL_2(\bbC)$, $L(\phi \circ f_t \circ \phi^{-1}) = L(f_t)$.
+			      In particular, $L$ descends to a well-defined function on $D_{q \acts 1}(\bbC)$.
+			\item (\emph{Critical-point formula.}) On any open subset $U \subset \Lambda$ carrying a homogeneous lift $F_t : \bbC^2 \to \bbC^2$ of $f_t$ and nowhere-vanishing holomorphic lifts $\tilde{c}_1(t), \dots, \tilde{c}_{2q-2}(t)$ of the critical points (counted with multiplicity), write the Jacobian determinant as
+			      \[ \det DF_t(z) = C(t) \prod_{i = 1}^{2q - 2} \det\bigl(z, \tilde{c}_i(t)\bigr) \qquad \bigl(C \in \scrO^*(U)\bigr). \]
+			      Then
+			      \[ L(t) = \sum_{i = 1}^{2q - 2} G_{F_t}\bigl(\tilde{c}_i(t)\bigr) + \log |C(t)| - \frac{2}{q} \log \bigl|\upoperatorname{Res}(F_t)\bigr| - \log q, \]
+			      where $\upoperatorname{Res}(F_t) \in \scrO^*(U)$ is the resultant of the two homogeneous coordinates of $F_t$.
+			\item (\emph{Bifurcation current.}) The function $L$ is continuous and plurisubharmonic on $\Lambda$.
+			      Consequently, the \emph{bifurcation current}
+			      \[ T_{\mathrm{bif}} \coloneqq \ddc L \]
+			      is a closed positive $(1,1)$-current on $\Lambda$ with continuous local potentials (descending to $D_{q \acts 1}(\bbC)$), given locally by
+			      \[ T_{\mathrm{bif}}|_U = \sum_{i = 1}^{2q - 2} \ddc G_{F_t}\bigl(\tilde{c}_i(t)\bigr). \]
+		\end{enumerate}
+		See \cite[Theorem 1.1]{DeMarco-2003-DynamicsRationalMaps} and \cite[\S 4.2.3]{Berteloot-2013-BifurcationCurrentsHolomorphic}.
+	\end{latexmathchange}
+\end{theorem}
+\begin{proof}[Proof of (a) and deduction of (c) from (b)]
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		For (a), put $g = \phi \circ f_t \circ \phi^{-1}$.
+		Since $\mu_g = \phi_* \mu_{f_t}$, the chain rule and $f_t$-invariance of $\mu_{f_t}$ give
+		\begin{align*}
+			L(g) & = \int_{\bbP^1} \log \|\upd g_{\phi(z)}\|_\FS \, \upd\mu_{f_t}(z) \\
+			     & = \int_{\bbP^1} \bigl(\log \|\upd \phi_{f_t(z)}\|_\FS + \log \|\upd(f_t)_z\|_\FS - \log \|\upd \phi_z\|_\FS\bigr) \, \upd\mu_{f_t}(z) = L(f_t).
+		\end{align*}
+		For (c), by \cref{prop:relative-green-current}(a) each term $t \mapsto G_{F_t}(\tilde{c}_i(t))$ is continuous and plurisubharmonic on $U$ (and continuity/plurisubharmonicity of $L$ extends across any ramification locus of the critical-point marking because $L$ is locally bounded and continuous on $\Lambda$).
+		Since $C(t)$ and $\upoperatorname{Res}(F_t)$ are nowhere-vanishing holomorphic functions on $U$, the terms $\log |C(t)|$, $-\frac{2}{q}\log|\upoperatorname{Res}(F_t)|$, and $-\log q$ are pluriharmonic on $U$.
+		Applying $\ddc$ kills these pluriharmonic terms and yields $T_{\mathrm{bif}}|_U = \sum_{i = 1}^{2q - 2} \ddc G_{F_t}(\tilde{c}_i(t))$.
+	\end{latexmathchange}
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Stability and bifurcation locus; Ma\~n\'e--Sad--Sullivan, DeMarco]\label{thm:stability-and-bifurcation-locus}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1 \times \Lambda \to \bbP^1 \times \Lambda$ be a holomorphic family of degree-$q$ rational maps ($q \geq 2$).
+		Define the \emph{bifurcation locus} by $\upoperatorname{Bif}(f) \coloneqq \Supp(T_{\mathrm{bif}})$ and the \emph{stability locus} by $\Lambda_{\mathrm{stab}} \coloneqq \Lambda \setminus \upoperatorname{Bif}(f)$.
+		Then $\Lambda_{\mathrm{stab}}$ is open and dense in $\Lambda$, and for $t_0 \in \Lambda$ the following are equivalent:
+		\begin{enumerate}
+			\item $t_0 \in \Lambda_{\mathrm{stab}}$ (equivalently, $L$ is pluriharmonic in a neighborhood of $t_0$);
+			\item for every critical point $c_i$ (marked on a neighborhood of $t_0$ after a local branched cover), the sequence of maps $\{t \mapsto f_t^n(c_i(t))\}_{n \geq 0}$ forms a normal family near $t_0$ (equivalently, $\ddc G_{F_t}(\tilde{c}_i(t)) = 0$ near $t_0$);
+			\item the Julia set $t \mapsto J(f_t)$ moves by a holomorphic motion in a neighborhood of $t_0$ (equivalently, no periodic cycle changes stability type by crossing multiplier modulus $1$ near $t_0$).
+		\end{enumerate}
+		See \cite{Mane-Sad-Sullivan-1983-DynamicsRationalMaps,DeMarco-2003-DynamicsRationalMaps,Berteloot-2013-BifurcationCurrentsHolomorphic}.
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{definition}[Higher bifurcation currents and bifurcation measure]\label{def:bifurcation-measure}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Since $L$ is continuous and plurisubharmonic on $\Lambda$ (\cref{thm:demarco-lyapunov-and-bifurcation}(c)), the Bedford--Taylor exterior powers
+		\[ T_{\mathrm{bif}}^k \qquad (1 \leq k \leq \dim \Lambda) \]
+		are well-defined closed positive $(k, k)$-currents on $\Lambda$, called the \emph{higher bifurcation currents}.
+		When $k = \dim \Lambda$, the positive Radon measure
+		\[ \mu_{\mathrm{bif}} \coloneqq T_{\mathrm{bif}}^{\dim \Lambda} \]
+		is called the \emph{bifurcation measure} of the family \cite{Bassanelli-Berteloot-2005-BifurcationCurrentsHolomorphic,Berteloot-2013-BifurcationCurrentsHolomorphic}.
+		On the moduli space $D_{q \acts 1}$ (of dimension $2q - 2$), $\mu_{\mathrm{bif}} = T_{\mathrm{bif}}^{2q - 2}$ is nonzero and has finite total mass.
+	\end{latexmathchange}
+\end{definition}
+
+\needspace{6\baselineskip}
+\begin{remark}[Link to critical height and PCF points]\label{rmk:bifurcation-to-pcf-bridge}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		By \cref{thm:demarco-lyapunov-and-bifurcation} and \cref{thm:stability-and-bifurcation-locus}, the current $T_{\mathrm{bif}}$ detects precisely the instability of the $2q - 2$ critical orbits.
+		Moreover, on algebraic families over $\overline{\bbQ}$, $T_{\mathrm{bif}}$ is the archimedean curvature current associated with the critical height $\hat{h}_{\mathrm{crit}}$ introduced in \cref{thm:bijl-northcott} \cite{DeMarco-2016-BifurcationsIntersectionsHeights,Yuan-Zhang-2026-AdelicLineBundles}.
+		In \cref{subsec:pcf-dynamics}, we will see both when $T_{\mathrm{bif}}$ vanishes identically (\cref{thm:mcmullen-stability}) and how PCF points recover $\mu_{\mathrm{bif}}$ by equidistribution (\cref{thm:pcf-equidistribution}).
+	\end{latexmathchange}
+\end{remark}
+
+
+\subsection{PCF points}\label{subsec:pcf-dynamics}
+
+\begin{latexmathchange}
+	By \cref{thm:demarco-lyapunov-and-bifurcation} and \cref{thm:stability-and-bifurcation-locus}, critical orbits completely govern the stability and bifurcations of rational maps.
+	At the level of individual points in $D_{q \acts 1}$, the most dynamically rigid and arithmetically special parameters are those for which \emph{every} critical point has a finite forward orbit.
+\end{latexmathchange}
+
+\needspace{6\baselineskip}
+\begin{definition}\label{def:pcf-points}
+	Let $f: \bbP^1 \to \bbP^1$ be \latexdeleted{a}\latexgrammar{an} endomorphism of degree $q$ \latexmath{($q \geq 2$) over $\kkk$}.
+	We say that $f$ is \emph{post-critically finite} \latexmath{(PCF)} if
+	\latexdeleted{\mbox{\Yang{}}}
+	\begin{latexmathchange}
+		every critical point of $f$ has a finite forward orbit under $f$.
+		More explicitly, the \emph{post-critical set} of $f$ is
+		\[ P(f) \coloneqq \bigcup_{n \geq 1} f^n(\upoperatorname{Crit}(f)). \]
+		Thus $f$ is PCF if and only if $P(f)$ is finite, equivalently $\upoperatorname{Crit}(f) \subset \Preper(f)$.
+		Since this property is invariant under $\PGL_2$-conjugation, it defines the subset of \emph{PCF points} in $D_{q \acts 1}(\kkk)$.
+	\end{latexmathchange}
+\end{definition}
+
+\needspace{6\baselineskip}
+\begin{example}[Basic PCF maps]\label{eg:basic-pcf-maps}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		We list the most classical families of PCF maps on $\bbP^1$ of degree $q \geq 2$:
+		\begin{enumerate}
+			\item \emph{Power maps:} $f(z) = z^q$.
+			      The critical points are $0$ and $\infty$, each of multiplicity $q - 1$, and both are fixed.
+			      Hence $P(f) = \{0, \infty\}$.
+			\item \emph{Chebyshev polynomials:} $T_q \in \bbZ[z]$, characterized by $T_q(z + z^{-1}) = z^q + z^{-q}$.
+			      Under the degree-$2$ map $\pi(z) = z + z^{-1}$, the branch locus is $\{-2, 2, \infty\}$ and $T_q \circ \pi = \pi \circ (z \mapsto z^q)$.
+			      The finite critical points $2\cos(k\pi / q)$ ($1 \leq k \leq q - 1$) map in one step into $\{-2, 2\}$, while $T_q(2) = 2$, $T_q(-2) = 2(-1)^q \in \{-2, 2\}$, and $T_q(\infty) = \infty$.
+			      Hence $P(T_q) \subseteq \{-2, 2, \infty\}$.
+			\item \emph{Quadratic PCF polynomials:} Consider $f_c(z) = z^2 + c$ ($c \in \bbC$).
+			      Its critical points are $0$ and $\infty$, with $\infty$ fixed, so $f_c$ is PCF if and only if $0 \in \Preper(f_c)$.
+			      Concrete examples include:
+			      \begin{itemize}[nosep]
+				      \item $c = 0$: $0 \mapsto 0$ (fixed, the power map $z^2$);
+				      \item $c = -1$: $0 \mapsto -1 \mapsto 0$ (periodic of period $2$, the basilica);
+				      \item $c = -2$: $0 \mapsto -2 \mapsto 2 \mapsto 2$ (strictly preperiodic; this is $T_2(z) = z^2 - 2$);
+				      \item $c = \im$: $0 \mapsto \im \mapsto -1 + \im \mapsto -\im \mapsto -1 + \im$ (strictly preperiodic; a Misiurewicz parameter).
+			      \end{itemize}
+			      For each pair of integers $m > n \geq 0$, the equation $f_c^m(0) = f_c^n(0)$ is a nonconstant polynomial equation in $c$ over $\bbQ$ of degree $2^{m-1}$, so there are infinitely many quadratic PCF polynomials, all with $c \in \overline{\bbQ}$.
+		\end{enumerate}
+	\end{latexmathchange}
+\end{example}
+
+\needspace{6\baselineskip}
+\begin{definition}[Latt\`es and flexible Latt\`es maps]\label{def:lattes-maps}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		A degree-$q$ morphism $f : \bbP^1 \to \bbP^1$ ($q \geq 2$) over $\kkk$ is called a \emph{Latt\`es map} if there exist an elliptic curve $E / \kkk$, a finite surjective morphism $\pi : E \to \bbP^1$, and a morphism $\alpha : E \to E$ of the form $\alpha(P) = \phi(P) + P_0$ (with $\phi \in \End(E)$ an isogeny of degree $q$ and $P_0 \in E(\kkk)$) such that the diagram
+		\[
+			\begin{tikzcd}
+				E \arrow[r, "\alpha"] \arrow[d, "\pi"'] & E \arrow[d, "\pi"] \\
+				\bbP^1 \arrow[r, "f"'] & \bbP^1
+			\end{tikzcd}
+		\]
+		commutes.
+		See Milnor (\emph{On Latt\`es maps}, in \emph{Dynamics on the Riemann Sphere}, EMS, 2006, pp.\ 9--43) and Silverman (\emph{The Arithmetic of Dynamical Systems}, GTM 241, Springer, 2007, \S 6.4).
+
+		When $\pi : E \to E / \langle -1 \rangle \cong \bbP^1$ has degree $2$ and $\alpha(P) = mP + T$ for some integer $m \in \bbZ$ with $|m| \geq 2$ (so $q = m^2$) and $T \in E[2]$ (which ensures $\alpha(-P) = -\alpha(P)$ so that $\alpha$ descends to $\bbP^1$), $f$ is called a \emph{flexible Latt\`es map}.
+	\end{latexmathchange}
+\end{definition}
+
+\needspace{6\baselineskip}
+\begin{proposition}[Every Latt\`es map is PCF]\label{prop:lattes-maps-are-pcf}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Every Latt\`es map $f : \bbP^1 \to \bbP^1$ over $\kkk$ is PCF, with $\#P(f) \leq 4$.
+	\end{latexmathchange}
+\end{proposition}
+\begin{proof}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Since $\characteristic \kkk = 0$, the isogeny $\phi$ and hence $\alpha : E \to E$ are \'etale, so $e_\alpha(P) = 1$ for every $P \in E(\kkk)$.
+		From $f \circ \pi = \pi \circ \alpha$, multiplicativity of ramification indices gives
+		\[ e_f(\pi(P)) \cdot e_\pi(P) = e_\pi(\alpha(P)) \cdot e_\alpha(P) = e_\pi(\alpha(P)). \]
+		In particular, if $x = \pi(P) \in \upoperatorname{Crit}(f)$ then $e_\pi(\alpha(P)) = e_f(x) e_\pi(P) > 1$, so $f(x) = \pi(\alpha(P))$ lies in the branch locus $B_\pi \subset \bbP^1(\kkk)$ of $\pi$.
+		Moreover, if $y = \pi(Q) \in B_\pi$ (meaning $e_\pi(Q) > 1$), then $e_\pi(\alpha(Q)) = e_f(y) e_\pi(Q) \geq e_\pi(Q) > 1$, so $f(y) \in B_\pi$ as well.
+		Thus $P(f) \subseteq B_\pi$.
+		By the Riemann--Hurwitz formula applied to $\pi : E \to \bbP^1$, we have $\sum_{Q \in E} (e_\pi(Q) - 1) = 2 \deg \pi$, and since each $e_\pi(Q) \geq 2$ at a ramification point satisfies $e_\pi(Q) - 1 \geq \frac{1}{2} e_\pi(Q)$, counting fibers over $B_\pi$ yields $\#B_\pi \leq 4$.
+		Hence $P(f)$ is finite of size at most $4$.
+	\end{latexmathchange}
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{example}[A flexible Latt\`es curve in $D_{4 \acts 1}$]\label{eg:flexible-lattes-curve}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		For $\lambda \in \bbC \setminus \{0, 1\}$, let $E_\lambda$ be the Legendre elliptic curve $y^2 = x(x - 1)(x - \lambda)$ with $\pi(x, y) = x : E_\lambda \to \bbP^1$ (branched over $B_\pi = \{0, 1, \lambda, \infty\}$).
+		Descending the duplication map $[2] : E_\lambda \to E_\lambda$ yields the degree-$4$ rational map
+		\[ f_\lambda(x) = \frac{(x^2 - \lambda)^2}{4x(x - 1)(x - \lambda)}. \]
+		Direct computation shows that
+		\[ f_\lambda(x) - 1 = \frac{(x^2 - 2x + \lambda)^2}{4x(x - 1)(x - \lambda)}, \qquad f_\lambda(x) - \lambda = \frac{(x^2 - 2\lambda x + \lambda)^2}{4x(x - 1)(x - \lambda)}. \]
+		Hence all $6$ critical points (the roots of $x^2 - \lambda$, $x^2 - 2x + \lambda$, and $x^2 - 2\lambda x + \lambda$) are simple, map in one step into $\{0, 1, \lambda\}$, and map in two steps to the fixed point $\infty$, so $P(f_\lambda) = \{0, 1, \lambda, \infty\}$ for every $\lambda$.
+		Because the cross-ratio of the $4$ post-critical points determines $j(E_\lambda) = 256 (\lambda^2 - \lambda + 1)^3 / (\lambda^2(\lambda - 1)^2)$, varying $\lambda$ sweeps out a $1$-dimensional algebraic curve in $D_{4 \acts 1}$ consisting \emph{entirely} of PCF points.
+		In general, every flexible Latt\`es family in $D_{m^2 \acts 1}$ forms such a $1$-dimensional curve of PCF points;
+		by contrast, Latt\`es maps arising from CM endomorphisms or quotients of order $3, 4, 6$ are isolated (\emph{rigid Latt\`es maps}).
+	\end{latexmathchange}
+\end{example}
+
+\needspace{6\baselineskip}
+\begin{remark}[Exceptional maps]\label{rmk:exceptional-maps}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Power maps $z^{\pm q}$, Chebyshev polynomials $\pm T_q$, and Latt\`es maps are collectively called \emph{integrable} (or \emph{exceptional}) rational maps of $\bbP^1$.
+		They are precisely the maps whose equilibrium measure $\mu_f$ is smooth (or absolutely continuous with respect to Lebesgue measure on $\bbP^1(\bbC)$ or on a smooth curve) and whose dynamics descend from endomorphisms of a $1$-dimensional algebraic group ($\bbG_m$ or an elliptic curve).
+		Among them, the flexible Latt\`es families are the \emph{only} continuous deformations of PCF maps in $D_{q \acts 1}$.
+	\end{latexmathchange}
+\end{remark}
+
+\needspace{6\baselineskip}
+\begin{theorem}[McMullen's stability theorem {\cite[Theorem 2.2]{McMullen-1987-FamiliesRationalMaps}}]\label{thm:mcmullen-stability}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1 \times \Lambda \to \bbP^1 \times \Lambda$ be a non-isotrivial algebraic family of rational maps of degree $q \geq 2$ over an irreducible quasi-projective variety $\Lambda / \bbC$.
+		Then $f$ is structurally stable ($T_{\mathrm{bif}} = 0$, equivalently $\upoperatorname{Bif}(f) = \emptyset$) if and only if $f$ is a flexible Latt\`es family.
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Thurston rigidity; Douady--Hubbard]\label{thm:thurston-rigidity}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1_\bbC \to \bbP^1_\bbC$ be a PCF rational map of degree $q \geq 2$ which is not a flexible Latt\`es map.
+		Then $[f] \in D_{q \acts 1}(\bbC)$ is isolated in the locus of rational maps sharing the same combinatorial critical orbit relations (and in fact is uniquely determined up to $\PGL_2(\bbC)$-conjugacy by its Thurston combinatorial equivalence class).
+		See Douady--Hubbard (\emph{A proof of Thurston's topological characterization of rational functions}, Acta Math.\ 171 (1993), 263--297).
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{corollary}[Algebraicity and countability of non-Latt\`es PCF points]\label{cor:pcf-algebraicity}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Every non-Latt\`es PCF point $[f] \in D_{q \acts 1}(\bbC)$ belongs to $D_{q \acts 1}(\overline{\bbQ})$.
+		In particular, outside the flexible Latt\`es locus, the set of PCF points in $D_{q \acts 1}(\bbC)$ is countable.
+	\end{latexmathchange}
+\end{corollary}
+\begin{proof}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		On a finite branched cover of $D_{q \acts 1}$ marking the critical points $c_1, \dots, c_{2q-2}$, the finite system of equations $f^{m_i}(c_i) = f^{n_i}(c_i)$ ($1 \leq i \leq 2q - 2$) satisfied by $[f]$ defines a Zariski-closed subscheme over $\bbQ$.
+		By \cref{thm:thurston-rigidity}, the component containing $[f]$ has dimension $0$, so $[f]$ is a $\overline{\bbQ}$-point;
+		countability follows since there are countably many systems $(m_i, n_i)$.
+	\end{latexmathchange}
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Critical height and Northcott property; Benedetto--Ingram--Jones--Levy]\label{thm:bijl-northcott}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		For $f \in \End_{\bbP^1, q}(\overline{\bbQ})$, define its \emph{critical height} by
+		\[ \hat{h}_{\mathrm{crit}}(f) \coloneqq \sum_{c \in \upoperatorname{Crit}(f)} (e_f(c) - 1)\, \hat{h}_f(c), \]
+		where $\hat{h}_f : \bbP^1(\overline{\bbQ}) \to \bbR_{\geq 0}$ is the Call--Silverman canonical height of $f$ (see \cite{Silverman-2012-ModuliSpacesArithmetic}).
+		Then:
+		\begin{enumerate}
+			\item $\hat{h}_{\mathrm{crit}}$ descends to a function $D_{q \acts 1}(\overline{\bbQ}) \to \bbR_{\geq 0}$, and $\hat{h}_{\mathrm{crit}}([f]) = 0$ if and only if $[f]$ is PCF.
+			\item Away from the flexible Latt\`es locus, the set of PCF points in $D_{q \acts 1}(\overline{\bbQ})$ has bounded Weil height (with respect to any ample height on a projective compactification of $D_{q \acts 1}$).
+			\item Consequently, by Northcott's theorem, for every number field $K$ and every $D \geq 1$, there are only finitely many non-Latt\`es PCF classes $[f] \in D_{q \acts 1}(\overline{\bbQ})$ with $[K([f]) : K] \leq D$.
+		\end{enumerate}
+		See Benedetto--Ingram--Jones--Levy (\emph{Attracting cycles in $p$-adic dynamics and height bounds for post-critically finite maps}, Duke Math.\ J.\ 163 (2014), no.\ 13, 2325--2356).
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Equidistribution of PCF points toward $\mu_{\mathrm{bif}}$]\label{thm:pcf-equidistribution}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		On $D_{q \acts 1}$ (and similarly on the polynomial locus $\calP_q$), the critical height $\hat{h}_{\mathrm{crit}}$ arises from a nef, big adelic line bundle whose archimedean curvature current is proportional to $T_{\mathrm{bif}}$.
+		Consequently, by arithmetic equidistribution \cite{Yuan-Zhang-2026-AdelicLineBundles}, for any generic sequence of PCF points $[f_n] \in D_{q \acts 1}(\overline{\bbQ})$ (or more generally any generic sequence with $\hat{h}_{\mathrm{crit}}([f_n]) \to 0$), the normalized Galois-orbit measures converge weakly to the normalized bifurcation measure on $D_{q \acts 1}(\bbC)$:
+		\[ \frac{1}{\#(\Gal(\overline{\bbQ}/\bbQ) \cdot [f_n])} \sum_{x \in \Gal(\overline{\bbQ}/\bbQ) \cdot [f_n]} \delta_x \longrightarrow \frac{\mu_{\mathrm{bif}}}{\mu_{\mathrm{bif}}(D_{q \acts 1})}. \]
+		In particular, PCF points are Zariski-dense in $D_{q \acts 1}$, and $\Supp(\mu_{\mathrm{bif}})$ is precisely the closure of the set of strictly post-critically finite (and of hyperbolic PCF) maps.
+		See Favre--Gauthier (\emph{Distribution of postcritically finite polynomials}, Israel J.\ Math.\ 209 (2015), 235--292), \cite{Berteloot-2013-BifurcationCurrentsHolomorphic,DeMarco-2016-BifurcationsIntersectionsHeights,DeMarco-2019-CRITICALORBITSARITHMETIC,Yuan-Zhang-2026-AdelicLineBundles}.
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{remark}[Contrast with higher dimensions: sparsity on $\bbP^d$, $d \geq 2$]\label{rmk:pcf-density-vs-sparsity}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		In sharp contrast to \cref{thm:pcf-equidistribution}, for $d \geq 2$, an endomorphism $f : \bbP^d \to \bbP^d$ of degree $q \geq 2$ is called PCF if its critical hypersurface $\upoperatorname{Crit}(f)$ is preperiodic, and such maps are \emph{not} Zariski-dense in $D_{q \acts d}$;
+		see \cite{Ingram-Ramadas-Silverman-2023-PostcriticallyFiniteMaps} and \cite{Gauthier-Taflin-Vigny-2023-SparsityPostcriticallyFinite}.
+		This is why the Dynamical Andr\'e--Oort conjecture lives in $D_{q \acts 1}$ (and, more generally, in families of split maps on $(\bbP^1)^k$).
+	\end{latexmathchange}
+\end{remark}
+
+\needspace{6\baselineskip}
+\begin{example}[The quadratic family $f_c(z) = z^2 + c$ and the Mandelbrot measure]\label{eg:quadratic-bifurcation}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		For $f_c(z) = z^2 + c$ over $\Lambda = \bbA^1_c$ (identifying $\calP_2 \cong \bbA^1$), the critical point $\infty$ is fixed and the only moving critical point is $0$.
+		By \cref{thm:demarco-lyapunov-and-bifurcation}(b), the Lyapunov exponent is $L(c) = \log 2 + g_{f_c}(0)$, where $g_{f_c}(z) = \lim_{n \to \infty} 2^{-n} \log \max(1, |f_c^n(z)|)$ is the escape-rate Green function.
+		Hence
+		\[ \mu_{\mathrm{bif}} = T_{\mathrm{bif}} = \ddc L(c) = \ddc g_{f_c}(0) \]
+		is precisely the harmonic (equilibrium) measure of the Mandelbrot set $M = \{c \in \bbC \mid g_{f_c}(0) = 0\}$, supported on $\partial M$.
+		The PCF parameters lie in $M \cap \overline{\bbQ}$, accumulate on $\partial M$, and by \cref{thm:pcf-equidistribution} (originally Baker--DeMarco 2011), the Galois orbits of any sequence of distinct PCF parameters $c_n \in \overline{\bbQ}$ converge weakly to $\mu_{\mathrm{bif}}$.
+	\end{latexmathchange}
+\end{example}
+
+\needspace{6\baselineskip}
+\begin{remark}[Why PCF points lead naturally to DAO]\label{rmk:unlikely-intersection-heuristic}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Collecting the results of this subsection explains both why PCF points are the dynamical counterparts of CM points and why their Zariski closures should be heavily constrained:
+		\begin{enumerate}
+			\item \emph{Rigidity and arithmeticity:} Outside the flexible Latt\`es locus, PCF points are isolated (\cref{thm:thurston-rigidity}), algebraic over $\bbQ$ (\cref{cor:pcf-algebraicity}), characterized by $\hat{h}_{\mathrm{crit}} = 0$, and satisfy the Northcott finiteness property (\cref{thm:bijl-northcott}).
+			\item \emph{Canonical equidistribution:} Globally on $D_{q \acts 1}$, PCF points are Zariski-dense and equidistribute to the bifurcation measure $\mu_{\mathrm{bif}}$ (\cref{thm:pcf-equidistribution}), paralleling the equidistribution of CM points toward the canonical measure on a Shimura variety.
+			\item \emph{Dimension count (unlikely intersections):} Each of the $2q - 2$ critical points imposes one preperiodicity condition.
+			      On $D_{q \acts 1}$, these $2q - 2$ conditions match $\dim D_{q \acts 1} = 2q - 2$, allowing PCF points to be Zariski-dense.
+			      On a proper subvariety $V \subsetneq D_{q \acts 1}$ of dimension $k < 2q - 2$, forcing all $2q - 2$ critical points to be simultaneously preperiodic is overdetermined unless persistent dynamical relations (or flexible Latt\`es structure) reduce the number of independent critical orbits to at most $k$.
+		\end{enumerate}
+	\end{latexmathchange}
+\end{remark}
+
+
+\subsection{DAO}\label{subsec:dao-introduction}
+
+\begin{latexmathchange}
+	In arithmetic geometry, the classical \emph{Andr\'e--Oort conjecture} (now proved unconditionally by Pila--Shankar--Tsimerman, \emph{Canonical heights on Shimura varieties and the Andr\'e--Oort conjecture}, arXiv:2109.08788, 2021/2024, building on Klingler--Ullmo--Yafaev, Pila, Tsimerman, and others) states that an irreducible subvariety $V$ of a Shimura variety (such as $\calA_g$, or $Y(1)^n \cong \bbA^n$) contains a Zariski-dense subset of CM (special) points if and only if $V$ is a special subvariety.
+	Baker and DeMarco (2013; see also \cite{DeMarco-2016-BifurcationsIntersectionsHeights,DeMarco-2018-DynamicalModuliSpaces,DeMarco-2019-CRITICALORBITSARITHMETIC}) noticed a deep parallel between Shimura varieties and the dynamical moduli space $D_{q \acts 1}$:
+	\begin{center}
+		\begin{tabular}{@{} p{0.44\textwidth} @{\quad} c @{\quad} p{0.46\textwidth} @{}}
+			\toprule
+			\textbf{Shimura varieties (Andr\'e--Oort)} & & \textbf{Dynamical moduli $D_{q \acts 1}$ (DAO)} \\
+			\midrule
+			Moduli space $\calA_g$ or $Y(1)^n$ & $\longleftrightarrow$ & Coarse moduli space $D_{q \acts 1}$ (or $\calP_q$) \\
+			CM points (extra endomorphisms) & $\longleftrightarrow$ & PCF points (all critical orbits finite; $\hat{h}_{\mathrm{crit}} = 0$) \\
+			Equidistribution to canonical Shimura measure & $\longleftrightarrow$ & Equidistribution to bifurcation measure $\mu_{\mathrm{bif}}$ \\
+			Special subvarieties (Hodge / endomorphism loci) & $\longleftrightarrow$ & Special subvarieties (critical relations / flexible Latt\`es) \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+\end{latexmathchange}
+
+\needspace{6\baselineskip}
+\begin{example}[Special subvarieties and why symmetries matter]\label{eg:special-subvarieties}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Before stating the general notion of a special subvariety, consider three canonical examples in $D_{q \acts 1}$:
+		\begin{enumerate}
+			\item \emph{Flexible Latt\`es curves:} Every flexible Latt\`es curve $V \subset D_{m^2 \acts 1}$ (\cref{eg:flexible-lattes-curve}) consists entirely of PCF points.
+			\item \emph{Critically constrained loci:} The polynomial locus $\calP_q \subset D_{q \acts 1}$ ($\dim \calP_q = q - 1$) is cut out by requiring a critical point of multiplicity $q - 1$ to be fixed ($\infty$), leaving $q - 1$ free critical points;
+			      PCF polynomials are Zariski-dense in $\calP_q$.
+			      In particular, inside $D_{2 \acts 1} \cong \bbA^2$, the quadratic polynomial line $\calP_2 = \{[z^2 + c]\}$ is a special curve, whereas a generic curve in $D_{2 \acts 1}$ has two independent critical orbits and contains only finitely many PCF points.
+			      More generally, imposing persistent preperiodicity $f^m(c_i) = f^n(c_i)$ or critical orbit coincidences $f^m(c_i) = f^n(c_j)$ cuts out natural candidates for special subvarieties.
+			\item \emph{Symmetry-induced special curves (beyond naive orbit coincidences):} Consider the $1$-parameter family of odd cubic polynomials
+			      \[ f_a(z) = z^3 + az \qquad (a \in \bbA^1). \]
+			      Its fixed-point multipliers are $\{0, a, 3 - 2a, 3 - 2a\}$, so the family is non-isotrivial and defines a curve in $\calP_3 \subset D_{3 \acts 1}$.
+			      The critical points are $\infty$ (multiplicity $2$, fixed) and $c_\pm = \pm\sqrt{-a / 3}$ (neither persistently preperiodic: at $a = 3/2$ we have $f_{3/2}(c_\pm) = c_\pm$, while at $a = -6$ the orbit of $c_+ = \sqrt{2}$ escapes to $\infty$).
+			      Because the involution $\sigma(z) = -z \in \Aut(f_a)$ commutes with $f_a$ and swaps $c_+$ and $c_-$, we have $f_a^n(c_-) = -f_a^n(c_+)$ for all $n \geq 0$.
+			      Hence $c_+$ is preperiodic if and only if $c_-$ is preperiodic, yielding infinitely many PCF parameters on this curve, \emph{even though} $c_+$ and $c_-$ satisfy no orbit coincidence $f_a^m(c_+) = f_a^n(c_-)$ (at $a = 3/2$, $c_+$ and $c_-$ are distinct fixed points!).
+			      Instead, the pair $(c_+, c_-)$ lies in the $(f_a, f_a)$-invariant curve $\Gamma_\sigma = \{(z, -z)\} \subset \bbP^1 \times \bbP^1$.
+		\end{enumerate}
+	\end{latexmathchange}
+\end{example}
+
+\needspace{6\baselineskip}
+\begin{definition}[Dynamically related critical points and special subvarieties]\label{def:special-subvariety}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $V \subset D_{q \acts 1}$ ($q \geq 2$) be an irreducible subvariety over $\bbC$ of dimension $k \geq 1$.
+		Pass to a finite branched cover $\Lambda \to V$ carrying a critically marked algebraic family $(f; c_1, \dots, c_{2q-2})$ over $\Lambda$, and let $f_\eta$ be the generic fiber over $K = \bbC(\Lambda)$.
+		\begin{enumerate}
+			\item Two non-persistently preperiodic critical points $c_i, c_j$ are called \emph{dynamically related} if $(c_i, c_j) \in \bbP^1(\overline{K}) \times \bbP^1(\overline{K})$ lies in an irreducible $(f_\eta, f_\eta)$-preperiodic curve $Z \subset \bbP^1_{\overline{K}} \times \bbP^1_{\overline{K}}$ projecting dominantly onto both factors.
+			      (This encompasses critical orbit coincidences $f^m(c_i) = f^n(c_j)$, automorphisms $\sigma(c_i) = c_j$ as in \cref{eg:special-subvarieties}(c), and more general invariant correspondences.)
+			\item More generally, consider the diagonal product endomorphism $\Phi_\eta \coloneqq (f_\eta, \dots, f_\eta)$ on $(\bbP^1_{\overline{K}})^{2q - 2}$ and the critical tuple $c_\eta \coloneqq (c_1, \dots, c_{2q-2}) \in (\bbP^1(\overline{K}))^{2q - 2}$.
+			      Let $r(V)$ be the dimension of the Zariski closure of the forward orbit $\{\Phi_\eta^n(c_\eta) : n \geq 0\}$ in $(\bbP^1_{\overline{K}})^{2q - 2}$ (equivalently, the number of dynamically independent non-preperiodic critical points;
+			      every persistently preperiodic critical point contributes $0$, and every dynamical relation among the remaining critical points drops the dimension).
+			\item We call $V$ a \emph{special subvariety} of $D_{q \acts 1}$ if either $V$ is a flexible Latt\`es curve ($k = 1$, $r(V) = 0$), or $V$ is non-Latt\`es and $r(V) \leq \dim V$ (in fact $r(V) = \dim V$ whenever $V$ contains a PCF point, since by \cref{thm:thurston-rigidity} imposing $r(V)$ preperiodicity conditions cannot leave a positive-dimensional non-Latt\`es PCF locus).
+		\end{enumerate}
+		Compare Baker--DeMarco (2013, Conjecture 1.10) and \cite{DeMarco-2016-BifurcationsIntersectionsHeights,DeMarco-2019-CRITICALORBITSARITHMETIC,Ji-Xie-2023-DAOCurves}.
+	\end{latexmathchange}
+\end{definition}
+
+\needspace{6\baselineskip}
+\begin{conjecture}[Dynamical Andr\'e--Oort conjecture (DAO); Baker--DeMarco]\label{conj:dao}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $q \geq 2$ and let $V \subset D_{q \acts 1}$ be an irreducible algebraic subvariety over $\bbC$.
+		Then $V$ contains a Zariski-dense subset of PCF points if and only if $V$ is a special subvariety of $D_{q \acts 1}$.
+	\end{latexmathchange}
+\end{conjecture}
+
+\needspace{6\baselineskip}
+\begin{remark}[Milestones toward DAO]\label{rmk:dao-milestones}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Prior to the complete resolution in \cite{Ji-Xie-2026-ProofDAO}, major cases of \cref{conj:dao} were established progressively:
+		\begin{itemize}[nosep]
+			\item \emph{Foundations and special curves:} Baker--DeMarco (2011, 2013) formulated DAO and proved unlikely-intersection results for unicritical families and certain cubic polynomial curves;
+			      DeMarco--Wang--Ye and DeMarco \cite{DeMarco-2016-BifurcationsIntersectionsHeights,DeMarco-2018-DynamicalModuliSpaces} settled key families in $D_{2 \acts 1}$ and built the height--bifurcation dictionary.
+			\item \emph{Unicritical polynomials in arbitrary dimension:} Ghioca--Krieger--Nguyen--Ye (\emph{The dynamical Andr\'e--Oort conjecture: unicritical polynomials}, Duke Math.\ J.\ 166 (2017), no.\ 1, 1--25) proved DAO for products of unicritical polynomials.
+			\item \emph{All curves of polynomials:} Favre--Gauthier (\emph{The Arithmetic of Polynomial Dynamical Pairs}, Annals of Mathematics Studies 214, Princeton Univ.\ Press, 2022) proved DAO for every curve in $\calP_q$.
+			\item \emph{All curves of rational maps:} Ji--Xie \cite{Ji-Xie-2023-DAOCurves} proved DAO (and a Bogomolov-type version) for every curve in $D_{q \acts 1}$.
+			\item \emph{Full conjecture in all dimensions:} Ji--Xie \cite{Ji-Xie-2026-ProofDAO} proved \cref{conj:dao} in full generality.
+		\end{itemize}
+	\end{latexmathchange}
+\end{remark}
+
+\latexdeleted{\mbox{\toai{ji-xie's theorem}}}
+
+\needspace{6\baselineskip}
+\begin{theorem}[DAO for curves; Ji--Xie \cite{Ji-Xie-2023-DAOCurves}]\label{thm:ji-xie-dao-curves}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		Let $f : \bbP^1 \times \Lambda \to \bbP^1 \times \Lambda$ be a non-isotrivial algebraic family of rational maps of degree $q \geq 2$ parametrized by an irreducible algebraic curve $\Lambda$ over $\bbC$.
+		Then the following are equivalent:
+		\begin{enumerate}
+			\item there are infinitely many $t \in \Lambda(\bbC)$ such that $f_t$ is PCF;
+			\item either $f$ is a flexible Latt\`es family, or (after marking the critical points) $f$ has at most one dynamically independent non-preperiodic critical orbit, i.e., every two non-persistently preperiodic critical points of $f$ are dynamically related.
+		\end{enumerate}
+		Moreover, when $\Lambda$ and $f$ are defined over $\overline{\bbQ}$, the same conclusion holds under the weaker Bogomolov-type hypothesis that there exists an infinite sequence of distinct points $t_n \in \Lambda(\overline{\bbQ})$ with $\hat{h}_{\mathrm{crit}}(f_{t_n}) \to 0$.
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Proof of DAO and relative dynamical conjectures; Ji--Xie \cite{Ji-Xie-2026-ProofDAO}]\label{thm:ji-xie-proof-of-dao}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		The full Dynamical Andr\'e--Oort conjecture (\cref{conj:dao}) holds in every dimension:
+		an irreducible subvariety $V \subset D_{q \acts 1}$ ($q \geq 2$) over $\bbC$ contains a Zariski-dense subset of PCF points if and only if $V$ is special.
+
+		More broadly, consider an algebraic family of \emph{split endomorphisms}
+		\[ \Phi = (f_1, \dots, f_k) : S \times (\bbP^1)^k \longrightarrow S \times (\bbP^1)^k \]
+		equipped with a marked point $a = (a_1, \dots, a_k) : S \to (\bbP^1)^k$, where each generic fiber $f_{i, \eta}$ is non-exceptional of degree at least $2$.
+		In \cite{Ji-Xie-2026-ProofDAO}, Ji and Xie establish:
+		\begin{enumerate}
+			\item a criterion for the non-degeneracy of arbitrary intersections of bifurcation currents;
+			\item the relative dynamical Manin--Mumford and Bogomolov conjectures proposed by DeMarco and Mavraki \cite{DeMarco-Mavraki-2026-GeometryPreperiodicPoints} for such split families.
+		\end{enumerate}
+		Specializing to the critically marked family over a finite cover $S \to V$ with $f_1 = \dots = f_r = f$ and $a = (c_{i_1}, \dots, c_{i_r})$ consisting of the non-persistently preperiodic critical points recovers the full DAO conjecture.
+	\end{latexmathchange}
+\end{theorem}
+
+\needspace{6\baselineskip}
+\begin{remark}[Reading map for Ji--Xie \cite{Ji-Xie-2026-ProofDAO}]\label{rmk:ji-xie-proof-ingredients}
+	\leavevmode\par\nopagebreak
+	\begin{latexmathchange}
+		As summarized in \cite{Ji-Xie-2026-ProofDAO}, the passage from \cref{thm:ji-xie-dao-curves} to arbitrary dimension combines dynamical, pluripotential, and Arakelov-theoretic tools:
+		\begin{itemize}[nosep]
+			\item \emph{Relative ergodic theory and transversality:} a relative ergodic theory for families of endomorphisms of $\bbP^k$ with a marked point, together with a generic transversality theorem with respect to the bifurcation measure.
+			\item \emph{Renormalization and measure rigidity:} higher-dimensional renormalization procedures and local rigidity of Green measures (converting coincidences of bifurcation currents into algebraic dynamical relations).
+			\item \emph{Arithmetic geometry:} arithmetic equidistribution (as in \cite{Yuan-Zhang-2026-AdelicLineBundles}), Diophantine approximation, and a mixed Hodge--Riemann relation for geometric adelic line bundles.
+		\end{itemize}
+	\end{latexmathchange}
+\end{remark}
